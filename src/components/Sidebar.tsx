@@ -2,7 +2,6 @@ import { useState } from 'react';
 import {
   ArrowUpRight,
   BarChart3,
-  Briefcase,
   Check,
   Copy,
   FolderKanban,
@@ -176,10 +175,7 @@ export function Sidebar({ activeSection, theme, onToggleTheme }: SidebarProps) {
   return (
     <aside className="lg:w-64 lg:min-h-screen lg:sticky lg:top-0 lg:self-start shrink-0 glass-rail border-b lg:border-b-0 lg:border-r border-white/60 dark:border-white/10 flex flex-col justify-between z-30">
       <div className="px-5 py-3.5 lg:p-5 flex lg:flex-col items-center lg:items-start justify-between gap-4 lg:gap-5">
-        <a href="#inicio" className="flex items-center gap-2.5 whitespace-nowrap shrink-0 group">
-          <span className="w-8 h-8 rounded-lg bg-primary dark:bg-sky-400/20 dark:border dark:border-sky-300/30 text-on-primary dark:text-sky-200 flex items-center justify-center shrink-0 shadow-[0_6px_16px_-6px_rgba(0,53,95,0.45)]">
-            <Briefcase className="w-4 h-4" aria-hidden="true" />
-          </span>
+        <a href="#inicio" className="flex items-center whitespace-nowrap shrink-0 group">
           <span className="flex flex-col gap-0.5">
             <span className="font-label text-[11px] font-medium text-primary dark:text-sky-300 tracking-wider leading-none">
               Data Analyst

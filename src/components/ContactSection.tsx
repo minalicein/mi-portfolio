@@ -26,13 +26,13 @@ export function ContactSection() {
 
   const composedMessage = useMemo(() => {
     if (isEn) {
-      const parts = ['Hi Yasmín,'];
+      const parts = ['Hi Yasmin,'];
       if (nombre.trim()) parts.push(`this is ${nombre.trim()}.`);
       if (tema.trim()) parts.push(`I am reaching out about: ${tema.trim()}.`);
       if (mensaje.trim()) parts.push(mensaje.trim());
       return parts.join(' ');
     }
-    const parts = ['Hola Yasmín,'];
+    const parts = ['Hola Yasmin,'];
     if (nombre.trim()) parts.push(`soy ${nombre.trim()}.`);
     if (tema.trim()) parts.push(`Te escribo por: ${tema.trim()}.`);
     if (mensaje.trim()) parts.push(mensaje.trim());

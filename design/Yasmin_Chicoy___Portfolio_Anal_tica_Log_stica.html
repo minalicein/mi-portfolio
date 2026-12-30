@@ -3,18 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yasmín Chicoy — Analista de Datos &amp; Business Intelligence</title>
+    <title>Yasmin Chicoy — Analista de Datos &amp; Business Intelligence</title>
     <meta
       name="description"
-      content="Portfolio de Yasmín Chicoy: Analista de Datos y BI con experiencia en SQL, Power BI, Looker Studio, Python, calidad de datos y automatización ETL aplicada a operaciones."
+      content="Portfolio de Yasmin Chicoy: Analista de Datos y BI con experiencia en SQL, Power BI, Looker Studio, Python, calidad de datos y automatización ETL aplicada a operaciones."
     />
     <meta
       property="og:title"
-      content="Yasmín Chicoy — Analista de Datos & Business Intelligence"
+      content="Yasmin Chicoy — Analista de Datos & Business Intelligence"
     />
     <meta
       property="og:description"
-      content="Portfolio de Yasmín Chicoy: 4 casos de estudio y 5 proyectos interactivos (Looker Studio, Power BI, SQL, Calidad de Datos y app operativa) con datos anonimizados."
+      content="Portfolio de Yasmin Chicoy: 4 casos de estudio y 5 proyectos interactivos (Looker Studio, Power BI, SQL, Calidad de Datos y app operativa) con datos anonimizados."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -12791,7 +12791,7 @@ var X = createLucideIcon("x", [["path", {
 // src/data/portfolioData.ts
 var import_client = require_client();
 var CONTACT_INFO = {
-	name: "Yasmín Chicoy",
+	name: "Yasmin Chicoy",
 	role: "Analista de Datos · Business Intelligence & ETL",
 	location: "Villa Ballester, Buenos Aires",
 	email: "yasminchicoy@gmail.com",
@@ -13537,8 +13537,8 @@ function LanguageProvider({ children }) {
 		try {
 			window.localStorage.setItem(STORAGE_KEY, lang);
 		} catch {}
-		const title = lang === "en" ? "Yasmín Chicoy — Data Analyst & Business Intelligence" : "Yasmín Chicoy — Analista de Datos & Business Intelligence";
-		const desc = lang === "en" ? "Yasmín Chicoy portfolio: Data & BI Analyst specializing in SQL, Power BI, Looker Studio, Python, data quality, and operational ETL automation." : "Portfolio de Yasmín Chicoy: Analista de Datos y BI con experiencia en SQL, Power BI, Looker Studio, Python, calidad de datos y automatización ETL aplicada a operaciones.";
+		const title = lang === "en" ? "Yasmin Chicoy — Data Analyst & Business Intelligence" : "Yasmin Chicoy — Analista de Datos & Business Intelligence";
+		const desc = lang === "en" ? "Yasmin Chicoy portfolio: Data & BI Analyst specializing in SQL, Power BI, Looker Studio, Python, data quality, and operational ETL automation." : "Portfolio de Yasmin Chicoy: Analista de Datos y BI con experiencia en SQL, Power BI, Looker Studio, Python, calidad de datos y automatización ETL aplicada a operaciones.";
 		document.title = title;
 		const metaDesc = document.querySelector("meta[name=\"description\"]");
 		if (metaDesc) metaDesc.setAttribute("content", desc);
@@ -13914,13 +13914,13 @@ function ContactSection() {
 	const tema = topics[temaIdx] ?? topics[0];
 	const composedMessage = import_react.useMemo(() => {
 		if (isEn) {
-			const parts = ["Hi Yasmín,"];
+			const parts = ["Hi Yasmin,"];
 			if (nombre.trim()) parts.push(`this is ${nombre.trim()}.`);
 			if (tema.trim()) parts.push(`I am reaching out about: ${tema.trim()}.`);
 			if (mensaje.trim()) parts.push(mensaje.trim());
 			return parts.join(" ");
 		}
-		const parts = ["Hola Yasmín,"];
+		const parts = ["Hola Yasmin,"];
 		if (nombre.trim()) parts.push(`soy ${nombre.trim()}.`);
 		if (tema.trim()) parts.push(`Te escribo por: ${tema.trim()}.`);
 		if (mensaje.trim()) parts.push(mensaje.trim());
@@ -32986,16 +32986,10 @@ function Sidebar({ activeSection, theme, onToggleTheme }) {
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "px-5 py-3.5 lg:p-5 flex lg:flex-col items-center lg:items-start justify-between gap-4 lg:gap-5",
 				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("a", {
 						href: "#inicio",
-						className: "flex items-center gap-2.5 whitespace-nowrap shrink-0 group",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "w-8 h-8 rounded-lg bg-primary dark:bg-sky-400/20 dark:border dark:border-sky-300/30 text-on-primary dark:text-sky-200 flex items-center justify-center shrink-0 shadow-[0_6px_16px_-6px_rgba(0,53,95,0.45)]",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx(Briefcase, {
-								className: "w-4 h-4",
-								"aria-hidden": "true"
-							})
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "flex items-center whitespace-nowrap shrink-0 group",
+						children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 							className: "flex flex-col gap-0.5",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "font-label text-[11px] font-medium text-primary dark:text-sky-300 tracking-wider leading-none",
@@ -33004,7 +32998,7 @@ function Sidebar({ activeSection, theme, onToggleTheme }) {
 								className: "font-body text-sm font-semibold text-on-surface dark:text-slate-100 leading-tight group-hover:text-primary dark:group-hover:text-sky-300 transition-colors",
 								children: CONTACT_INFO.name
 							})]
-						})]
+						})
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("nav", {
 						"aria-label": t("Navegación principal", "Primary navigation"),

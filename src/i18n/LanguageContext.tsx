@@ -39,12 +39,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
     const title =
       lang === 'en'
-        ? 'Yasmín Chicoy — Data Analyst & Business Intelligence'
-        : 'Yasmín Chicoy — Analista de Datos & Business Intelligence';
+        ? 'Yasmin Chicoy — Data Analyst & Business Intelligence'
+        : 'Yasmin Chicoy — Analista de Datos & Business Intelligence';
     const desc =
       lang === 'en'
-        ? 'Yasmín Chicoy portfolio: Data & BI Analyst specializing in SQL, Power BI, Looker Studio, Python, data quality, and operational ETL automation.'
-        : 'Portfolio de Yasmín Chicoy: Analista de Datos y BI con experiencia en SQL, Power BI, Looker Studio, Python, calidad de datos y automatización ETL aplicada a operaciones.';
+        ? 'Yasmin Chicoy portfolio: Data & BI Analyst specializing in SQL, Power BI, Looker Studio, Python, data quality, and operational ETL automation.'
+        : 'Portfolio de Yasmin Chicoy: Analista de Datos y BI con experiencia en SQL, Power BI, Looker Studio, Python, calidad de datos y automatización ETL aplicada a operaciones.';
 
     document.title = title;
     const metaDesc = document.querySelector('meta[name="description"]');

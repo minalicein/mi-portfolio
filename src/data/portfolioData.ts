@@ -35,7 +35,7 @@ export interface DashboardAsset {
 }
 
 export const CONTACT_INFO = {
-  name: 'Yasmín Chicoy',
+  name: 'Yasmin Chicoy',
   role: 'Analista de Datos · Business Intelligence & ETL',
   location: 'Villa Ballester, Buenos Aires',
   email: 'yasminchicoy@gmail.com',
