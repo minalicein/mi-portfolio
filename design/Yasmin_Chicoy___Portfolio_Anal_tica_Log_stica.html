@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,7 +28,9 @@
       (function () {
         try {
           var savedTheme = localStorage.getItem('portfolio-theme');
-          if (savedTheme === 'dark') {
+          if (savedTheme === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
             document.documentElement.classList.add('dark');
           }
           var savedLang = localStorage.getItem('portfolio-lang');
@@ -36036,7 +36038,7 @@ function Sidebar({ activeSection, theme, onToggleTheme }) {
 							return /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
 								href: `#${item.id}`,
 								"aria-current": isActive ? "location" : void 0,
-								className: `flex items-center justify-between gap-2 px-3 py-2 rounded-lg font-label text-xs transition-all duration-150 whitespace-nowrap ${isActive ? "bg-white/75 dark:bg-sky-400/15 text-primary dark:text-sky-200 font-medium border border-white/90 dark:border-sky-300/25 shadow-[0_4px_14px_-6px_rgba(0,53,95,0.18)]" : "border border-transparent text-on-surface-variant dark:text-slate-300/85 hover:text-primary dark:hover:text-sky-200 hover:bg-white/45 dark:hover:bg-white/5"}`,
+								className: `flex items-center justify-between gap-2 px-3 py-2 rounded-lg font-label text-xs transition-all duration-150 whitespace-nowrap ${isActive ? "bg-white/75 dark:bg-sky-400/12 text-primary dark:text-sky-200 font-medium border border-white/90 dark:border-sky-300/30 shadow-[0_4px_14px_-6px_rgba(0,53,95,0.18)] dark:shadow-[0_0_0_1px_rgba(56,189,248,0.12),inset_0_1px_0_rgba(255,255,255,0.08)]" : "border border-transparent text-on-surface-variant dark:text-slate-300/80 hover:text-primary dark:hover:text-sky-200 hover:bg-white/45 dark:hover:bg-white/[0.04]"}`,
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 									className: "flex items-center gap-2.5 min-w-0",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(NavIcon, { id: item.id }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -36139,12 +36141,12 @@ function CaseIcon({ icon }) {
 	}
 }
 function getInitialTheme() {
-	if (typeof window === "undefined") return "light";
+	if (typeof window === "undefined") return "dark";
 	try {
 		const saved = window.localStorage.getItem("portfolio-theme");
-		if (saved === "dark" || saved === "light") return saved;
+		if (saved === "light" || saved === "dark") return saved;
 	} catch {}
-	return document.documentElement.classList.contains("dark") ? "dark" : "light";
+	return document.documentElement.classList.contains("dark") ? "dark" : "dark";
 }
 function App() {
 	const { lang, setLang, isEn, t } = useLanguage();
@@ -36301,7 +36303,7 @@ function App() {
 													]
 												}),
 												/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-													className: "font-display font-extrabold text-[32px] leading-[1.13] sm:text-[42px] lg:text-[50px] lg:leading-[1.1] tracking-tight text-on-surface dark:text-white text-balance",
+													className: "font-display font-extrabold text-[32px] leading-[1.13] sm:text-[42px] lg:text-[50px] lg:leading-[1.1] tracking-tight text-on-surface dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-br dark:from-white dark:via-slate-100 dark:to-sky-200/90 text-balance",
 													children: t("Analista de Datos & BI: del dato disperso a decisiones confiables", "Data & BI Analyst: from scattered data to trusted decisions")
 												}),
 												/* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -43149,6 +43151,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     }
   }
 
+  .dark\:border-sky-300\/30:where(.dark, .dark *) {
+    border-color: #77d4ff4d;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dark\:border-sky-300\/30:where(.dark, .dark *) {
+      border-color: color-mix(in oklab, var(--color-sky-300) 30%, transparent);
+    }
+  }
+
   .dark\:border-sky-300\/35:where(.dark, .dark *) {
     border-color: #77d4ff59;
   }
@@ -43247,6 +43259,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     }
   }
 
+  .dark\:bg-sky-400\/12:where(.dark, .dark *) {
+    background-color: #00bcfe1f;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dark\:bg-sky-400\/12:where(.dark, .dark *) {
+      background-color: color-mix(in oklab, var(--color-sky-400) 12%, transparent);
+    }
+  }
+
   .dark\:bg-sky-400\/15:where(.dark, .dark *) {
     background-color: #00bcfe26;
   }
@@ -43315,6 +43337,41 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     }
   }
 
+  .dark\:bg-gradient-to-br:where(.dark, .dark *) {
+    --tw-gradient-position: to bottom right in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+
+  .dark\:from-white:where(.dark, .dark *) {
+    --tw-gradient-from: var(--color-white);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
+  .dark\:via-slate-100:where(.dark, .dark *) {
+    --tw-gradient-via: var(--color-slate-100);
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+
+  .dark\:to-sky-200\/90:where(.dark, .dark *) {
+    --tw-gradient-to: #b8e6fee6;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dark\:to-sky-200\/90:where(.dark, .dark *) {
+      --tw-gradient-to: color-mix(in oklab, var(--color-sky-200) 90%, transparent);
+    }
+  }
+
+  .dark\:to-sky-200\/90:where(.dark, .dark *) {
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
+  .dark\:bg-clip-text:where(.dark, .dark *) {
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
   .dark\:text-amber-300:where(.dark, .dark *) {
     color: var(--color-amber-300);
   }
@@ -43343,6 +43400,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     color: var(--color-slate-300);
   }
 
+  .dark\:text-slate-300\/80:where(.dark, .dark *) {
+    color: #cad5e2cc;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dark\:text-slate-300\/80:where(.dark, .dark *) {
+      color: color-mix(in oklab, var(--color-slate-300) 80%, transparent);
+    }
+  }
+
   .dark\:text-slate-300\/85:where(.dark, .dark *) {
     color: #cad5e2d9;
   }
@@ -43365,6 +43432,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     color: var(--color-slate-950);
   }
 
+  .dark\:text-transparent:where(.dark, .dark *) {
+    color: #0000;
+  }
+
   .dark\:text-white:where(.dark, .dark *) {
     color: var(--color-white);
   }
@@ -43377,6 +43448,11 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     .dark\:text-white\/20:where(.dark, .dark *) {
       color: color-mix(in oklab, var(--color-white) 20%, transparent);
     }
+  }
+
+  .dark\:shadow-\[0_0_0_1px_rgba\(56\,189\,248\,0\.12\)\,inset_0_1px_0_rgba\(255\,255\,255\,0\.08\)\]:where(.dark, .dark *) {
+    --tw-shadow: 0 0 0 1px var(--tw-shadow-color, #38bdf81f), inset 0 1px 0 var(--tw-shadow-color, #ffffff14);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
   @media (hover: hover) {
@@ -43516,6 +43592,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
       }
     }
 
+    .dark\:hover\:bg-white\/\[0\.04\]:where(.dark, .dark *):hover {
+      background-color: #ffffff0a;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .dark\:hover\:bg-white\/\[0\.04\]:where(.dark, .dark *):hover {
+        background-color: color-mix(in oklab, var(--color-white) 4%, transparent);
+      }
+    }
+
     .dark\:hover\:text-sky-200:where(.dark, .dark *):hover {
       color: var(--color-sky-200);
     }
@@ -43545,15 +43631,36 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 }
 
 .ambient-canvas {
-  background-color: #eaf0f8;
-  background-image: radial-gradient(65% 55% at 6% 4%, #7db6ff70 0%, #0000 62%), radial-gradient(52% 48% at 94% 12%, #a7ceff7a 0%, #0000 60%), radial-gradient(46% 42% at 84% 58%, #fac6983d 0%, #0000 58%), radial-gradient(58% 52% at 14% 84%, #91c3ff5c 0%, #0000 62%), radial-gradient(50% 44% at 55% 42%, #d2e0ff52 0%, #0000 64%);
+  background-color: #ebf1f8;
+  background-image: linear-gradient(to right, #0f172a08 1px, #0000 1px), linear-gradient(#0f172a08 1px, #0000 1px), radial-gradient(65% 55% at 6% 4%, #7db6ff6b 0%, #0000 62%), radial-gradient(52% 48% at 94% 12%, #98ceff70 0%, #0000 60%), radial-gradient(46% 42% at 84% 58%, #6ee7b729 0%, #0000 58%), radial-gradient(58% 52% at 14% 84%, #91c3ff57 0%, #0000 62%), radial-gradient(50% 44% at 55% 42%, #d2e0ff47 0%, #0000 64%);
+  background-size: 36px 36px, 36px 36px, auto, auto, auto, auto, auto;
   background-attachment: fixed;
   transition: background-color .22s;
 }
 
 .dark .ambient-canvas {
-  background-color: #070c16;
-  background-image: radial-gradient(62% 52% at 8% 6%, #3884e847 0%, #0000 60%), radial-gradient(52% 48% at 92% 14%, #4f7ed23d 0%, #0000 58%), radial-gradient(44% 42% at 82% 62%, #c480481f 0%, #0000 58%), radial-gradient(56% 48% at 16% 86%, #2a6ec838 0%, #0000 60%), radial-gradient(48% 44% at 52% 38%, #1e3a6c52 0%, #0000 62%);
+  background-color: #050912;
+  background-image: linear-gradient(to right, #94a3b80e 1px, #0000 1px), linear-gradient(#94a3b80e 1px, #0000 1px), radial-gradient(60% 50% at 8% 5%, #38bdf82e 0%, #0000 60%), radial-gradient(50% 46% at 92% 10%, #10b9811f 0%, #0000 56%), radial-gradient(46% 42% at 82% 64%, #6366f124 0%, #0000 58%), radial-gradient(54% 48% at 16% 86%, #0e749033 0%, #0000 60%), radial-gradient(48% 44% at 52% 38%, #0f172a6b 0%, #0000 64%);
+  background-size: 36px 36px, 36px 36px, auto, auto, auto, auto, auto;
+}
+
+.dark ::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #070d19;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #94a3b83d;
+  border: 2px solid #070d19;
+  border-radius: 999px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #38bdf86b;
 }
 
 .glass-rail {
@@ -43564,8 +43671,8 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 }
 
 .dark .glass-rail {
-  background: linear-gradient(#0d1524b8 0%, #090f1ba8 100%);
-  box-shadow: inset -1px 0 #a0c8ff1a, 12px 0 40px -18px #0000008c;
+  background: linear-gradient(#090f1cc7 0%, #060a14b8 100%);
+  box-shadow: inset -1px 0 #94a3b824, 12px 0 40px -18px #000000a6;
 }
 
 .glass-header {
@@ -43576,8 +43683,8 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 }
 
 .dark .glass-header {
-  background: linear-gradient(#0f182ab3 0%, #0a111e9e 100%);
-  box-shadow: inset 0 1px #ffffff1a, 0 10px 30px -16px #0000008c;
+  background: linear-gradient(#0a111ec2 0%, #070c16ad 100%);
+  box-shadow: inset 0 1px #ffffff14, inset 0 -1px #94a3b81f, 0 12px 32px -18px #000000ad;
 }
 
 .glass-panel {
@@ -43590,9 +43697,9 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 }
 
 .dark .glass-panel {
-  background: linear-gradient(145deg, #162238a8 0%, #0c14228f 100%);
-  border: 1px solid #b4d4ff24;
-  box-shadow: 0 20px 44px -18px #000000a6, 0 2px 8px #00000047, inset 0 1px #ffffff29, inset 1px 0 #ffffff0f;
+  background: linear-gradient(155deg, #0f1728ad 0%, #080e1a94 100%);
+  border: 1px solid #94a3b829;
+  box-shadow: 0 22px 46px -20px #000000c7, 0 2px 8px #0000005c, inset 0 1px #e2e8f01f, inset 1px 0 #94a3b80d;
 }
 
 .glass-interactive {
@@ -43606,8 +43713,8 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 }
 
 .dark .glass-interactive:hover {
-  border-color: #7cc0ff52;
-  box-shadow: 0 24px 50px -18px #000000b8, 0 0 28px -12px #60a5fa40, inset 0 1px #ffffff38;
+  border-color: #38bdf85c;
+  box-shadow: 0 24px 52px -18px #000c, 0 0 0 1px #38bdf81a, 0 0 28px -14px #38bdf842, inset 0 1px #bae6fd33;
 }
 
 .glass-subcard {
@@ -43620,9 +43727,9 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 }
 
 .dark .glass-subcard {
-  background: linear-gradient(145deg, #1c2b448f 0%, #101a2c75 100%);
-  border: 1px solid #b4d4ff1f;
-  box-shadow: 0 10px 24px -14px #00000080, inset 0 1px #ffffff1f;
+  background: linear-gradient(155deg, #141e3294 0%, #0b12207a 100%);
+  border: 1px solid #94a3b826;
+  box-shadow: 0 12px 26px -14px #00000094, inset 0 1px #e2e8f017;
 }
 
 .glass-inset {
@@ -43634,9 +43741,9 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 }
 
 .dark .glass-inset {
-  background: #080e1a8f;
-  border: 1px solid #b4d4ff29;
-  box-shadow: inset 0 1px 2px #00000052;
+  background: #050a14a3;
+  border: 1px solid #94a3b82e;
+  box-shadow: inset 0 1px 3px #00000073;
 }
 
 .preview-light-frame {
@@ -43645,7 +43752,7 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 }
 
 .dark .preview-light-frame {
-  box-shadow: 0 18px 40px -16px #000000b8, 0 0 0 1px #ffffff24;
+  box-shadow: 0 20px 44px -16px #000c, 0 0 0 1px #94a3b82e;
 }
 
 .panel-reveal {

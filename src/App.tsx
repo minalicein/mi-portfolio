@@ -70,14 +70,14 @@ function CaseIcon({ icon }: { icon: CaseStudy['icon'] }) {
 }
 
 function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
   try {
     const saved = window.localStorage.getItem('portfolio-theme');
-    if (saved === 'dark' || saved === 'light') return saved;
+    if (saved === 'light' || saved === 'dark') return saved;
   } catch {
     // Storage fallback ignored
   }
-  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'dark';
 }
 
 export default function App() {
@@ -253,7 +253,7 @@ export default function App() {
                     </span>
                   </div>
 
-                  <h1 className="font-display font-extrabold text-[32px] leading-[1.13] sm:text-[42px] lg:text-[50px] lg:leading-[1.1] tracking-tight text-on-surface dark:text-white text-balance">
+                  <h1 className="font-display font-extrabold text-[32px] leading-[1.13] sm:text-[42px] lg:text-[50px] lg:leading-[1.1] tracking-tight text-on-surface dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-br dark:from-white dark:via-slate-100 dark:to-sky-200/90 text-balance">
                     {t(
                       'Analista de Datos & BI: del dato disperso a decisiones confiables',
                       'Data & BI Analyst: from scattered data to trusted decisions'

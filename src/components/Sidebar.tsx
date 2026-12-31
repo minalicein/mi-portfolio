@@ -199,8 +199,8 @@ export function Sidebar({ activeSection, theme, onToggleTheme }: SidebarProps) {
                 aria-current={isActive ? 'location' : undefined}
                 className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg font-label text-xs transition-all duration-150 whitespace-nowrap ${
                   isActive
-                    ? 'bg-white/75 dark:bg-sky-400/15 text-primary dark:text-sky-200 font-medium border border-white/90 dark:border-sky-300/25 shadow-[0_4px_14px_-6px_rgba(0,53,95,0.18)]'
-                    : 'border border-transparent text-on-surface-variant dark:text-slate-300/85 hover:text-primary dark:hover:text-sky-200 hover:bg-white/45 dark:hover:bg-white/5'
+                    ? 'bg-white/75 dark:bg-sky-400/12 text-primary dark:text-sky-200 font-medium border border-white/90 dark:border-sky-300/30 shadow-[0_4px_14px_-6px_rgba(0,53,95,0.18)] dark:shadow-[0_0_0_1px_rgba(56,189,248,0.12),inset_0_1px_0_rgba(255,255,255,0.08)]'
+                    : 'border border-transparent text-on-surface-variant dark:text-slate-300/80 hover:text-primary dark:hover:text-sky-200 hover:bg-white/45 dark:hover:bg-white/[0.04]'
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
