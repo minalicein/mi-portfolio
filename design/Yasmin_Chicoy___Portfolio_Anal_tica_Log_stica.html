@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -16454,10 +16454,20 @@ function CriterioAppWindow({ isFullscreen, onToggleFullscreen, onOpenGuide, onOp
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "flex items-center gap-3 min-w-0",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-					className: "font-serif italic font-semibold text-xl tracking-tight text-white leading-none shrink-0",
-					children: ["Criterio", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "text-[#2563EB]",
-						children: "."
+					className: "inline-flex items-baseline leading-none shrink-0 select-none",
+					"aria-label": "Criterio.",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "criterio-wordmark text-[22px] tracking-[-0.025em] leading-none",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "font-bold not-italic",
+							children: "Cri"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "font-semibold italic pr-[1px]",
+							children: "terio"
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						"aria-hidden": "true",
+						className: "w-[5.5px] h-[5.5px] rounded-full bg-[#3B82F6] ml-[2.5px] -translate-y-[0.5px] shadow-[0_0_8px_rgba(59,130,246,0.55)] shrink-0"
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 					className: "hidden md:inline-flex items-center gap-1.5 text-[11px] text-slate-400 truncate",
@@ -24060,14 +24070,14 @@ function PbiColumnChart({ data, height = 190, yTicks = 4, xSuffix = "", selected
 				Array.from({ length: yTicks + 1 }).map((_, idx) => {
 					const frac = idx / yTicks;
 					const y = padT + innerH - frac * innerH;
-					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [idx > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("line", {
 						x1: padL,
 						x2: 368,
 						y1: y,
 						y2: y,
-						stroke: idx === 0 ? "#CBD5E1" : PBI.grid,
-						strokeWidth: idx === 0 ? 1.2 : 1,
-						strokeDasharray: idx === 0 ? void 0 : "3 3"
+						stroke: PBI.grid,
+						strokeWidth: 1,
+						strokeDasharray: "3 3"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 						x: 27,
 						y: y + 3.5,
@@ -24090,8 +24100,12 @@ function PbiColumnChart({ data, height = 190, yTicks = 4, xSuffix = "", selected
 				}),
 				data.map((d, i) => {
 					const cx = padL + i * slotW + slotW / 2;
-					const bh = d.value / maxV * innerH;
-					const y = padT + innerH - bh;
+					const rawBh = d.value / maxV * innerH;
+					const drawBh = d.value > 0 ? Math.max(rawBh, 2.5) : 0;
+					const bx = cx - barW / 2;
+					const y = padT + innerH - drawBh;
+					const r = Math.min(4, barW / 2, drawBh);
+					const barPath = drawBh > 0 ? `M ${bx} ${padT + innerH} L ${bx} ${y + r} Q ${bx} ${y} ${bx + r} ${y} L ${bx + barW - r} ${y} Q ${bx + barW} ${y} ${bx + barW} ${y + r} L ${bx + barW} ${padT + innerH} Z` : "";
 					const active = hoverIdx === i;
 					const isSelected = selectedLabel === d.label;
 					const dimmed = hasSelection && !isSelected || !hasSelection && hoverIdx !== null && !active;
@@ -24117,28 +24131,30 @@ function PbiColumnChart({ data, height = 190, yTicks = 4, xSuffix = "", selected
 								height: innerH + 22,
 								fill: "transparent"
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
-								x: cx - barW / 2,
-								y,
-								width: barW,
-								height: Math.max(bh, 2),
-								rx: "4",
-								fill: isSelected ? `url(#${gradId}-sel)` : d.highlight ? `url(#${gradId}-peak)` : `url(#${gradId}-base)`,
-								filter: `url(#${gradId}-shadow)`,
-								opacity: dimmed ? .34 : 1,
-								stroke: isSelected ? "#0B192C" : void 0,
-								strokeWidth: isSelected ? 1.2 : void 0,
-								className: "transition-all duration-200"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("line", {
-								x1: cx - barW / 2 + 2.5,
-								x2: cx + barW / 2 - 2.5,
-								y1: y + 1.4,
-								y2: y + 1.4,
-								stroke: "rgba(255,255,255,0.62)",
-								strokeWidth: "1",
-								opacity: dimmed ? .3 : 1
-							}),
+							drawBh > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+									d: barPath,
+									fill: "#FFFFFF"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+									d: barPath,
+									fill: isSelected ? `url(#${gradId}-sel)` : d.highlight ? `url(#${gradId}-peak)` : `url(#${gradId}-base)`,
+									filter: dimmed ? void 0 : `url(#${gradId}-shadow)`,
+									opacity: dimmed ? .36 : 1,
+									stroke: isSelected ? "#0B192C" : void 0,
+									strokeWidth: isSelected ? 1.2 : void 0,
+									className: "transition-all duration-200"
+								}),
+								drawBh > 6 && /* @__PURE__ */ import_jsx_runtime.jsx("line", {
+									x1: bx + 2.5,
+									x2: bx + barW - 2.5,
+									y1: y + 1.4,
+									y2: y + 1.4,
+									stroke: "rgba(255,255,255,0.62)",
+									strokeWidth: "1",
+									opacity: dimmed ? .25 : 1
+								})
+							] }),
 							/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 								x: cx,
 								y: y - 6,
@@ -24162,6 +24178,15 @@ function PbiColumnChart({ data, height = 190, yTicks = 4, xSuffix = "", selected
 							})
 						]
 					}, d.label);
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: padL,
+					x2: 368,
+					y1: padT + innerH,
+					y2: padT + innerH,
+					stroke: "#CBD5E1",
+					strokeWidth: 1.3,
+					className: "pointer-events-none"
 				})
 			]
 		}), hoverIdx !== null && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -33383,8 +33408,8 @@ var TERMO_PAGE_META = [
 		titleEn: "Production & Line Mix",
 		sourceEs: "Excel + Power BI",
 		sourceEn: "Excel + Power BI",
-		descEs: "Rediseño completo del gráfico original sobrecargado: volumen por línea (apilado/agrupado) y participación porcentual 100% legible.",
-		descEn: "Complete redesign of the cluttered original chart: volume by line (stacked/grouped) and readable 100% mix share.",
+		descEs: "Volumen mensual por línea de producción (apilado o agrupado) y participación porcentual sobre el total fabricado.",
+		descEn: "Monthly volume by production line (stacked or grouped) and percentage share of total output.",
 		metricEs: "18.992 unidades",
 		metricEn: "18,992 units"
 	},
@@ -33409,8 +33434,8 @@ var TERMO_PAGE_META = [
 		titleEn: "Actual Efficiency by Process",
 		sourceEs: "Excel + Power BI",
 		sourceEn: "Excel + Power BI",
-		descEs: "Evolución mensual frente al objetivo del 100% para 12 actividades de planta con selector rápido en mosaico.",
-		descEn: "Monthly trend vs. 100% target across 12 plant activities with quick tile selector.",
+		descEs: "Evolución mensual frente al objetivo del 100% para 12 procesos y actividades de planta.",
+		descEn: "Monthly trend against the 100% target across 12 plant processes and activities.",
 		metricEs: "12 actividades",
 		metricEn: "12 activities"
 	},
@@ -33422,8 +33447,8 @@ var TERMO_PAGE_META = [
 		titleEn: "Actual Efficiency by Operator",
 		sourceEs: "Excel + Power BI",
 		sourceEn: "Excel + Power BI",
-		descEs: "Seguimiento individual anonimizado (Operario 01–12) con búsqueda rápida, brecha vs. meta y resumen mensual.",
-		descEn: "Anonymized individual tracking (Operator 01–12) with instant search, target gap, and monthly summary.",
+		descEs: "Seguimiento mensual de eficiencia individual por operario (Operario 01–12), brecha frente a la meta y mejor mes registrado.",
+		descEn: "Monthly individual efficiency tracking by operator (Operator 01–12), gap vs. target, and best recorded month.",
 		metricEs: "12 operarios",
 		metricEn: "12 operators"
 	}
@@ -33434,8 +33459,9 @@ var TI = {
 	headerSub: "#182D2A",
 	canvas: "#F1F5F4",
 	border: "#CBD5D1",
-	borderHover: "#94ABA4",
+	borderHover: "#8FA8A0",
 	grid: "#DCE5E2",
+	baseline: "#9BB0A9",
 	text: "#0F172A",
 	muted: "#526360",
 	emeraldDeep: "#064E3B",
@@ -33450,13 +33476,14 @@ var TI = {
 	slateLight: "#94A3B8",
 	slatePale: "#CBD5E1",
 	amber: "#B45309",
+	amberMid: "#D97706",
 	amberSoft: "#FEF3C7"
 };
 function fmtMoneyMillions(ars, isEn) {
 	return `$${(ars / 1e6).toLocaleString(isEn ? "en-US" : "es-AR", {
 		minimumFractionDigits: 2,
 		maximumFractionDigits: 2
-	})} ${isEn ? "M" : "M"}`;
+	})} M`;
 }
 function fmtMoneyExact(ars, isEn) {
 	return `$${ars.toLocaleString(isEn ? "en-US" : "es-AR", {
@@ -33470,26 +33497,68 @@ function fmtNum(v, isEn, decimals = 0) {
 		maximumFractionDigits: decimals
 	});
 }
+function fmtCompact(v, isEn) {
+	if (Math.abs(v) >= 1e3) {
+		const k = v / 1e3;
+		return `${fmtNum(k, isEn, Number.isInteger(k) || Math.abs(k) >= 10 ? 0 : 1)}k`;
+	}
+	return fmtNum(v, isEn, 0);
+}
 function fmtPct(v, isEn, decimals = 2) {
 	return `${v.toLocaleString(isEn ? "en-US" : "es-AR", {
 		minimumFractionDigits: decimals,
 		maximumFractionDigits: decimals
 	})}%`;
 }
+/** Flat-bottom, rounded-top SVG bar path so bars sit flush on the baseline axis. */
+function topRoundedBarPath(x, y, w, h, r = 5) {
+	if (h <= 0 || w <= 0) return "";
+	const rad = Math.min(r, w / 2, h);
+	const right = x + w;
+	const bottom = y + h;
+	return [
+		`M ${x} ${bottom}`,
+		`L ${x} ${y + rad}`,
+		`Q ${x} ${y} ${x + rad} ${y}`,
+		`L ${right - rad} ${y}`,
+		`Q ${right} ${y} ${right} ${y + rad}`,
+		`L ${right} ${bottom}`,
+		"Z"
+	].join(" ");
+}
+/** Smooth horizontal-tangent cubic Bezier path that never overshoots local extrema. */
+function smoothSplinePath(pts) {
+	if (pts.length === 0) return "";
+	if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
+	let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+	for (let i = 0; i < pts.length - 1; i++) {
+		const p1 = pts[i];
+		const p2 = pts[i + 1];
+		const dx = (p2.x - p1.x) * .44;
+		d += ` C ${(p1.x + dx).toFixed(1)} ${p1.y.toFixed(1)}, ${(p2.x - dx).toFixed(1)} ${p2.y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+	}
+	return d;
+}
 function TiCard({ title, subtitle, children, className = "", activeFilter, onClearFilter, headerRight }) {
 	const { isEn } = useLanguage();
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: `rounded-xl border bg-gradient-to-b from-white via-white to-[#F6FAF9] px-4 py-3.5 flex flex-col min-w-0 transition-all duration-150 ${activeFilter ? "border-[#059669] ring-1 ring-[#059669]/25 shadow-[0_2px_6px_rgba(5,150,105,0.12),0_12px_26px_-14px_rgba(6,78,59,0.28)]" : "border-[#CBD5D1] shadow-[0_1px_2px_rgba(15,30,28,0.04),0_8px_20px_-14px_rgba(15,30,28,0.18)] hover:border-[#94ABA4]"} ${className}`,
+		className: `rounded-xl border bg-gradient-to-b from-white via-white to-[#F4F9F7] px-4 py-3.5 flex flex-col min-w-0 transition-all duration-150 ${activeFilter ? "border-[#059669] ring-1 ring-[#059669]/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_8px_rgba(5,150,105,0.14),0_14px_28px_-14px_rgba(6,78,59,0.3)]" : "border-[#C8D4D0] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_2px_rgba(15,30,28,0.05),0_10px_22px_-16px_rgba(15,30,28,0.22)] hover:border-[#8FA8A0]"} ${className}`,
 		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#E3ECE9] min-w-0",
+			className: "flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#E1EBE7] min-w-0",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex items-baseline gap-2 min-w-0",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsx("h4", {
-					className: "text-[11px] sm:text-xs font-bold text-[#0F172A] tracking-[-0.01em] truncate",
-					children: title
-				}), subtitle && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-					className: "text-[9.5px] font-medium text-[#526360] whitespace-nowrap shrink-0 tabular-nums",
-					children: subtitle
+				className: "flex items-center gap-2 min-w-0",
+				children: [activeFilter && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					"aria-hidden": "true",
+					className: "w-1.5 h-3.5 rounded-full bg-gradient-to-b from-[#059669] to-[#064E3B] shrink-0"
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-baseline gap-2 min-w-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("h4", {
+						className: "text-[11px] sm:text-xs font-bold text-[#0F172A] tracking-[-0.015em] truncate",
+						children: title
+					}), subtitle && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "text-[9.5px] font-medium text-[#526360] whitespace-nowrap shrink-0 tabular-nums",
+						children: subtitle
+					})]
 				})]
 			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "flex items-center gap-2 shrink-0",
@@ -33511,23 +33580,29 @@ function TiCard({ title, subtitle, children, className = "", activeFilter, onCle
 	});
 }
 function TiKpiTile({ label, value, meta, accent = "emerald" }) {
+	const accentBar = accent === "emerald" ? "from-[#064E3B] via-[#059669] to-[#34D399]" : accent === "amber" ? "from-[#92400E] via-[#D97706] to-[#FBBF24]" : "from-[#1E293B] via-[#475569] to-[#94A3B8]";
+	const cornerGlow = accent === "emerald" ? "bg-[#10B981]/10" : accent === "amber" ? "bg-[#F59E0B]/10" : "bg-[#64748B]/10";
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "relative overflow-hidden rounded-xl border border-[#CBD5D1] bg-gradient-to-b from-white to-[#F5F9F8] px-4 py-3.5 shadow-[0_1px_2px_rgba(15,30,28,0.04),0_8px_20px_-14px_rgba(15,30,28,0.16)] flex flex-col gap-1 min-w-0",
+		className: "relative overflow-hidden rounded-xl border border-[#C8D4D0] bg-gradient-to-b from-white to-[#F3F8F6] px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_2px_rgba(15,30,28,0.05),0_10px_22px_-16px_rgba(15,30,28,0.2)] flex flex-col gap-1 min-w-0",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 				"aria-hidden": "true",
-				className: `absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${accent === "emerald" ? "from-[#064E3B] via-[#059669] to-[#34D399]" : accent === "amber" ? "from-[#92400E] via-[#D97706] to-[#FBBF24]" : "from-[#1E293B] via-[#475569] to-[#94A3B8]"}`
+				className: `absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${accentBar}`
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-				className: "text-[10px] font-semibold text-[#526360] tracking-[0.02em] truncate",
+				"aria-hidden": "true",
+				className: `pointer-events-none absolute -right-6 -top-8 w-24 h-24 rounded-full blur-2xl ${cornerGlow}`
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+				className: "relative text-[10px] font-semibold text-[#526360] tracking-[0.02em] truncate",
 				children: label
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-				className: "text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight tabular-nums leading-tight truncate",
+				className: "relative text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight tabular-nums leading-tight truncate",
 				children: value
 			}),
 			meta && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-				className: "text-[10px] font-medium text-[#526360] tabular-nums truncate",
+				className: "relative text-[10px] font-medium text-[#526360] tabular-nums truncate",
 				children: meta
 			})
 		]
@@ -33535,10 +33610,11 @@ function TiKpiTile({ label, value, meta, accent = "emerald" }) {
 }
 function TiDonutChart({ slices, centerLabel, centerValue, formatVal, selectedId, onSelect }) {
 	const { isEn } = useLanguage();
+	const uid = import_react.useId().replace(/:/g, "");
 	const [hoverId, setHoverId] = import_react.useState(null);
 	const total = slices.reduce((s, d) => s + Math.max(0, d.value), 0);
-	const radius = 52;
-	const strokeW = 20;
+	const radius = 56;
+	const strokeW = 19;
 	const circ = 2 * Math.PI * radius;
 	if (total <= 0) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "py-6 text-center text-[11px] text-[#526360]",
@@ -33557,94 +33633,154 @@ function TiDonutChart({ slices, centerLabel, centerValue, formatVal, selectedId,
 			offset
 		};
 	});
+	const maxShare = Math.max(...segments.map((s) => s.share), .01);
 	const activeSeg = segments.find((s) => s.id === (hoverId ?? selectedId));
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "flex flex-col sm:flex-row items-center gap-4 min-w-0",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "relative w-[142px] h-[142px] shrink-0",
+			className: "relative w-[156px] h-[156px] shrink-0",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
-				viewBox: "0 0 144 144",
+				viewBox: "0 0 160 160",
 				className: "w-full h-full -rotate-90",
 				role: "img",
 				"aria-label": centerLabel,
-				children: [/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
-					cx: "72",
-					cy: "72",
-					r: radius,
-					fill: "none",
-					stroke: "#E8F0ED",
-					strokeWidth: strokeW
-				}), segments.map((seg) => {
-					const isSel = selectedId === seg.id;
-					const isHov = hoverId === seg.id;
-					const isDim = selectedId && !isSel || hoverId && !isHov && !isSel;
-					return /* @__PURE__ */ import_jsx_runtime.jsx("circle", {
-						cx: "72",
-						cy: "72",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsx("filter", {
+						id: `donutGlow-${uid}`,
+						x: "-25%",
+						y: "-25%",
+						width: "150%",
+						height: "150%",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("feDropShadow", {
+							dx: "0",
+							dy: "1.5",
+							stdDeviation: "2.5",
+							floodColor: "#0F1E1C",
+							floodOpacity: "0.28"
+						})
+					}) }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: "80",
+						cy: "80",
+						r: 69.5,
+						fill: "none",
+						stroke: "#E3ECE9",
+						strokeWidth: "1"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: "80",
+						cy: "80",
 						r: radius,
 						fill: "none",
-						stroke: seg.color,
-						strokeWidth: isHov || isSel ? 23 : strokeW,
-						strokeDasharray: `${Math.max(1.5, seg.dash - 1.5)} ${circ}`,
-						strokeDashoffset: seg.offset,
-						className: `transition-all duration-150 ${onSelect ? "cursor-pointer" : ""}`,
-						opacity: isDim ? .35 : 1,
-						onMouseEnter: () => setHoverId(seg.id),
-						onMouseLeave: () => setHoverId(null),
-						onClick: () => onSelect?.(seg.id)
-					}, seg.id);
-				})]
+						stroke: "#E8F0ED",
+						strokeWidth: strokeW
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: "80",
+						cy: "80",
+						r: radius - strokeW / 2 - 4,
+						fill: "none",
+						stroke: "#CFDCD7",
+						strokeWidth: "1",
+						strokeDasharray: "2 3"
+					}),
+					segments.map((seg) => {
+						const isSel = selectedId === seg.id;
+						const isHov = hoverId === seg.id;
+						const isActive = isSel || isHov;
+						const isDim = selectedId && !isSel || hoverId && !isHov && !isSel;
+						return /* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+							cx: "80",
+							cy: "80",
+							r: radius,
+							fill: "none",
+							stroke: seg.color,
+							strokeWidth: isActive ? 23 : strokeW,
+							strokeDasharray: `${Math.max(1.5, seg.dash - 2.2)} ${circ}`,
+							strokeDashoffset: seg.offset,
+							filter: isActive ? `url(#donutGlow-${uid})` : void 0,
+							className: `transition-all duration-200 ${onSelect ? "cursor-pointer" : ""}`,
+							opacity: isDim ? .3 : 1,
+							onMouseEnter: () => setHoverId(seg.id),
+							onMouseLeave: () => setHoverId(null),
+							onClick: () => onSelect?.(seg.id)
+						}, seg.id);
+					})
+				]
 			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "absolute inset-0 flex flex-col items-center justify-center text-center px-3 pointer-events-none",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-					className: "text-[9px] font-medium text-[#526360] leading-tight truncate max-w-[82px]",
-					children: activeSeg ? activeSeg.label : centerLabel
-				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-					className: "text-[12px] font-extrabold text-[#0F172A] tabular-nums leading-tight mt-0.5",
-					children: activeSeg ? fmtPct(activeSeg.share * 100, isEn, 1) : centerValue
-				})]
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "text-[9px] font-semibold uppercase tracking-[0.04em] text-[#526360] leading-tight truncate max-w-[84px]",
+						children: activeSeg ? activeSeg.label : centerLabel
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "text-[13px] font-extrabold text-[#0F172A] tabular-nums leading-tight mt-0.5",
+						children: activeSeg ? formatVal(activeSeg.value) : centerValue
+					}),
+					activeSeg && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "text-[9.5px] font-bold tabular-nums mt-0.5",
+						style: { color: activeSeg.color },
+						children: fmtPct(activeSeg.share * 100, isEn, 1)
+					})
+				]
 			})]
 		}), /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
-			className: "flex-1 w-full min-w-0 flex flex-col gap-1",
+			className: "flex-1 w-full min-w-0 flex flex-col gap-1.5",
 			children: segments.map((seg) => {
 				const isSel = selectedId === seg.id;
+				const isHov = hoverId === seg.id;
+				const isDim = Boolean(selectedId && !isSel);
+				const relPct = Math.max(4, Math.round(seg.share / maxShare * 100));
 				return /* @__PURE__ */ import_jsx_runtime.jsx("li", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: () => onSelect?.(seg.id),
 					onMouseEnter: () => setHoverId(seg.id),
 					onMouseLeave: () => setHoverId(null),
 					disabled: !onSelect,
-					className: `w-full flex items-center justify-between gap-2 px-2 py-1 rounded-md text-left transition-all text-[10.5px] ${onSelect ? "cursor-pointer hover:bg-[#EDF5F3]" : "cursor-default"} ${isSel ? "bg-[#E6F4F0] ring-1 ring-[#059669]/40 font-semibold" : ""} ${Boolean(selectedId && !isSel) ? "opacity-45" : "opacity-100"}`,
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-						className: "flex items-center gap-1.5 min-w-0",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "w-2.5 h-2.5 rounded-[3px] shrink-0",
-							style: { backgroundColor: seg.color }
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "truncate text-[#0F172A]",
-							children: seg.label
+					className: `w-full flex flex-col gap-1 px-2.5 py-1.5 rounded-lg text-left transition-all text-[10.5px] ${onSelect ? "cursor-pointer hover:bg-[#ECF4F1]" : "cursor-default"} ${isSel ? "bg-[#E4F3EE] ring-1 ring-[#059669]/45 font-semibold" : isHov ? "bg-[#EFF6F3]" : ""} ${isDim ? "opacity-42" : "opacity-100"}`,
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center justify-between gap-2 w-full min-w-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "flex items-center gap-1.5 min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "w-2.5 h-2.5 rounded-[3px] shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.18)]",
+								style: { backgroundColor: seg.color }
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "truncate text-[#0F172A] font-medium",
+								children: seg.label
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "shrink-0 tabular-nums text-[#1E293B] font-semibold whitespace-nowrap",
+							children: [
+								formatVal(seg.value),
+								" ",
+								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "text-[#64748B] font-medium",
+									children: [
+										"(",
+										fmtPct(seg.share * 100, isEn, 1),
+										")"
+									]
+								})
+							]
 						})]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-						className: "shrink-0 tabular-nums text-[#334155] font-medium whitespace-nowrap",
-						children: [
-							formatVal(seg.value),
-							" ",
-							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "text-[#64748B]",
-								children: [
-									"(",
-									fmtPct(seg.share * 100, isEn, 1),
-									")"
-								]
-							})
-						]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "w-full h-[3.5px] rounded-full bg-[#E2ECE8] overflow-hidden",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "h-full rounded-full transition-all duration-300",
+							style: {
+								width: `${relPct}%`,
+								backgroundColor: seg.color
+							}
+						})
 					})]
 				}) }, seg.id);
 			})
 		})]
 	});
 }
-function TiBarChart({ data, color = TI.emeraldDark, peakColor = TI.emeraldDeep, height = 178, formatVal, formatAxis, refLine, refLabel, selectedKey, onSelect, showAllLabels = true }) {
+function TiBarChart({ data, color = TI.emeraldDark, peakColor = TI.emeraldDeep, height = 186, formatVal, formatAxis, refLine, refLabel, selectedKey, onSelect, showAllLabels = true, showTrend = false }) {
 	const { isEn } = useLanguage();
 	const uid = import_react.useId().replace(/:/g, "");
 	const [hoverIdx, setHoverIdx] = import_react.useState(null);
@@ -33655,13 +33791,12 @@ function TiBarChart({ data, color = TI.emeraldDark, peakColor = TI.emeraldDeep, 
 	const W = 520;
 	const H = height;
 	const padL = 40;
-	const padR = refLine !== void 0 ? 48 : 12;
-	const padT = 22;
+	const padT = 26;
 	const padB = data.some((d) => d.sublabel) ? 38 : 26;
-	const plotW = 480 - padR;
+	const plotW = 466;
 	const plotH = H - padT - padB;
 	const rawMax = Math.max(...data.map((d) => d.value), refLine ?? 0, 1);
-	const yMax = rawMax * 1.18;
+	const yMax = rawMax * 1.2;
 	const yTicks = [
 		0,
 		.5,
@@ -33670,9 +33805,29 @@ function TiBarChart({ data, color = TI.emeraldDark, peakColor = TI.emeraldDeep, 
 	const axisFmt = formatAxis ?? ((v) => fmtNum(v, isEn, rawMax < 10 ? 1 : 0));
 	const maxVal = Math.max(...data.map((d) => d.value));
 	const slotW = plotW / data.length;
-	const barW = Math.min(46, Math.max(12, slotW * .62));
+	const barW = Math.min(44, Math.max(12, slotW * .62));
 	const hoverItem = hoverIdx !== null ? data[hoverIdx] : null;
 	const showLabel = (i) => showAllLabels || data.length <= 9 || i === 0 || i === data.length - 1 || i % 2 === 0;
+	const points = data.map((d, i) => {
+		const cx = padL + slotW * i + slotW / 2;
+		const bh = Math.max(2, d.value / yMax * plotH);
+		return {
+			d,
+			i,
+			cx,
+			bh,
+			y: padT + plotH - bh
+		};
+	});
+	const trendPath = showTrend && points.length > 1 ? smoothSplinePath(points.map((p) => ({
+		x: p.cx,
+		y: p.y
+	}))) : "";
+	const areaPath = showTrend && points.length > 1 ? `${trendPath} L ${points[points.length - 1].cx.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${points[0].cx.toFixed(1)} ${(padT + plotH).toFixed(1)} Z` : "";
+	const refY = refLine !== void 0 && refLine > 0 ? padT + plotH - refLine / yMax * plotH : void 0;
+	const badgeW = refLabel ? Math.max(38, refLabel.length * 5.6 + 14) : 0;
+	const hoverCx = hoverIdx !== null ? points[hoverIdx].cx : 0;
+	const tooltipLeftPct = Math.min(82, Math.max(18, hoverCx / W * 100));
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "relative w-full min-w-0",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
@@ -33680,76 +33835,98 @@ function TiBarChart({ data, color = TI.emeraldDark, peakColor = TI.emeraldDeep, 
 			className: "w-full h-auto overflow-visible block",
 			onMouseLeave: () => setHoverIdx(null),
 			children: [
-				/* @__PURE__ */ import_jsx_runtime.jsxs("defs", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
-					id: `tiBar-${uid}`,
-					x1: "0",
-					y1: "0",
-					x2: "0",
-					y2: "1",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
-						offset: "0%",
-						stopColor: color,
-						stopOpacity: "1"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("stop", {
-						offset: "100%",
-						stopColor: color,
-						stopOpacity: "0.72"
-					})]
-				}), /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
-					id: `tiPeak-${uid}`,
-					x1: "0",
-					y1: "0",
-					x2: "0",
-					y2: "1",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
-						offset: "0%",
-						stopColor: peakColor,
-						stopOpacity: "1"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("stop", {
-						offset: "100%",
-						stopColor: color,
-						stopOpacity: "0.88"
-					})]
-				})] }),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("defs", { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+						id: `tiBar-${uid}`,
+						x1: "0",
+						y1: "0",
+						x2: "0",
+						y2: "1",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+							offset: "0%",
+							stopColor: color,
+							stopOpacity: "1"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+							offset: "100%",
+							stopColor: color,
+							stopOpacity: "0.62"
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+						id: `tiPeak-${uid}`,
+						x1: "0",
+						y1: "0",
+						x2: "0",
+						y2: "1",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+							offset: "0%",
+							stopColor: peakColor,
+							stopOpacity: "1"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+							offset: "100%",
+							stopColor: color,
+							stopOpacity: "0.82"
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+						id: `tiArea-${uid}`,
+						x1: "0",
+						y1: "0",
+						x2: "0",
+						y2: "1",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+							offset: "0%",
+							stopColor: peakColor,
+							stopOpacity: "0.16"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+							offset: "100%",
+							stopColor: color,
+							stopOpacity: "0.01"
+						})]
+					})
+				] }),
 				yTicks.map((tv) => {
 					const y = padT + plotH - tv / yMax * plotH;
+					const isBase = tv === 0;
 					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 						x1: padL,
-						x2: W - padR,
+						x2: 506,
 						y1: y,
 						y2: y,
-						stroke: TI.grid,
-						strokeDasharray: "2 3"
+						stroke: isBase ? TI.baseline : TI.grid,
+						strokeWidth: isBase ? 1.15 : 1,
+						strokeDasharray: isBase ? void 0 : "2.5 3.5"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
-						x: 34,
+						x: 33,
 						y: y + 3,
 						textAnchor: "end",
-						className: "fill-[#526360] text-[9.5px] tabular-nums",
+						className: "fill-[#526360] text-[9.5px] font-medium tabular-nums",
 						children: axisFmt(tv)
 					})] }, tv);
 				}),
-				refLine !== void 0 && refLine > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
-					x1: padL,
-					x2: W - padR,
-					y1: padT + plotH - refLine / yMax * plotH,
-					y2: padT + plotH - refLine / yMax * plotH,
-					stroke: TI.slateDark,
-					strokeWidth: "1.2",
-					strokeDasharray: "4 3"
-				}), refLabel && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: W - padR + 4,
-					y: padT + plotH - refLine / yMax * plotH + 3,
-					className: "fill-[#334155] text-[9px] font-semibold tabular-nums",
-					children: refLabel
-				})] }),
-				data.map((d, i) => {
-					const cx = padL + slotW * i + slotW / 2;
-					const bh = Math.max(2, d.value / yMax * plotH);
-					const y = padT + plotH - bh;
+				areaPath && /* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: areaPath,
+					fill: `url(#tiArea-${uid})`,
+					className: "pointer-events-none"
+				}),
+				hoverIdx !== null && /* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: hoverCx,
+					x2: hoverCx,
+					y1: padT,
+					y2: padT + plotH,
+					stroke: TI.emerald,
+					strokeOpacity: "0.4",
+					strokeWidth: "1",
+					strokeDasharray: "2 2",
+					className: "pointer-events-none"
+				}),
+				points.map(({ d, i, cx, bh, y }) => {
 					const isSel = selectedKey === d.key;
 					const isHov = hoverIdx === i;
 					const isPeak = d.value === maxVal;
 					const isDim = Boolean(selectedKey && !isSel);
+					const bx = cx - barW / 2;
+					const barPath = topRoundedBarPath(bx, y, barW, bh, 4.5);
 					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
 						className: onSelect ? "cursor-pointer" : "",
 						onMouseEnter: () => setHoverIdx(i),
@@ -33763,30 +33940,41 @@ function TiBarChart({ data, color = TI.emeraldDark, peakColor = TI.emeraldDeep, 
 								fill: isHov ? "rgba(5, 150, 105, 0.08)" : "transparent",
 								rx: "4"
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
-								x: cx - barW / 2,
-								y,
-								width: barW,
-								height: bh,
-								rx: "4",
+							/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+								d: barPath,
 								fill: isSel || isPeak ? `url(#tiPeak-${uid})` : `url(#tiBar-${uid})`,
-								opacity: isDim ? .35 : 1,
-								stroke: isSel ? TI.emeraldDeep : "none",
-								strokeWidth: isSel ? 1.5 : 0,
+								opacity: isDim ? .32 : isHov ? 1 : .96,
+								stroke: isSel ? TI.emeraldDeep : isHov ? peakColor : "none",
+								strokeWidth: isSel ? 1.5 : isHov ? .9 : 0,
 								className: "transition-opacity duration-150"
+							}),
+							bh > 6 && /* @__PURE__ */ import_jsx_runtime.jsx("line", {
+								x1: bx + 3,
+								x2: bx + barW - 3,
+								y1: y + 1.5,
+								y2: y + 1.5,
+								stroke: "#FFFFFF",
+								strokeOpacity: isDim ? .15 : .48,
+								strokeWidth: "1.25",
+								strokeLinecap: "round",
+								className: "pointer-events-none"
 							}),
 							(showLabel(i) || isHov || isSel) && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 								x: cx,
-								y: Math.max(10, y - 5),
+								y: Math.max(11, y - (showTrend ? 8 : 5)),
 								textAnchor: "middle",
-								className: `text-[9px] tabular-nums ${isSel || isPeak || isHov ? "fill-[#064E3B] font-bold" : "fill-[#334155] font-medium"}`,
+								style: { paintOrder: "stroke" },
+								stroke: "#FFFFFF",
+								strokeWidth: "2.5",
+								strokeLinejoin: "round",
+								className: `text-[9px] tabular-nums ${isSel || isPeak || isHov ? "fill-[#064E3B] font-bold" : "fill-[#334155] font-semibold"}`,
 								children: formatVal(d.value)
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 								x: cx,
 								y: padT + plotH + 14,
 								textAnchor: "middle",
-								className: `text-[9.5px] ${isSel || isHov ? "fill-[#064E3B] font-bold" : "fill-[#526360]"}`,
+								className: `text-[9.5px] ${isSel || isHov ? "fill-[#064E3B] font-bold" : "fill-[#526360] font-medium"}`,
 								children: d.label
 							}),
 							d.sublabel && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -33798,29 +33986,83 @@ function TiBarChart({ data, color = TI.emeraldDark, peakColor = TI.emeraldDeep, 
 							})
 						]
 					}, d.key);
+				}),
+				trendPath && /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+					className: "pointer-events-none",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+						d: trendPath,
+						fill: "none",
+						stroke: TI.header,
+						strokeOpacity: "0.65",
+						strokeWidth: "1.75",
+						strokeLinecap: "round"
+					}), points.map(({ d, i, cx, y }) => {
+						const isActive = hoverIdx === i || selectedKey === d.key;
+						return /* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+							cx,
+							cy: y,
+							r: isActive ? 4 : 2.6,
+							fill: isActive ? TI.emeraldMid : "#FFFFFF",
+							stroke: isActive ? TI.header : peakColor,
+							strokeWidth: isActive ? 1.8 : 1.5
+						}, `pt-${d.key}`);
+					})]
+				}),
+				refY !== void 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+					className: "pointer-events-none",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+						x1: padL,
+						x2: 506,
+						y1: refY,
+						y2: refY,
+						stroke: TI.header,
+						strokeOpacity: "0.7",
+						strokeWidth: "1.25",
+						strokeDasharray: "4.5 3.5"
+					}), refLabel && /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+						transform: `translate(${506 - badgeW}, ${Math.max(2, refY - 17)})`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							width: badgeW,
+							height: 14,
+							rx: "4",
+							fill: TI.header,
+							fillOpacity: "0.92"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: badgeW / 2,
+							y: 9.8,
+							textAnchor: "middle",
+							className: "fill-[#A7F3D0] text-[8px] font-bold tabular-nums",
+							children: refLabel
+						})]
+					})]
 				})
 			]
 		}), hoverItem && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "absolute top-0 right-1 pointer-events-none rounded-lg bg-[#0F1E1C]/95 text-white px-2.5 py-1.5 text-[10px] shadow-lg border border-[#2A4743] tabular-nums z-10",
-			children: [
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "font-semibold text-[#A7F3D0]",
-					children: [hoverItem.label, hoverItem.sublabel ? ` ${hoverItem.sublabel}` : ""]
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "font-bold",
+			className: "absolute -top-1 -translate-x-1/2 pointer-events-none rounded-lg bg-[#0F1E1C]/95 text-white px-2.5 py-1.5 text-[10px] shadow-xl border border-[#2F5750] tabular-nums z-10 whitespace-nowrap",
+			style: { left: `${tooltipLeftPct}%` },
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "font-semibold text-[#A7F3D0]",
+				children: [hoverItem.label, hoverItem.sublabel ? ` ${hoverItem.sublabel}` : ""]
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex items-center gap-2",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: "font-bold text-[11px]",
 					children: formatVal(hoverItem.value)
-				}),
-				onSelect && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "text-[9px] text-white/65 mt-0.5",
-					children: isEn ? "Click to filter" : "Clic para filtrar"
-				})
-			]
+				}), refLine !== void 0 && refLine > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+					className: `text-[9px] font-semibold ${hoverItem.value >= refLine ? "text-[#6EE7B7]" : "text-[#FCD34D]"}`,
+					children: [
+						hoverItem.value >= refLine ? "+" : "",
+						fmtNum((hoverItem.value - refLine) / refLine * 100, isEn, 0),
+						"%"
+					]
+				})]
+			})]
 		})]
 	});
 }
-function TiMultiBarChart({ data, series, mode = "grouped", height = 205, formatVal, selectedKey, onSelect, hiddenKeys = [], onToggleSeries }) {
+function TiMultiBarChart({ data, series, mode = "grouped", height = 212, formatVal, formatAxis, selectedKey, onSelect, hiddenKeys = [], onToggleSeries }) {
 	const { isEn } = useLanguage();
+	const uid = import_react.useId().replace(/:/g, "");
 	const [hoverIdx, setHoverIdx] = import_react.useState(null);
 	const visible = series.filter((s) => !hiddenKeys.includes(s.key));
 	if (data.length === 0 || visible.length === 0) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -33830,11 +34072,11 @@ function TiMultiBarChart({ data, series, mode = "grouped", height = 205, formatV
 	const W = 560;
 	const H = height;
 	const padL = 42;
-	const padT = 16;
+	const padT = 18;
 	const padB = data.some((d) => d.sublabel) ? 38 : 26;
-	const plotW = 506;
+	const plotW = 504;
 	const plotH = H - padT - padB;
-	const yMax = mode === "percent" ? 100 : mode === "stacked" ? Math.max(...data.map((d) => visible.reduce((sum, s) => sum + (d.values[s.key] ?? 0), 0)), 1) * 1.16 : Math.max(...data.flatMap((d) => visible.map((s) => d.values[s.key] ?? 0)), 1) * 1.16;
+	const yMax = mode === "percent" ? 100 : mode === "stacked" ? Math.max(...data.map((d) => visible.reduce((sum, s) => sum + (d.values[s.key] ?? 0), 0)), 1) * 1.18 : Math.max(...data.flatMap((d) => visible.map((s) => d.values[s.key] ?? 0)), 1) * 1.2;
 	const yTicks = mode === "percent" ? [
 		0,
 		25,
@@ -33849,19 +34091,22 @@ function TiMultiBarChart({ data, series, mode = "grouped", height = 205, formatV
 	const slotW = plotW / data.length;
 	const hoverItem = hoverIdx !== null ? data[hoverIdx] : null;
 	const hoverTotal = hoverItem ? visible.reduce((sum, s) => sum + (hoverItem.values[s.key] ?? 0), 0) : 0;
+	const axisFmt = formatAxis ?? ((v) => fmtCompact(v, isEn));
+	const hoverCx = hoverIdx !== null ? padL + slotW * hoverIdx + slotW / 2 : 0;
+	const tooltipLeftPct = Math.min(78, Math.max(22, hoverCx / W * 100));
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "flex flex-col gap-2 min-w-0",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-			className: "flex flex-wrap items-center gap-2",
+			className: "flex flex-wrap items-center gap-1.5",
 			children: series.map((s) => {
 				const isHidden = hiddenKeys.includes(s.key);
 				return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: () => onToggleSeries?.(s.key),
 					disabled: !onToggleSeries,
-					className: `inline-flex items-center gap-1.5 text-[10px] font-medium px-2 py-0.5 rounded transition-opacity ${onToggleSeries ? "cursor-pointer hover:bg-[#EDF5F3]" : "cursor-default"} ${isHidden ? "opacity-40 line-through" : "opacity-100 text-[#334155]"}`,
+					className: `inline-flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-md border transition-all ${onToggleSeries ? "cursor-pointer hover:bg-[#EAF3F0]" : "cursor-default"} ${isHidden ? "opacity-40 line-through border-transparent text-[#64748B]" : "opacity-100 border-[#D9E5E1] bg-white/80 text-[#1E293B]"}`,
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "w-2.5 h-2.5 rounded-[3px] shrink-0",
+						className: "w-2.5 h-2.5 rounded-[3px] shrink-0 shadow-[0_1px_1px_rgba(0,0,0,0.16)]",
 						style: { backgroundColor: s.color }
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: s.label })]
 				}, s.key);
@@ -33872,101 +34117,156 @@ function TiMultiBarChart({ data, series, mode = "grouped", height = 205, formatV
 				viewBox: `0 0 ${W} ${H}`,
 				className: "w-full h-auto overflow-visible block",
 				onMouseLeave: () => setHoverIdx(null),
-				children: [yTicks.map((tv) => {
-					const y = padT + plotH - tv / yMax * plotH;
-					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
-						x1: padL,
-						x2: 548,
-						y1: y,
-						y2: y,
-						stroke: TI.grid,
-						strokeDasharray: "2 3"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
-						x: 36,
-						y: y + 3,
-						textAnchor: "end",
-						className: "fill-[#526360] text-[9.5px] tabular-nums",
-						children: mode === "percent" ? `${tv}%` : formatVal(Math.round(tv))
-					})] }, tv);
-				}), data.map((d, i) => {
-					const cx = padL + slotW * i + slotW / 2;
-					const isSel = selectedKey === d.key;
-					const isHov = hoverIdx === i;
-					const isDim = Boolean(selectedKey && !isSel);
-					const colTotal = visible.reduce((sum, s) => sum + (d.values[s.key] ?? 0), 0) || 1;
-					const stackedW = Math.min(44, Math.max(14, slotW * .58));
-					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
-						className: onSelect ? "cursor-pointer" : "",
-						onMouseEnter: () => setHoverIdx(i),
-						onClick: () => onSelect?.(d.key),
-						opacity: isDim ? .35 : 1,
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
-								x: padL + slotW * i,
-								y: padT,
-								width: slotW,
-								height: plotH,
-								fill: isHov ? "rgba(5, 150, 105, 0.07)" : "transparent",
-								rx: "4"
-							}),
-							mode === "grouped" ? (() => {
-								const groupW = Math.min(slotW * .78, visible.length * 22);
-								const singleW = Math.max(6, (groupW - (visible.length - 1) * 3) / visible.length);
-								const startX = cx - groupW / 2;
-								return visible.map((s, si) => {
-									const val = d.values[s.key] ?? 0;
-									const bh = Math.max(2, val / yMax * plotH);
-									return /* @__PURE__ */ import_jsx_runtime.jsx("rect", {
-										x: startX + si * (singleW + 3),
-										y: padT + plotH - bh,
-										width: singleW,
-										height: bh,
-										rx: "3",
-										fill: s.color
-									}, s.key);
-								});
-							})() : (() => {
-								let yCursor = padT + plotH;
-								return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [visible.map((s, si) => {
-									const rawVal = d.values[s.key] ?? 0;
-									const scaled = mode === "percent" ? rawVal / colTotal * 100 : rawVal;
-									const bh = Math.max(0, scaled / yMax * plotH);
-									yCursor -= bh;
-									return /* @__PURE__ */ import_jsx_runtime.jsx("rect", {
-										x: cx - stackedW / 2,
-										y: yCursor,
-										width: stackedW,
-										height: bh,
-										rx: si === visible.length - 1 ? 3 : 0,
-										fill: s.color
-									}, s.key);
-								}), mode === "stacked" && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: series.map((s) => /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+						id: `tiM-${uid}-${s.key}`,
+						x1: "0",
+						y1: "0",
+						x2: "0",
+						y2: "1",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+							offset: "0%",
+							stopColor: s.color,
+							stopOpacity: "1"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+							offset: "100%",
+							stopColor: s.color,
+							stopOpacity: "0.76"
+						})]
+					}, `g-${s.key}`)) }),
+					yTicks.map((tv) => {
+						const y = padT + plotH - tv / yMax * plotH;
+						const isBase = tv === 0;
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: padL,
+							x2: 546,
+							y1: y,
+							y2: y,
+							stroke: isBase ? TI.baseline : TI.grid,
+							strokeWidth: isBase ? 1.15 : 1,
+							strokeDasharray: isBase ? void 0 : "2.5 3.5"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 35,
+							y: y + 3,
+							textAnchor: "end",
+							className: "fill-[#526360] text-[9.5px] font-medium tabular-nums",
+							children: mode === "percent" ? `${tv}%` : axisFmt(Math.round(tv))
+						})] }, tv);
+					}),
+					data.map((d, i) => {
+						const cx = padL + slotW * i + slotW / 2;
+						const isSel = selectedKey === d.key;
+						const isHov = hoverIdx === i;
+						const isDim = Boolean(selectedKey && !isSel);
+						const colTotal = visible.reduce((sum, s) => sum + (d.values[s.key] ?? 0), 0) || 1;
+						const stackedW = Math.min(46, Math.max(16, slotW * .6));
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+							className: onSelect ? "cursor-pointer" : "",
+							onMouseEnter: () => setHoverIdx(i),
+							onClick: () => onSelect?.(d.key),
+							opacity: isDim ? .34 : 1,
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+									x: padL + slotW * i,
+									y: padT,
+									width: slotW,
+									height: plotH,
+									fill: isHov ? "rgba(5, 150, 105, 0.08)" : "transparent",
+									rx: "4"
+								}),
+								mode === "grouped" ? (() => {
+									const groupW = Math.min(slotW * .8, visible.length * 24);
+									const singleW = Math.max(6, (groupW - (visible.length - 1) * 3) / visible.length);
+									const startX = cx - groupW / 2;
+									return visible.map((s, si) => {
+										const val = d.values[s.key] ?? 0;
+										const bh = Math.max(2, val / yMax * plotH);
+										const bx = startX + si * (singleW + 3);
+										const by = padT + plotH - bh;
+										return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+												d: topRoundedBarPath(bx, by, singleW, bh, 3.5),
+												fill: `url(#tiM-${uid}-${s.key})`
+											}),
+											bh > 6 && /* @__PURE__ */ import_jsx_runtime.jsx("line", {
+												x1: bx + 2,
+												x2: bx + singleW - 2,
+												y1: by + 1.4,
+												y2: by + 1.4,
+												stroke: "#FFFFFF",
+												strokeOpacity: "0.4",
+												strokeWidth: "1",
+												strokeLinecap: "round"
+											}),
+											(isHov || singleW >= 15 && data.length <= 10) && val > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+												x: bx + singleW / 2,
+												y: Math.max(10, by - 4),
+												textAnchor: "middle",
+												className: "fill-[#334155] text-[7.8px] font-semibold tabular-nums",
+												children: fmtCompact(val, isEn)
+											})
+										] }, s.key);
+									});
+								})() : (() => {
+									let yCursor = padT + plotH;
+									const lastNonZeroIdx = [...visible].map((s, idx) => (d.values[s.key] ?? 0) > 0 ? idx : -1).filter((idx) => idx >= 0).pop();
+									return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [visible.map((s, si) => {
+										const rawVal = d.values[s.key] ?? 0;
+										const pctVal = rawVal / colTotal * 100;
+										const bh = Math.max(0, (mode === "percent" ? pctVal : rawVal) / yMax * plotH);
+										yCursor -= bh;
+										const bx = cx - stackedW / 2;
+										const isTop = si === lastNonZeroIdx;
+										const barPath = isTop ? topRoundedBarPath(bx, yCursor, stackedW, bh, 4) : "";
+										return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [isTop ? /* @__PURE__ */ import_jsx_runtime.jsx("path", {
+											d: barPath,
+											fill: `url(#tiM-${uid}-${s.key})`,
+											stroke: "#FFFFFF",
+											strokeWidth: "1"
+										}) : bh > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+											x: bx,
+											y: yCursor,
+											width: stackedW,
+											height: bh,
+											fill: `url(#tiM-${uid}-${s.key})`,
+											stroke: "#FFFFFF",
+											strokeWidth: "1"
+										}), mode === "percent" && bh >= 16 && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+											x: cx,
+											y: yCursor + bh / 2 + 3,
+											textAnchor: "middle",
+											className: "fill-white text-[8.5px] font-bold tabular-nums pointer-events-none",
+											children: `${Math.round(pctVal)}%`
+										})] }, s.key);
+									}), mode === "stacked" && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+										x: cx,
+										y: Math.max(10, yCursor - 5),
+										textAnchor: "middle",
+										className: `text-[8.5px] font-bold tabular-nums ${isHov || isSel ? "fill-[#064E3B]" : "fill-[#0F172A]"}`,
+										children: fmtCompact(colTotal, isEn)
+									})] });
+								})(),
+								/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 									x: cx,
-									y: Math.max(10, yCursor - 4),
+									y: padT + plotH + 14,
 									textAnchor: "middle",
-									className: "fill-[#0F172A] text-[8.5px] font-bold tabular-nums",
-									children: formatVal(colTotal)
-								})] });
-							})(),
-							/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-								x: cx,
-								y: padT + plotH + 14,
-								textAnchor: "middle",
-								className: `text-[9.5px] ${isSel || isHov ? "fill-[#064E3B] font-bold" : "fill-[#526360]"}`,
-								children: d.label
-							}),
-							d.sublabel && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
-								x: cx,
-								y: padT + plotH + 26,
-								textAnchor: "middle",
-								className: "fill-[#7B8E89] text-[8px] tabular-nums",
-								children: d.sublabel
-							})
-						]
-					}, d.key);
-				})]
+									className: `text-[9.5px] ${isSel || isHov ? "fill-[#064E3B] font-bold" : "fill-[#526360] font-medium"}`,
+									children: d.label
+								}),
+								d.sublabel && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+									x: cx,
+									y: padT + plotH + 26,
+									textAnchor: "middle",
+									className: "fill-[#7B8E89] text-[8px] tabular-nums",
+									children: d.sublabel
+								})
+							]
+						}, d.key);
+					})
+				]
 			}), hoverItem && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "absolute top-0 right-1 pointer-events-none rounded-lg bg-[#0F1E1C]/95 text-white px-2.5 py-2 text-[10px] shadow-lg border border-[#2A4743] tabular-nums z-10 min-w-[140px]",
+				className: "absolute -top-1 -translate-x-1/2 pointer-events-none rounded-lg bg-[#0F1E1C]/95 text-white px-2.5 py-2 text-[10px] shadow-xl border border-[#2F5750] tabular-nums z-10 min-w-[148px]",
+				style: { left: `${tooltipLeftPct}%` },
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "font-semibold text-[#A7F3D0] mb-1",
@@ -33982,7 +34282,10 @@ function TiMultiBarChart({ data, series, mode = "grouped", height = 205, formatV
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "w-2 h-2 rounded-[2px] shrink-0",
 									style: { backgroundColor: s.color }
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: s.label })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "truncate max-w-[92px]",
+									children: s.label
+								})]
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "font-semibold",
 								children: mode === "percent" ? fmtPct(pct, isEn, 1) : formatVal(v)
@@ -34000,19 +34303,20 @@ function TiMultiBarChart({ data, series, mode = "grouped", height = 205, formatV
 }
 function TiBubbleChart({ data, selectedId, onSelect }) {
 	const { isEn } = useLanguage();
+	const uid = import_react.useId().replace(/:/g, "");
 	const [hoverId, setHoverId] = import_react.useState(null);
 	if (data.length === 0) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "py-10 text-center text-[11px] text-[#526360]",
 		children: isEn ? "No clients match active filters" : "Sin clientes para los filtros activos"
 	});
 	const W = 540;
-	const H = 225;
-	const padL = 54;
-	const padT = 18;
-	const plotW = 466;
-	const plotH = 173;
-	const maxX = Math.max(...data.map((d) => d.x), 1) * 1.12;
-	const maxY = Math.max(...data.map((d) => d.y), 1) * 1.18;
+	const H = 228;
+	const padL = 52;
+	const padT = 16;
+	const plotW = 470;
+	const plotH = 178;
+	const maxX = Math.max(...data.map((d) => d.x), 1) * 1.14;
+	const maxY = Math.max(...data.map((d) => d.y), 1) * 1.22;
 	const xTicks = [
 		0,
 		.33,
@@ -34025,119 +34329,329 @@ function TiBubbleChart({ data, selectedId, onSelect }) {
 		1
 	].map((t) => t * maxY);
 	const hovered = data.find((d) => d.id === hoverId);
+	const refSlope = .15;
+	const xAtTop = maxY / refSlope;
+	const refEndX = xAtTop <= maxX ? padL + xAtTop / maxX * plotW : 522;
+	const refEndY = xAtTop <= maxX ? padT : 194 - maxX * refSlope / maxY * plotH;
+	const bubbles = data.map((d) => ({
+		...d,
+		cx: padL + d.x / maxX * plotW,
+		cy: 194 - d.y / maxY * plotH,
+		r: 5.5 + Math.sqrt(Math.max(0, d.y) / maxY) * 13.5
+	}));
+	const sortedByDebt = [...bubbles].sort((a, b) => b.y - a.y);
+	const sortedBySales = [...bubbles].sort((a, b) => b.x - a.x);
+	const autoLabelIds = /* @__PURE__ */ new Set([...sortedByDebt.slice(0, 3).map((d) => d.id), ...sortedBySales.slice(0, 1).map((d) => d.id)]);
+	const placedBoxes = [];
+	const labelPositions = /* @__PURE__ */ new Map();
+	for (const b of [...bubbles].sort((a, c) => c.y - a.y)) {
+		if (!autoLabelIds.has(b.id) && b.id !== selectedId && b.id !== hoverId) continue;
+		const estW = Math.max(38, b.label.length * 5.2);
+		const estH = 11;
+		const candidates = [
+			{
+				x: b.cx,
+				y: b.cy - b.r - 6,
+				anchor: "middle"
+			},
+			{
+				x: b.cx + b.r + 6,
+				y: b.cy + 3,
+				anchor: "start"
+			},
+			{
+				x: b.cx,
+				y: b.cy + b.r + 12,
+				anchor: "middle"
+			},
+			{
+				x: b.cx - b.r - 6,
+				y: b.cy + 3,
+				anchor: "end"
+			}
+		];
+		const isPriority = b.id === hoverId || b.id === selectedId;
+		let chosen = null;
+		for (const cand of candidates) {
+			const x1 = cand.anchor === "start" ? cand.x : cand.anchor === "end" ? cand.x - estW : cand.x - estW / 2;
+			const x2 = x1 + estW;
+			const y1 = cand.y - estH;
+			const y2 = cand.y + 2;
+			if (x1 < 54 || x2 > 520 || y1 < 17 || y2 > 193) continue;
+			const hitsCircle = bubbles.some((other) => {
+				if (other.id === b.id) return false;
+				const nearX = Math.max(x1, Math.min(other.cx, x2));
+				const nearY = Math.max(y1, Math.min(other.cy, y2));
+				return Math.hypot(nearX - other.cx, nearY - other.cy) < other.r + 3;
+			});
+			const hitsLabel = placedBoxes.some((p) => !(x2 + 2 < p.x1 || x1 - 2 > p.x2 || y2 + 2 < p.y1 || y1 - 2 > p.y2));
+			if (!hitsCircle && !hitsLabel) {
+				chosen = {
+					...cand,
+					box: {
+						x1,
+						y1,
+						x2,
+						y2
+					}
+				};
+				break;
+			}
+		}
+		if (!chosen && isPriority) {
+			const fallback = candidates[0];
+			const fx = Math.min(512, Math.max(62, fallback.x));
+			const fy = fallback.y < 26 ? b.cy + b.r + 12 : fallback.y;
+			chosen = {
+				x: fx,
+				y: fy,
+				anchor: "middle",
+				box: {
+					x1: fx - estW / 2,
+					y1: fy - estH,
+					x2: fx + estW / 2,
+					y2: fy + 2
+				}
+			};
+		}
+		if (chosen) {
+			placedBoxes.push(chosen.box);
+			labelPositions.set(b.id, {
+				x: chosen.x,
+				y: chosen.y,
+				anchor: chosen.anchor
+			});
+		}
+	}
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "relative w-full min-w-0",
-		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
-			viewBox: `0 0 ${W} ${H}`,
-			className: "w-full h-auto overflow-visible block",
-			onMouseLeave: () => setHoverId(null),
-			children: [
-				yTicks.map((tv) => {
-					const y = 191 - tv / maxY * plotH;
-					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
-						x1: padL,
-						x2: 520,
-						y1: y,
-						y2: y,
-						stroke: TI.grid,
-						strokeDasharray: "2 3"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
-						x: 47,
-						y: y + 3,
-						textAnchor: "end",
-						className: "fill-[#526360] text-[9.5px] tabular-nums",
-						children: `$${fmtNum(tv / 1e6, isEn, 0)}M`
-					})] }, `y-${tv}`);
-				}),
-				xTicks.map((tv) => {
-					const x = padL + tv / maxX * plotW;
-					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
-						x1: x,
-						x2: x,
-						y1: padT,
-						y2: 191,
-						stroke: "#EEF3F1"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
-						x,
-						y: 206,
-						textAnchor: "middle",
-						className: "fill-[#526360] text-[9.5px] tabular-nums",
-						children: `$${fmtNum(tv / 1e6, isEn, 0)}M`
-					})] }, `x-${tv}`);
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 287,
-					y: 221,
-					textAnchor: "middle",
-					className: "fill-[#334155] text-[9.5px] font-semibold",
-					children: isEn ? "Total Sales (ARS Millions)" : "Total Ventas (ARS Millones)"
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 11,
-					y: 104.5,
-					textAnchor: "middle",
-					transform: `rotate(-90 11 104.5)`,
-					className: "fill-[#334155] text-[9.5px] font-semibold",
-					children: isEn ? "Pending Debt" : "Saldo Pendiente"
-				}),
-				data.map((d) => {
-					const cx = padL + d.x / maxX * plotW;
-					const cy = 191 - d.y / maxY * plotH;
-					const r = 6 + Math.sqrt(Math.max(0, d.y) / maxY) * 14;
-					const isSel = selectedId === d.id;
-					const isHov = hoverId === d.id;
-					const isDim = Boolean(selectedId && !isSel);
-					const fill = d.pct >= 40 ? TI.amber : d.pct >= 8 ? TI.emeraldDark : TI.teal;
-					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
-						className: "cursor-pointer",
-						onMouseEnter: () => setHoverId(d.id),
-						onClick: () => onSelect?.(d.id),
-						opacity: isDim ? .25 : 1,
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
-							cx,
-							cy,
-							r: isHov || isSel ? r + 2.5 : r,
-							fill,
-							fillOpacity: isSel || isHov ? .92 : .72,
-							stroke: isSel ? TI.header : "#FFFFFF",
-							strokeWidth: isSel ? 2.2 : 1.5,
-							className: "transition-all duration-150"
-						}), (isSel || isHov || d.y >= maxY * .35 || d.x >= maxX * .65) && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
-							x: cx,
-							y: Math.max(12, cy - r - 5),
+		className: "flex flex-col gap-1.5 min-w-0",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "flex flex-wrap items-center justify-between gap-2 text-[9.5px] text-[#526360]",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-wrap items-center gap-2.5",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "inline-flex items-center gap-1",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "w-2 h-2 rounded-full bg-[#0D9488]",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isEn ? "< 8% Healthy" : "< 8% Sana" })]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "inline-flex items-center gap-1",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "w-2 h-2 rounded-full bg-[#047857]",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isEn ? "8–40% Watch" : "8–40% Control" })]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "inline-flex items-center gap-1",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "w-2 h-2 rounded-full bg-[#D97706]",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isEn ? "≥ 40% High" : "≥ 40% Alta" })]
+					})
+				]
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+				className: "text-[9px] font-medium text-[#64748B]",
+				children: isEn ? "Dashed: 15% ratio" : "Punteada: ratio 15%"
+			})]
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "relative w-full min-w-0",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+				viewBox: `0 0 ${W} ${H}`,
+				className: "w-full h-auto overflow-visible block",
+				onMouseLeave: () => setHoverId(null),
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsx("clipPath", {
+						id: `bubClip-${uid}`,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							x: padL,
+							y: padT,
+							width: plotW,
+							height: plotH,
+							rx: "3"
+						})
+					}) }),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+						clipPath: `url(#bubClip-${uid})`,
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+								points: `${padL},${padT} ${refEndX},${refEndY} ${padL},194`,
+								fill: "#FEF3C7",
+								fillOpacity: "0.32"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+								points: `${padL},194 ${refEndX},${refEndY} 522,${refEndY} 522,194`,
+								fill: "#D1FAE5",
+								fillOpacity: "0.24"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+								x1: padL,
+								y1: 194,
+								x2: refEndX,
+								y2: refEndY,
+								stroke: "#B45309",
+								strokeOpacity: "0.4",
+								strokeWidth: "1.2",
+								strokeDasharray: "4 4"
+							})
+						]
+					}),
+					yTicks.map((tv) => {
+						const y = 194 - tv / maxY * plotH;
+						const isBase = tv === 0;
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: padL,
+							x2: 522,
+							y1: y,
+							y2: y,
+							stroke: isBase ? TI.baseline : TI.grid,
+							strokeWidth: isBase ? 1.15 : 1,
+							strokeDasharray: isBase ? void 0 : "2.5 3.5"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 45,
+							y: y + 3,
+							textAnchor: "end",
+							className: "fill-[#526360] text-[9.5px] font-medium tabular-nums",
+							children: `$${fmtNum(tv / 1e6, isEn, 0)}M`
+						})] }, `y-${tv}`);
+					}),
+					xTicks.map((tv) => {
+						const x = padL + tv / maxX * plotW;
+						const isBase = tv === 0;
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: x,
+							x2: x,
+							y1: padT,
+							y2: 194,
+							stroke: isBase ? TI.baseline : "#E8F0ED",
+							strokeWidth: isBase ? 1.15 : 1
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x,
+							y: 209,
 							textAnchor: "middle",
-							className: "fill-[#0F172A] text-[9px] font-semibold pointer-events-none",
-							children: d.label
-						})]
-					}, d.id);
-				})
-			]
-		}), hovered && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "absolute top-0 right-2 pointer-events-none rounded-lg bg-[#0F1E1C]/95 text-white px-2.5 py-2 text-[10px] shadow-lg border border-[#2A4743] tabular-nums z-10",
-			children: [
-				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "font-bold text-[#A7F3D0]",
-					children: hovered.label
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-					isEn ? "Sales" : "Ventas",
-					": ",
-					fmtMoneyMillions(hovered.x, isEn)
-				] }),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-					isEn ? "Pending" : "Pendiente",
-					": ",
-					fmtMoneyMillions(hovered.y, isEn)
-				] }),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "text-white/80",
-					children: [
-						isEn ? "Debt share" : "% Pendiente",
+							className: "fill-[#526360] text-[9.5px] font-medium tabular-nums",
+							children: `$${fmtNum(tv / 1e6, isEn, 0)}M`
+						})] }, `x-${tv}`);
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 287,
+						y: 224,
+						textAnchor: "middle",
+						className: "fill-[#334155] text-[9.5px] font-semibold",
+						children: isEn ? "Total Sales (ARS Millions)" : "Total Ventas (ARS Millones)"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 11,
+						y: 105,
+						textAnchor: "middle",
+						transform: `rotate(-90 11 105)`,
+						className: "fill-[#334155] text-[9.5px] font-semibold",
+						children: isEn ? "Pending Debt" : "Saldo Pendiente"
+					}),
+					hovered && (() => {
+						const hx = padL + hovered.x / maxX * plotW;
+						const hy = 194 - hovered.y / maxY * plotH;
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+							className: "pointer-events-none",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+									x1: hx,
+									x2: hx,
+									y1: hy,
+									y2: 194,
+									stroke: TI.header,
+									strokeOpacity: "0.45",
+									strokeWidth: "1",
+									strokeDasharray: "3 2.5"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+									x1: padL,
+									x2: hx,
+									y1: hy,
+									y2: hy,
+									stroke: TI.header,
+									strokeOpacity: "0.45",
+									strokeWidth: "1",
+									strokeDasharray: "3 2.5"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+									cx: hx,
+									cy: 194,
+									r: "2.5",
+									fill: TI.header
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+									cx: padL,
+									cy: hy,
+									r: "2.5",
+									fill: TI.header
+								})
+							]
+						});
+					})(),
+					bubbles.map((d) => {
+						const isSel = selectedId === d.id;
+						const isHov = hoverId === d.id;
+						const isDim = Boolean(selectedId && !isSel);
+						const fill = d.pct >= 40 ? "#D97706" : d.pct >= 8 ? "#047857" : "#0D9488";
+						const lp = labelPositions.get(d.id);
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+							className: "cursor-pointer",
+							onMouseEnter: () => setHoverId(d.id),
+							onClick: () => onSelect?.(d.id),
+							opacity: isDim ? .24 : 1,
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+								cx: d.cx,
+								cy: d.cy,
+								r: isHov || isSel ? d.r + 2.5 : d.r,
+								fill,
+								fillOpacity: isSel || isHov ? .92 : .78,
+								stroke: isSel ? TI.header : isHov ? "#0F172A" : "#FFFFFF",
+								strokeWidth: isSel ? 2 : 1.5,
+								className: "transition-all duration-150"
+							}), lp && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+								x: lp.x,
+								y: lp.y,
+								textAnchor: lp.anchor,
+								style: { paintOrder: "stroke" },
+								stroke: "#FFFFFF",
+								strokeWidth: "3",
+								strokeLinejoin: "round",
+								className: "fill-[#0F172A] text-[9px] font-bold pointer-events-none",
+								children: d.label
+							})]
+						}, d.id);
+					})
+				]
+			}), hovered && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "absolute top-0 right-1 pointer-events-none rounded-lg bg-[#0F1E1C]/95 text-white px-2.5 py-2 text-[10px] shadow-xl border border-[#2F5750] tabular-nums z-10",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "font-bold text-[#A7F3D0]",
+						children: hovered.label
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+						isEn ? "Sales" : "Ventas",
 						": ",
-						fmtPct(hovered.pct, isEn, 2)
-					]
-				})
-			]
+						fmtMoneyMillions(hovered.x, isEn)
+					] }),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+						isEn ? "Pending" : "Pendiente",
+						": ",
+						fmtMoneyMillions(hovered.y, isEn)
+					] }),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: `font-semibold ${hovered.pct >= 40 ? "text-[#FCD34D]" : hovered.pct >= 8 ? "text-[#6EE7B7]" : "text-[#5EEAD4]"}`,
+						children: [
+							isEn ? "Debt share" : "% Pendiente",
+							": ",
+							fmtPct(hovered.pct, isEn, 2)
+						]
+					})
+				]
+			})]
 		})]
 	});
 }
@@ -34153,6 +34667,7 @@ function TermoIndDashboardPreview() {
 	const { isEn, t } = useLanguage();
 	const [activePage, setActivePage] = import_react.useState(1);
 	const [fullscreen, setFullscreen] = import_react.useState(false);
+	const previewRef = import_react.useRef(null);
 	const [posFilter, setPosFilter] = import_react.useState("all");
 	const [p1Range, setP1Range] = import_react.useState("all");
 	const [selectedClient, setSelectedClient] = import_react.useState(void 0);
@@ -34755,8 +35270,24 @@ function TermoIndDashboardPreview() {
 																children: fmtMoneyExact(c.totalSales, isEn)
 															}),
 															/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-																className: `py-1.5 px-2.5 text-right tabular-nums font-semibold whitespace-nowrap ${c.pctPending >= 40 ? "text-[#B45309]" : c.pctPending >= 10 ? "text-[#047857]" : "text-[#475569]"}`,
-																children: fmtPct(c.pctPending, isEn, 2)
+																className: "py-1.5 px-2.5 text-right tabular-nums font-semibold whitespace-nowrap",
+																children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+																	className: "inline-flex items-center justify-end gap-2",
+																	children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+																		"aria-hidden": "true",
+																		className: "hidden sm:block w-12 h-1.5 rounded-full bg-[#E3ECE9] overflow-hidden",
+																		children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+																			className: "block h-full rounded-full",
+																			style: {
+																				width: `${Math.min(100, Math.max(3, c.pctPending))}%`,
+																				backgroundColor: c.pctPending >= 40 ? TI.amberMid : c.pctPending >= 10 ? TI.emerald : TI.slateLight
+																			}
+																		})
+																	}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+																		className: c.pctPending >= 40 ? "text-[#B45309]" : c.pctPending >= 10 ? "text-[#047857]" : "text-[#475569]",
+																		children: fmtPct(c.pctPending, isEn, 2)
+																	})]
+																})
 															})
 														]
 													}, c.id);
@@ -34837,6 +35368,10 @@ function TermoIndDashboardPreview() {
 										})),
 										color: TI.slate,
 										peakColor: TI.amber,
+										height: 192,
+										refLine: p2Kpis.hasAbs ? p2Kpis.avgAbs : void 0,
+										refLabel: p2Kpis.hasAbs ? `${t("Prom.", "Avg")} ${fmtNum(p2Kpis.avgAbs, isEn, 1)}%` : void 0,
+										showTrend: true,
 										formatVal: (v) => `${fmtNum(v, isEn, 1)}%`,
 										formatAxis: (v) => `${Math.round(v)}%`,
 										selectedKey: selectedOpsMonth,
@@ -34857,6 +35392,8 @@ function TermoIndDashboardPreview() {
 										})),
 										color: TI.emerald,
 										peakColor: TI.emeraldDeep,
+										height: 192,
+										showTrend: true,
 										formatVal: (v) => fmtNum(v, isEn, 0),
 										selectedKey: selectedOpsMonth,
 										onSelect: (k) => setSelectedOpsMonth((prev) => prev === k ? void 0 : k),
@@ -34877,6 +35414,8 @@ function TermoIndDashboardPreview() {
 										})),
 										color: TI.teal,
 										peakColor: TI.slateDark,
+										height: 192,
+										showTrend: true,
 										formatVal: (v) => fmtNum(v, isEn, 0),
 										selectedKey: selectedOpsMonth,
 										onSelect: (k) => setSelectedOpsMonth((prev) => prev === k ? void 0 : k),
@@ -34902,6 +35441,10 @@ function TermoIndDashboardPreview() {
 									})),
 									color: TI.emeraldDark,
 									peakColor: TI.emeraldDeep,
+									height: 198,
+									refLine: p2Kpis.hasProd ? p2Kpis.avgProd : void 0,
+									refLabel: p2Kpis.hasProd ? `${t("Prom.", "Avg")} ${fmtNum(p2Kpis.avgProd, isEn, 2)}` : void 0,
+									showTrend: true,
 									formatVal: (v) => fmtNum(v, isEn, 2),
 									formatAxis: (v) => fmtNum(v, isEn, 1),
 									selectedKey: selectedOpsMonth,
@@ -34967,7 +35510,7 @@ function TermoIndDashboardPreview() {
 						className: "grid grid-cols-1 lg:grid-cols-12 gap-3",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(TiCard, {
 							title: t("Total Producción por Línea", "Total Production by Line"),
-							subtitle: t("Sin solapamientos", "Redesigned view"),
+							subtitle: t("Unidades por línea", "Units by line"),
 							className: "lg:col-span-6",
 							activeFilter: Boolean(p3Month),
 							onClearFilter: () => setP3Month(void 0),
@@ -35071,9 +35614,10 @@ function TermoIndDashboardPreview() {
 										})),
 										color: sec.color,
 										peakColor: TI.emeraldDeep,
-										height: 158,
+										height: 172,
 										refLine: avg,
-										refLabel: fmtNum(avg, isEn, 1),
+										refLabel: `${t("Prom.", "Avg")} ${fmtNum(avg, isEn, 1)}`,
+										showTrend: true,
 										formatVal: (v) => fmtNum(v, isEn, 2),
 										formatAxis: (v) => fmtNum(v, isEn, 0),
 										showAllLabels: false
@@ -35118,9 +35662,10 @@ function TermoIndDashboardPreview() {
 								})),
 								color: TI.emeraldDark,
 								peakColor: TI.emeraldDeep,
-								height: 208,
+								height: 220,
 								refLine: 100,
 								refLabel: t("Meta 100%", "Target 100%"),
+								showTrend: true,
 								formatVal: (v) => `${Math.round(v)}%`,
 								formatAxis: (v) => `${Math.round(v)}%`
 							})
@@ -35184,9 +35729,10 @@ function TermoIndDashboardPreview() {
 								})),
 								color: TI.teal,
 								peakColor: TI.emeraldDeep,
-								height: 208,
+								height: 220,
 								refLine: 100,
 								refLabel: t("Meta 100%", "Target 100%"),
+								showTrend: true,
 								formatVal: (v) => fmtPct(v, isEn, 2),
 								formatAxis: (v) => `${Math.round(v)}%`
 							})
@@ -35250,69 +35796,66 @@ function TermoIndDashboardPreview() {
 				})]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "preview-light-frame",
+				ref: previewRef,
+				className: "preview-light-frame scroll-mt-20",
 				children: renderReportBody(false)
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "mt-2 border-t border-slate-900/10 dark:border-white/10 pt-5 flex flex-col gap-4",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-wrap items-baseline justify-between gap-2",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-2",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Database, {
-								className: "w-4 h-4 text-primary dark:text-sky-300 shrink-0",
-								"aria-hidden": "true"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("h4", {
-								className: "font-headline font-bold text-base text-on-surface dark:text-white",
-								children: t("TermoInd S.A. · Tablero Financiero y Productivo (6 páginas)", "TermoInd S.A. · Financial & Plant Dashboard (6 pages)")
-							})]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "font-label text-xs text-on-surface-variant dark:text-slate-400",
-							children: t("Power BI · Excel · API Simple Tempo · DAX · Rediseño UX", "Power BI · Excel · Simple Tempo API · DAX · UX Redesign")
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex flex-wrap items-baseline justify-between gap-2",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Database, {
+							className: "w-4 h-4 text-primary dark:text-sky-300 shrink-0",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("h4", {
+							className: "font-headline font-bold text-base text-on-surface dark:text-white",
+							children: t("TermoInd S.A. · Tablero Financiero y Productivo (6 páginas)", "TermoInd S.A. · Financial & Plant Dashboard (6 pages)")
 						})]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "glass-subcard p-4",
-						children: /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs sm:text-[13px] text-on-surface-variant dark:text-slate-300 leading-relaxed max-w-4xl",
-							children: t("Uno de mis primeros tableros integrales en Power BI, reimaginado visualmente en paleta verde esmeralda y gris pizarra. Integra datos financieros de facturación y cobranzas conectados mediante la API de Simple Tempo (Página 1) junto con reportes operativos de producción, productividad y eficiencia consolidados desde Excel (Páginas 2 a 6). Todos los nombres de empresa, clientes y operarios fueron anonimizados.", "One of my earliest end-to-end Power BI dashboards, redesigned in a modern emerald-and-slate palette. It integrates invoicing and receivables directly from the Simple Tempo API (Page 1) alongside plant production, productivity, and efficiency reports consolidated from Excel (Pages 2 to 6). All company, client, and operator names are anonymized.")
-						})
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3",
-						children: TERMO_PAGE_META.map((pg) => {
-							const isCurrent = activePage === pg.id;
-							return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
-								className: `p-4 flex flex-col justify-between gap-2.5 transition-colors ${isCurrent ? "rounded-xl border border-primary/50 dark:border-sky-300/45 bg-white/85 dark:bg-sky-400/15 shadow-sm" : "glass-subcard"}`,
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "font-label text-xs text-on-surface-variant dark:text-slate-400",
+						children: t("Power BI · Excel · API Simple Tempo · DAX", "Power BI · Excel · Simple Tempo API · DAX")
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3",
+					children: TERMO_PAGE_META.map((pg) => {
+						const isCurrent = activePage === pg.id;
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+							className: `p-4 flex flex-col justify-between gap-2.5 transition-colors ${isCurrent ? "rounded-xl border border-primary/50 dark:border-sky-300/45 bg-white/85 dark:bg-sky-400/15 shadow-sm" : "glass-subcard"}`,
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-col gap-1",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex flex-col gap-1",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-start justify-between gap-2",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("h5", {
-											className: "font-label text-xs font-semibold text-primary dark:text-sky-300",
-											children: isEn ? pg.titleEn : pg.titleEs
-										}), !isCurrent && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-											type: "button",
-											onClick: () => setActivePage(pg.id),
-											className: "font-label text-[11px] text-primary dark:text-sky-300 hover:underline cursor-pointer shrink-0",
-											children: t("Ver vista", "Open view")
-										})]
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed",
-										children: isEn ? pg.descEn : pg.descEs
+									className: "flex items-start justify-between gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("h5", {
+										className: "font-label text-xs font-semibold text-primary dark:text-sky-300",
+										children: isEn ? pg.titleEn : pg.titleEs
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => {
+											setActivePage(pg.id);
+											previewRef.current?.scrollIntoView({
+												behavior: "smooth",
+												block: "nearest"
+											});
+										},
+										className: "font-label text-[11px] text-primary dark:text-sky-300 hover:underline cursor-pointer shrink-0",
+										children: t("Ver vista", "Open view")
 									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center justify-between gap-2 pt-2 border-t border-slate-900/10 dark:border-white/10 font-label text-[11px] text-on-surface-variant dark:text-slate-400",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isEn ? pg.sourceEn : pg.sourceEs }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "tabular-nums",
-										children: isEn ? pg.metricEn : pg.metricEs
-									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed",
+									children: isEn ? pg.descEn : pg.descEs
 								})]
-							}, pg.id);
-						})
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center justify-between gap-2 pt-2 border-t border-slate-900/10 dark:border-white/10 font-label text-[11px] text-on-surface-variant dark:text-slate-400",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isEn ? pg.sourceEn : pg.sourceEs }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "tabular-nums",
+									children: isEn ? pg.metricEn : pg.metricEs
+								})]
+							})]
+						}, pg.id);
 					})
-				]
+				})]
 			}),
 			fullscreen && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				role: "dialog",
@@ -37047,6 +37590,7 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     --blur-md: 12px;
     --blur-lg: 16px;
     --blur-xl: 24px;
+    --blur-2xl: 40px;
     --default-transition-duration: .15s;
     --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
     --default-font-family: var(--font-sans);
@@ -37405,6 +37949,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     top: calc(var(--spacing) * -1.5);
   }
 
+  .-top-8 {
+    top: calc(var(--spacing) * -8);
+  }
+
   .top-0 {
     top: 0;
   }
@@ -37439,6 +37987,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .top-\[72px\] {
     top: 72px;
+  }
+
+  .-right-6 {
+    right: calc(var(--spacing) * -6);
   }
 
   .right-0 {
@@ -37683,6 +38235,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     margin-left: calc(var(--spacing) * 1.5);
   }
 
+  .ml-\[2\.5px\] {
+    margin-left: 2.5px;
+  }
+
   .ml-auto {
     margin-left: auto;
   }
@@ -37898,6 +38454,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     height: 3px;
   }
 
+  .h-\[5\.5px\] {
+    height: 5.5px;
+  }
+
   .h-\[19px\] {
     height: 19px;
   }
@@ -37920,6 +38480,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .h-\[142px\] {
     height: 142px;
+  }
+
+  .h-\[156px\] {
+    height: 156px;
   }
 
   .h-\[220px\] {
@@ -38086,6 +38650,14 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     min-height: 100vh;
   }
 
+  .w-1 {
+    width: var(--spacing);
+  }
+
+  .w-1\.5 {
+    width: calc(var(--spacing) * 1.5);
+  }
+
   .w-2 {
     width: calc(var(--spacing) * 2);
   }
@@ -38178,6 +38750,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     width: calc(var(--spacing) * 72);
   }
 
+  .w-\[5\.5px\] {
+    width: 5.5px;
+  }
+
   .w-\[48px\] {
     width: 48px;
   }
@@ -38188,6 +38764,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .w-\[142px\] {
     width: 142px;
+  }
+
+  .w-\[156px\] {
+    width: 156px;
   }
 
   .w-auto {
@@ -38246,8 +38826,12 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     max-width: 68px;
   }
 
-  .max-w-\[82px\] {
-    max-width: 82px;
+  .max-w-\[84px\] {
+    max-width: 84px;
+  }
+
+  .max-w-\[92px\] {
+    max-width: 92px;
   }
 
   .max-w-\[110px\] {
@@ -38386,6 +38970,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     min-width: 146px;
   }
 
+  .min-w-\[148px\] {
+    min-width: 148px;
+  }
+
   .min-w-\[150px\] {
     min-width: 150px;
   }
@@ -38442,6 +39030,11 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
 
+  .-translate-y-\[0\.5px\] {
+    --tw-translate-y: calc(.5px * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+
   .scale-\[1\.04\] {
     scale: 1.04;
   }
@@ -38484,6 +39077,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .resize-y {
     resize: vertical;
+  }
+
+  .scroll-mt-20 {
+    scroll-margin-top: calc(var(--spacing) * 20);
   }
 
   .list-disc {
@@ -38907,10 +39504,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     border-color: oklab(26.0213% -.00656827 -.0136247 / .12);
   }
 
-  .border-\[\#2A4743\] {
-    border-color: #2a4743;
-  }
-
   .border-\[\#2C4B72\] {
     border-color: #2c4b72;
   }
@@ -39027,6 +39620,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     border-color: #c4d0df;
   }
 
+  .border-\[\#C8D4D0\] {
+    border-color: #c8d4d0;
+  }
+
   .border-\[\#C9CBD0\] {
     border-color: #c9cbd0;
   }
@@ -39087,12 +39684,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     border-color: #d5dfeb;
   }
 
-  .border-\[\#E2E8F0\] {
-    border-color: #e2e8f0;
+  .border-\[\#D9E5E1\] {
+    border-color: #d9e5e1;
   }
 
-  .border-\[\#E3ECE9\] {
-    border-color: #e3ece9;
+  .border-\[\#E1EBE7\] {
+    border-color: #e1ebe7;
+  }
+
+  .border-\[\#E2E8F0\] {
+    border-color: #e2e8f0;
   }
 
   .border-\[\#E7AE4B\]\/25 {
@@ -39397,6 +39998,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     background-color: oklab(18.5806% -.0037611 -.0222989 / .9);
   }
 
+  .bg-\[\#0D9488\] {
+    background-color: #0d9488;
+  }
+
   .bg-\[\#0E1521\] {
     background-color: #0e1521;
   }
@@ -39457,6 +40062,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     background-color: oklab(46.08% -.0454505 -.039551 / .1);
   }
 
+  .bg-\[\#3B82F6\] {
+    background-color: #3b82f6;
+  }
+
   .bg-\[\#3EB489\] {
     background-color: #3eb489;
   }
@@ -39471,6 +40080,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .bg-\[\#7F1D1D\]\/75 {
     background-color: oklab(39.5843% .119886 .0577565 / .75);
+  }
+
+  .bg-\[\#10B981\]\/10 {
+    background-color: oklab(69.5873% -.142158 .0448781 / .1);
   }
 
   .bg-\[\#046B4D\]\/12 {
@@ -39545,12 +40158,20 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     background-color: #22313d;
   }
 
+  .bg-\[\#047857\] {
+    background-color: #047857;
+  }
+
   .bg-\[\#53737E\] {
     background-color: #53737e;
   }
 
   .bg-\[\#059669\]\/25 {
     background-color: oklab(59.5971% -.121996 .0367738 / .25);
+  }
+
+  .bg-\[\#64748B\]\/10 {
+    background-color: oklab(55.4391% -.00887066 -.039739 / .1);
   }
 
   .bg-\[\#071412\]\/85 {
@@ -39617,6 +40238,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     background-color: oklab(76.8153% .0138405 .109629 / .9);
   }
 
+  .bg-\[\#D97706\] {
+    background-color: #d97706;
+  }
+
   .bg-\[\#DCE4EE\] {
     background-color: #dce4ee;
   }
@@ -39635,6 +40260,18 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .bg-\[\#E2EBF6\] {
     background-color: #e2ebf6;
+  }
+
+  .bg-\[\#E2ECE8\] {
+    background-color: #e2ece8;
+  }
+
+  .bg-\[\#E3ECE9\] {
+    background-color: #e3ece9;
+  }
+
+  .bg-\[\#E4F3EE\] {
+    background-color: #e4f3ee;
   }
 
   .bg-\[\#E6EEF7\] {
@@ -39717,6 +40354,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     background-color: oklab(94.3476% .000435919 .00987327 / .9);
   }
 
+  .bg-\[\#EFF6F3\] {
+    background-color: #eff6f3;
+  }
+
   .bg-\[\#F1F5F4\] {
     background-color: #f1f5f4;
   }
@@ -39775,6 +40416,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .bg-\[\#F9D7D3\] {
     background-color: #f9d7d3;
+  }
+
+  .bg-\[\#F59E0B\]\/10 {
+    background-color: oklab(76.8591% .0560995 .154808 / .1);
   }
 
   .bg-\[\#FBE2DF\] {
@@ -40212,6 +40857,11 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
+  .from-\[\#059669\] {
+    --tw-gradient-from: #059669;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
   .from-\[\#92400E\] {
     --tw-gradient-from: #92400e;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
@@ -40333,6 +40983,11 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
+  .to-\[\#064E3B\] {
+    --tw-gradient-to: #064e3b;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
   .to-\[\#94A3B8\] {
     --tw-gradient-to: #94a3b8;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
@@ -40378,23 +41033,23 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
+  .to-\[\#F3F8F6\] {
+    --tw-gradient-to: #f3f8f6;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
   .to-\[\#F4F7FB\] {
     --tw-gradient-to: #f4f7fb;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
-  .to-\[\#F5F9F8\] {
-    --tw-gradient-to: #f5f9f8;
+  .to-\[\#F4F9F7\] {
+    --tw-gradient-to: #f4f9f7;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
   .to-\[\#F6F9FC\] {
     --tw-gradient-to: #f6f9fc;
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
-
-  .to-\[\#F6FAF9\] {
-    --tw-gradient-to: #f6faf9;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
@@ -40471,8 +41126,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     fill: #526360;
   }
 
+  .fill-\[\#A7F3D0\] {
+    fill: #a7f3d0;
+  }
+
   .fill-current {
     fill: currentColor;
+  }
+
+  .fill-white {
+    fill: var(--color-white);
   }
 
   .object-contain {
@@ -40703,6 +41366,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     padding-right: calc(var(--spacing) * 16);
   }
 
+  .pr-\[1px\] {
+    padding-right: 1px;
+  }
+
   .pb-1 {
     padding-bottom: var(--spacing);
   }
@@ -40837,6 +41504,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     line-height: var(--tw-leading, var(--text-xs--line-height));
   }
 
+  .text-\[7\.8px\] {
+    font-size: 7.8px;
+  }
+
   .text-\[8\.5px\] {
     font-size: 8.5px;
   }
@@ -40909,6 +41580,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     font-size: 20px;
   }
 
+  .text-\[22px\] {
+    font-size: 22px;
+  }
+
   .text-\[32px\] {
     font-size: 32px;
   }
@@ -40978,6 +41653,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     letter-spacing: -.01em;
   }
 
+  .tracking-\[-0\.015em\] {
+    --tw-tracking: -.015em;
+    letter-spacing: -.015em;
+  }
+
+  .tracking-\[-0\.025em\] {
+    --tw-tracking: -.025em;
+    letter-spacing: -.025em;
+  }
+
   .tracking-\[0\.02em\] {
     --tw-tracking: .02em;
     letter-spacing: .02em;
@@ -40986,6 +41671,11 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
   .tracking-\[0\.03em\] {
     --tw-tracking: .03em;
     letter-spacing: .03em;
+  }
+
+  .tracking-\[0\.04em\] {
+    --tw-tracking: .04em;
+    letter-spacing: .04em;
   }
 
   .tracking-\[0\.14em\] {
@@ -41060,6 +41750,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     color: #1e252b;
   }
 
+  .text-\[\#1E293B\] {
+    color: #1e293b;
+  }
+
   .text-\[\#1E2329\] {
     color: #1e2329;
   }
@@ -41094,6 +41788,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .text-\[\#5B6B7F\] {
     color: #5b6b7f;
+  }
+
+  .text-\[\#5EEAD4\] {
+    color: #5eead4;
   }
 
   .text-\[\#5F6A72\] {
@@ -41174,10 +41872,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .text-\[\#991B1B\] {
     color: #991b1b;
-  }
-
-  .text-\[\#2563EB\] {
-    color: #2563eb;
   }
 
   .text-\[\#41534F\] {
@@ -41336,6 +42030,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     color: #faf7f1;
   }
 
+  .text-\[\#FCD34D\] {
+    color: #fcd34d;
+  }
+
   .text-\[\#FEE2E2\] {
     color: #fee2e2;
   }
@@ -41492,16 +42190,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     }
   }
 
-  .text-white\/65 {
-    color: #ffffffa6;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .text-white\/65 {
-      color: color-mix(in oklab, var(--color-white) 65%, transparent);
-    }
-  }
-
   .text-white\/70 {
     color: #ffffffb3;
   }
@@ -41546,6 +42234,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .italic {
     font-style: italic;
+  }
+
+  .not-italic {
+    font-style: normal;
   }
 
   .tabular-nums {
@@ -41602,6 +42294,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     opacity: .4;
   }
 
+  .opacity-42 {
+    opacity: .42;
+  }
+
   .opacity-45 {
     opacity: .45;
   }
@@ -41648,6 +42344,21 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
+  .shadow-\[0_0_8px_rgba\(59\,130\,246\,0\.55\)\] {
+    --tw-shadow: 0 0 8px var(--tw-shadow-color, #3b82f68c);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .shadow-\[0_1px_1px_rgba\(0\,0\,0\,0\.16\)\] {
+    --tw-shadow: 0 1px 1px var(--tw-shadow-color, #00000029);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .shadow-\[0_1px_2px_rgba\(0\,0\,0\,0\.18\)\] {
+    --tw-shadow: 0 1px 2px var(--tw-shadow-color, #0000002e);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
   .shadow-\[0_1px_2px_rgba\(15\,23\,42\,0\.04\)\,0_8px_20px_-12px_rgba\(12\,30\,54\,0\.2\)\,inset_0_1px_0_rgba\(255\,255\,255\,1\)\] {
     --tw-shadow: 0 1px 2px var(--tw-shadow-color, #0f172a0a), 0 8px 20px -12px var(--tw-shadow-color, #0c1e3633), inset 0 1px 0 var(--tw-shadow-color, #fff);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -41665,21 +42376,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .shadow-\[0_1px_2px_rgba\(15\,23\,42\,0\.05\)\,0_10px_24px_-14px_rgba\(18\,35\,61\,0\.20\)\,inset_0_1px_0_rgba\(255\,255\,255\,0\.95\)\] {
     --tw-shadow: 0 1px 2px var(--tw-shadow-color, #0f172a0d), 0 10px 24px -14px var(--tw-shadow-color, #12233d33), inset 0 1px 0 var(--tw-shadow-color, #fffffff2);
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-
-  .shadow-\[0_1px_2px_rgba\(15\,30\,28\,0\.04\)\,0_8px_20px_-14px_rgba\(15\,30\,28\,0\.16\)\] {
-    --tw-shadow: 0 1px 2px var(--tw-shadow-color, #0f1e1c0a), 0 8px 20px -14px var(--tw-shadow-color, #0f1e1c29);
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-
-  .shadow-\[0_1px_2px_rgba\(15\,30\,28\,0\.04\)\,0_8px_20px_-14px_rgba\(15\,30\,28\,0\.18\)\] {
-    --tw-shadow: 0 1px 2px var(--tw-shadow-color, #0f1e1c0a), 0 8px 20px -14px var(--tw-shadow-color, #0f1e1c2e);
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-
-  .shadow-\[0_2px_6px_rgba\(5\,150\,105\,0\.12\)\,0_12px_26px_-14px_rgba\(6\,78\,59\,0\.28\)\] {
-    --tw-shadow: 0 2px 6px var(--tw-shadow-color, #0596691f), 0 12px 26px -14px var(--tw-shadow-color, #064e3b47);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
@@ -41783,6 +42479,21 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
+  .shadow-\[inset_0_1px_0_rgba\(255\,255\,255\,0\.95\)\,0_1px_2px_rgba\(15\,30\,28\,0\.05\)\,0_10px_22px_-16px_rgba\(15\,30\,28\,0\.2\)\] {
+    --tw-shadow: inset 0 1px 0 var(--tw-shadow-color, #fffffff2), 0 1px 2px var(--tw-shadow-color, #0f1e1c0d), 0 10px 22px -16px var(--tw-shadow-color, #0f1e1c33);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .shadow-\[inset_0_1px_0_rgba\(255\,255\,255\,0\.95\)\,0_1px_2px_rgba\(15\,30\,28\,0\.05\)\,0_10px_22px_-16px_rgba\(15\,30\,28\,0\.22\)\] {
+    --tw-shadow: inset 0 1px 0 var(--tw-shadow-color, #fffffff2), 0 1px 2px var(--tw-shadow-color, #0f1e1c0d), 0 10px 22px -16px var(--tw-shadow-color, #0f1e1c38);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .shadow-\[inset_0_1px_0_rgba\(255\,255\,255\,0\.95\)\,0_2px_8px_rgba\(5\,150\,105\,0\.14\)\,0_14px_28px_-14px_rgba\(6\,78\,59\,0\.3\)\] {
+    --tw-shadow: inset 0 1px 0 var(--tw-shadow-color, #fffffff2), 0 2px 8px var(--tw-shadow-color, #05966924), 0 14px 28px -14px var(--tw-shadow-color, #064e3b4d);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
   .shadow-\[inset_0_1px_2px_rgba\(15\,23\,42\,0\.08\)\] {
     --tw-shadow: inset 0 1px 2px var(--tw-shadow-color, #0f172a14);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -41839,8 +42550,8 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     --tw-ring-color: oklab(59.5971% -.121996 .0367738 / .25);
   }
 
-  .ring-\[\#059669\]\/40 {
-    --tw-ring-color: oklab(59.5971% -.121996 .0367738 / .4);
+  .ring-\[\#059669\]\/45 {
+    --tw-ring-color: oklab(59.5971% -.121996 .0367738 / .45);
   }
 
   .ring-\[\#123052\]\/15 {
@@ -41879,6 +42590,11 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .blur {
     --tw-blur: blur(8px);
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
+
+  .blur-2xl {
+    --tw-blur: blur(var(--blur-2xl));
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
   }
 
@@ -42086,12 +42802,12 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
       border-color: #0f233d;
     }
 
-    .hover\:border-\[\#9EB0C5\]:hover {
-      border-color: #9eb0c5;
+    .hover\:border-\[\#8FA8A0\]:hover {
+      border-color: #8fa8a0;
     }
 
-    .hover\:border-\[\#94ABA4\]:hover {
-      border-color: #94aba4;
+    .hover\:border-\[\#9EB0C5\]:hover {
+      border-color: #9eb0c5;
     }
 
     .hover\:border-\[\#2563EB\]:hover {
@@ -42222,6 +42938,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
       background-color: #e9ce8b;
     }
 
+    .hover\:bg-\[\#EAF3F0\]:hover {
+      background-color: #eaf3f0;
+    }
+
     .hover\:bg-\[\#EBF1F8\]:hover {
       background-color: #ebf1f8;
     }
@@ -42230,16 +42950,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
       background-color: #eccb88;
     }
 
+    .hover\:bg-\[\#ECF4F1\]:hover {
+      background-color: #ecf4f1;
+    }
+
     .hover\:bg-\[\#ECFDF5\]:hover {
       background-color: #ecfdf5;
     }
 
     .hover\:bg-\[\#EDF2F7\]:hover {
       background-color: #edf2f7;
-    }
-
-    .hover\:bg-\[\#EDF5F3\]:hover {
-      background-color: #edf5f3;
     }
 
     .hover\:bg-\[\#EEF2F9\]:hover {
@@ -42580,6 +43300,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
     .sm\:col-span-2 {
       grid-column: span 2 / span 2;
+    }
+
+    .sm\:block {
+      display: block;
     }
 
     .sm\:inline {
@@ -43410,16 +44134,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     }
   }
 
-  .dark\:text-slate-300\/85:where(.dark, .dark *) {
-    color: #cad5e2d9;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .dark\:text-slate-300\/85:where(.dark, .dark *) {
-      color: color-mix(in oklab, var(--color-slate-300) 85%, transparent);
-    }
-  }
-
   .dark\:text-slate-400:where(.dark, .dark *) {
     color: var(--color-slate-400);
   }
@@ -43769,6 +44483,14 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.criterio-wordmark {
+  color: #0000;
+  background: linear-gradient(#fff 10%, #e6ecf5 58%, #b6c5da 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-family: Playfair Display, Georgia, Times New Roman, serif;
 }
 
 @property --tw-translate-x {

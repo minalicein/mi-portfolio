@@ -722,9 +722,9 @@ export const TERMO_PAGE_META: {
     sourceEs: 'Excel + Power BI',
     sourceEn: 'Excel + Power BI',
     descEs:
-      'Rediseño completo del gráfico original sobrecargado: volumen por línea (apilado/agrupado) y participación porcentual 100% legible.',
+      'Volumen mensual por línea de producción (apilado o agrupado) y participación porcentual sobre el total fabricado.',
     descEn:
-      'Complete redesign of the cluttered original chart: volume by line (stacked/grouped) and readable 100% mix share.',
+      'Monthly volume by production line (stacked or grouped) and percentage share of total output.',
     metricEs: '18.992 unidades',
     metricEn: '18,992 units',
   },
@@ -752,9 +752,9 @@ export const TERMO_PAGE_META: {
     sourceEs: 'Excel + Power BI',
     sourceEn: 'Excel + Power BI',
     descEs:
-      'Evolución mensual frente al objetivo del 100% para 12 actividades de planta con selector rápido en mosaico.',
+      'Evolución mensual frente al objetivo del 100% para 12 procesos y actividades de planta.',
     descEn:
-      'Monthly trend vs. 100% target across 12 plant activities with quick tile selector.',
+      'Monthly trend against the 100% target across 12 plant processes and activities.',
     metricEs: '12 actividades',
     metricEn: '12 activities',
   },
@@ -767,9 +767,9 @@ export const TERMO_PAGE_META: {
     sourceEs: 'Excel + Power BI',
     sourceEn: 'Excel + Power BI',
     descEs:
-      'Seguimiento individual anonimizado (Operario 01–12) con búsqueda rápida, brecha vs. meta y resumen mensual.',
+      'Seguimiento mensual de eficiencia individual por operario (Operario 01–12), brecha frente a la meta y mejor mes registrado.',
     descEn:
-      'Anonymized individual tracking (Operator 01–12) with instant search, target gap, and monthly summary.',
+      'Monthly individual efficiency tracking by operator (Operator 01–12), gap vs. target, and best recorded month.',
     metricEs: '12 operarios',
     metricEn: '12 operators',
   },

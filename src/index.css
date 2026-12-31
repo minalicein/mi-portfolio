@@ -308,3 +308,13 @@
     transform: translateY(0);
   }
 }
+
+/* Criterio brand wordmark (high-contrast editorial serif with vertical metallic-white gradient) */
+.criterio-wordmark {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  background: linear-gradient(180deg, #ffffff 10%, #e6ecf5 58%, #b6c5da 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+

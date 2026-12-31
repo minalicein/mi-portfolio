@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpDown,
   Database,
@@ -49,6 +49,7 @@ export function TermoIndDashboardPreview() {
   const { isEn, t } = useLanguage();
   const [activePage, setActivePage] = useState<TermoIndPageId>(1);
   const [fullscreen, setFullscreen] = useState(false);
+  const previewRef = useRef<HTMLDivElement>(null);
 
   // Page 1 state (API Simple Tempo)
   const [posFilter, setPosFilter] = useState<PosFilterId>('all');
@@ -723,16 +724,37 @@ export function TermoIndDashboardPreview() {
                             <td className="py-1.5 px-2 text-right tabular-nums text-[#334155] whitespace-nowrap">
                               {fmtMoneyExact(c.totalSales, isEn)}
                             </td>
-                            <td
-                              className={`py-1.5 px-2.5 text-right tabular-nums font-semibold whitespace-nowrap ${
-                                c.pctPending >= 40
-                                  ? 'text-[#B45309]'
-                                  : c.pctPending >= 10
-                                    ? 'text-[#047857]'
-                                    : 'text-[#475569]'
-                              }`}
-                            >
-                              {fmtPct(c.pctPending, isEn, 2)}
+                            <td className="py-1.5 px-2.5 text-right tabular-nums font-semibold whitespace-nowrap">
+                              <div className="inline-flex items-center justify-end gap-2">
+                                <span
+                                  aria-hidden="true"
+                                  className="hidden sm:block w-12 h-1.5 rounded-full bg-[#E3ECE9] overflow-hidden"
+                                >
+                                  <span
+                                    className="block h-full rounded-full"
+                                    style={{
+                                      width: `${Math.min(100, Math.max(3, c.pctPending))}%`,
+                                      backgroundColor:
+                                        c.pctPending >= 40
+                                          ? TI.amberMid
+                                          : c.pctPending >= 10
+                                            ? TI.emerald
+                                            : TI.slateLight,
+                                    }}
+                                  />
+                                </span>
+                                <span
+                                  className={
+                                    c.pctPending >= 40
+                                      ? 'text-[#B45309]'
+                                      : c.pctPending >= 10
+                                        ? 'text-[#047857]'
+                                        : 'text-[#475569]'
+                                  }
+                                >
+                                  {fmtPct(c.pctPending, isEn, 2)}
+                                </span>
+                              </div>
                             </td>
                           </tr>
                         );
@@ -809,6 +831,10 @@ export function TermoIndDashboardPreview() {
                     }))}
                   color={TI.slate}
                   peakColor={TI.amber}
+                  height={192}
+                  refLine={p2Kpis.hasAbs ? p2Kpis.avgAbs : undefined}
+                  refLabel={p2Kpis.hasAbs ? `${t('Prom.', 'Avg')} ${fmtNum(p2Kpis.avgAbs, isEn, 1)}%` : undefined}
+                  showTrend
                   formatVal={(v) => `${fmtNum(v, isEn, 1)}%`}
                   formatAxis={(v) => `${Math.round(v)}%`}
                   selectedKey={selectedOpsMonth}
@@ -831,6 +857,8 @@ export function TermoIndDashboardPreview() {
                   }))}
                   color={TI.emerald}
                   peakColor={TI.emeraldDeep}
+                  height={192}
+                  showTrend
                   formatVal={(v) => fmtNum(v, isEn, 0)}
                   selectedKey={selectedOpsMonth}
                   onSelect={(k) => setSelectedOpsMonth((prev) => (prev === k ? undefined : k))}
@@ -855,6 +883,8 @@ export function TermoIndDashboardPreview() {
                     }))}
                   color={TI.teal}
                   peakColor={TI.slateDark}
+                  height={192}
+                  showTrend
                   formatVal={(v) => fmtNum(v, isEn, 0)}
                   selectedKey={selectedOpsMonth}
                   onSelect={(k) => setSelectedOpsMonth((prev) => (prev === k ? undefined : k))}
@@ -882,6 +912,10 @@ export function TermoIndDashboardPreview() {
                     }))}
                   color={TI.emeraldDark}
                   peakColor={TI.emeraldDeep}
+                  height={198}
+                  refLine={p2Kpis.hasProd ? p2Kpis.avgProd : undefined}
+                  refLabel={p2Kpis.hasProd ? `${t('Prom.', 'Avg')} ${fmtNum(p2Kpis.avgProd, isEn, 2)}` : undefined}
+                  showTrend
                   formatVal={(v) => fmtNum(v, isEn, 2)}
                   formatAxis={(v) => fmtNum(v, isEn, 1)}
                   selectedKey={selectedOpsMonth}
@@ -961,7 +995,7 @@ export function TermoIndDashboardPreview() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
               <TiCard
                 title={t('Total Producción por Línea', 'Total Production by Line')}
-                subtitle={t('Sin solapamientos', 'Redesigned view')}
+                subtitle={t('Unidades por línea', 'Units by line')}
                 className="lg:col-span-6"
                 activeFilter={Boolean(p3Month)}
                 onClearFilter={() => setP3Month(undefined)}
@@ -1092,9 +1126,10 @@ export function TermoIndDashboardPreview() {
                       }))}
                       color={sec.color}
                       peakColor={TI.emeraldDeep}
-                      height={158}
+                      height={172}
                       refLine={avg}
-                      refLabel={fmtNum(avg, isEn, 1)}
+                      refLabel={`${t('Prom.', 'Avg')} ${fmtNum(avg, isEn, 1)}`}
+                      showTrend
                       formatVal={(v) => fmtNum(v, isEn, 2)}
                       formatAxis={(v) => fmtNum(v, isEn, 0)}
                       showAllLabels={false}
@@ -1147,9 +1182,10 @@ export function TermoIndDashboardPreview() {
                 }))}
                 color={TI.emeraldDark}
                 peakColor={TI.emeraldDeep}
-                height={208}
+                height={220}
                 refLine={100}
                 refLabel={t('Meta 100%', 'Target 100%')}
+                showTrend
                 formatVal={(v) => `${Math.round(v)}%`}
                 formatAxis={(v) => `${Math.round(v)}%`}
               />
@@ -1230,9 +1266,10 @@ export function TermoIndDashboardPreview() {
                 }))}
                 color={TI.teal}
                 peakColor={TI.emeraldDeep}
-                height={208}
+                height={220}
                 refLine={100}
                 refLabel={t('Meta 100%', 'Target 100%')}
+                showTrend
                 formatVal={(v) => fmtPct(v, isEn, 2)}
                 formatAxis={(v) => `${Math.round(v)}%`}
               />
@@ -1314,7 +1351,9 @@ export function TermoIndDashboardPreview() {
       </div>
 
       {/* Main Preview Frame */}
-      <div className="preview-light-frame">{renderReportBody(false)}</div>
+      <div ref={previewRef} className="preview-light-frame scroll-mt-20">
+        {renderReportBody(false)}
+      </div>
 
       {/* Explanation Block (matching other interactive projects) */}
       <div className="mt-2 border-t border-slate-900/10 dark:border-white/10 pt-5 flex flex-col gap-4">
@@ -1330,19 +1369,10 @@ export function TermoIndDashboardPreview() {
           </div>
           <span className="font-label text-xs text-on-surface-variant dark:text-slate-400">
             {t(
-              'Power BI · Excel · API Simple Tempo · DAX · Rediseño UX',
-              'Power BI · Excel · Simple Tempo API · DAX · UX Redesign'
+              'Power BI · Excel · API Simple Tempo · DAX',
+              'Power BI · Excel · Simple Tempo API · DAX'
             )}
           </span>
-        </div>
-
-        <div className="glass-subcard p-4">
-          <p className="text-xs sm:text-[13px] text-on-surface-variant dark:text-slate-300 leading-relaxed max-w-4xl">
-            {t(
-              'Uno de mis primeros tableros integrales en Power BI, reimaginado visualmente en paleta verde esmeralda y gris pizarra. Integra datos financieros de facturación y cobranzas conectados mediante la API de Simple Tempo (Página 1) junto con reportes operativos de producción, productividad y eficiencia consolidados desde Excel (Páginas 2 a 6). Todos los nombres de empresa, clientes y operarios fueron anonimizados.',
-              'One of my earliest end-to-end Power BI dashboards, redesigned in a modern emerald-and-slate palette. It integrates invoicing and receivables directly from the Simple Tempo API (Page 1) alongside plant production, productivity, and efficiency reports consolidated from Excel (Pages 2 to 6). All company, client, and operator names are anonymized.'
-            )}
-          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -1362,15 +1392,16 @@ export function TermoIndDashboardPreview() {
                     <h5 className="font-label text-xs font-semibold text-primary dark:text-sky-300">
                       {isEn ? pg.titleEn : pg.titleEs}
                     </h5>
-                    {!isCurrent && (
-                      <button
-                        type="button"
-                        onClick={() => setActivePage(pg.id)}
-                        className="font-label text-[11px] text-primary dark:text-sky-300 hover:underline cursor-pointer shrink-0"
-                      >
-                        {t('Ver vista', 'Open view')}
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActivePage(pg.id);
+                        previewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                      }}
+                      className="font-label text-[11px] text-primary dark:text-sky-300 hover:underline cursor-pointer shrink-0"
+                    >
+                      {t('Ver vista', 'Open view')}
+                    </button>
                   </div>
                   <p className="text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed">
                     {isEn ? pg.descEn : pg.descEs}

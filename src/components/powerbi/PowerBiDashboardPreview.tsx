@@ -243,15 +243,17 @@ function PbiColumnChart({
           const y = padT + innerH - frac * innerH;
           return (
             <g key={idx}>
-              <line
-                x1={padL}
-                x2={padL + innerW}
-                y1={y}
-                y2={y}
-                stroke={idx === 0 ? '#CBD5E1' : PBI.grid}
-                strokeWidth={idx === 0 ? 1.2 : 1}
-                strokeDasharray={idx === 0 ? undefined : '3 3'}
-              />
+              {idx > 0 && (
+                <line
+                  x1={padL}
+                  x2={padL + innerW}
+                  y1={y}
+                  y2={y}
+                  stroke={PBI.grid}
+                  strokeWidth={1}
+                  strokeDasharray="3 3"
+                />
+              )}
               <text
                 x={padL - 5}
                 y={y + 3.5}
@@ -281,8 +283,15 @@ function PbiColumnChart({
 
         {data.map((d, i) => {
           const cx = padL + i * slotW + slotW / 2;
-          const bh = (d.value / maxV) * innerH;
-          const y = padT + innerH - bh;
+          const rawBh = (d.value / maxV) * innerH;
+          const drawBh = d.value > 0 ? Math.max(rawBh, 2.5) : 0;
+          const bx = cx - barW / 2;
+          const y = padT + innerH - drawBh;
+          const r = Math.min(4, barW / 2, drawBh);
+          const barPath =
+            drawBh > 0
+              ? `M ${bx} ${padT + innerH} L ${bx} ${y + r} Q ${bx} ${y} ${bx + r} ${y} L ${bx + barW - r} ${y} Q ${bx + barW} ${y} ${bx + barW} ${y + r} L ${bx + barW} ${padT + innerH} Z`
+              : '';
           const active = hoverIdx === i;
           const isSelected = selectedLabel === d.label;
           const dimmed = (hasSelection && !isSelected) || (!hasSelection && hoverIdx !== null && !active);
@@ -304,34 +313,38 @@ function PbiColumnChart({
               }}
             >
               <rect x={padL + i * slotW} y={padT} width={slotW} height={innerH + 22} fill="transparent" />
-              <rect
-                x={cx - barW / 2}
-                y={y}
-                width={barW}
-                height={Math.max(bh, 2)}
-                rx="4"
-                fill={
-                  isSelected
-                    ? `url(#${gradId}-sel)`
-                    : d.highlight
-                      ? `url(#${gradId}-peak)`
-                      : `url(#${gradId}-base)`
-                }
-                filter={`url(#${gradId}-shadow)`}
-                opacity={dimmed ? 0.34 : 1}
-                stroke={isSelected ? '#0B192C' : undefined}
-                strokeWidth={isSelected ? 1.2 : undefined}
-                className="transition-all duration-200"
-              />
-              <line
-                x1={cx - barW / 2 + 2.5}
-                x2={cx + barW / 2 - 2.5}
-                y1={y + 1.4}
-                y2={y + 1.4}
-                stroke="rgba(255,255,255,0.62)"
-                strokeWidth="1"
-                opacity={dimmed ? 0.3 : 1}
-              />
+              {drawBh > 0 && (
+                <>
+                  {/* Opaque white backing keeps dashed gridlines from bleeding through dimmed bars */}
+                  <path d={barPath} fill="#FFFFFF" />
+                  <path
+                    d={barPath}
+                    fill={
+                      isSelected
+                        ? `url(#${gradId}-sel)`
+                        : d.highlight
+                          ? `url(#${gradId}-peak)`
+                          : `url(#${gradId}-base)`
+                    }
+                    filter={dimmed ? undefined : `url(#${gradId}-shadow)`}
+                    opacity={dimmed ? 0.36 : 1}
+                    stroke={isSelected ? '#0B192C' : undefined}
+                    strokeWidth={isSelected ? 1.2 : undefined}
+                    className="transition-all duration-200"
+                  />
+                  {drawBh > 6 && (
+                    <line
+                      x1={bx + 2.5}
+                      x2={bx + barW - 2.5}
+                      y1={y + 1.4}
+                      y2={y + 1.4}
+                      stroke="rgba(255,255,255,0.62)"
+                      strokeWidth="1"
+                      opacity={dimmed ? 0.25 : 1}
+                    />
+                  )}
+                </>
+              )}
               <text
                 x={cx}
                 y={y - 6}
@@ -359,6 +372,17 @@ function PbiColumnChart({
             </g>
           );
         })}
+
+        {/* Crisp baseline X-axis drawn on top so bar bottoms always terminate cleanly */}
+        <line
+          x1={padL}
+          x2={padL + innerW}
+          y1={padT + innerH}
+          y2={padT + innerH}
+          stroke="#CBD5E1"
+          strokeWidth={1.3}
+          className="pointer-events-none"
+        />
       </svg>
 
       {hoverIdx !== null && (

@@ -185,8 +185,18 @@ function CriterioAppWindow({
       {/* Top App Header */}
       <header className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-white/10 bg-[#0D131D]/85 backdrop-blur-md">
         <div className="flex items-center gap-3 min-w-0">
-          <span className="font-serif italic font-semibold text-xl tracking-tight text-white leading-none shrink-0">
-            Criterio<span className="text-[#2563EB]">.</span>
+          <span
+            className="inline-flex items-baseline leading-none shrink-0 select-none"
+            aria-label="Criterio."
+          >
+            <span className="criterio-wordmark text-[22px] tracking-[-0.025em] leading-none">
+              <span className="font-bold not-italic">Cri</span>
+              <span className="font-semibold italic pr-[1px]">terio</span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="w-[5.5px] h-[5.5px] rounded-full bg-[#3B82F6] ml-[2.5px] -translate-y-[0.5px] shadow-[0_0_8px_rgba(59,130,246,0.55)] shrink-0"
+            />
           </span>
           <span className="hidden md:inline-flex items-center gap-1.5 text-[11px] text-slate-400 truncate">
             <span className="text-slate-200 font-medium truncate">{CRITERIO_DEMO_META.fileName}</span>
