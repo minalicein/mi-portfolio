@@ -184,7 +184,7 @@ export default function App() {
 
           <div className="flex items-center gap-2.5 shrink-0">
             <span className="font-label text-xs text-on-surface-variant dark:text-slate-400 whitespace-nowrap hidden sm:inline">
-              {t('4 casos + 5 demos en vivo', '4 cases + 5 live demos')}
+              {t('4 casos + 6 demos en vivo', '4 cases + 6 live demos')}
             </span>
 
             <div
@@ -306,7 +306,7 @@ export default function App() {
                           {t('Proyectos interactivos', 'Interactive projects')}
                         </dt>
                         <dd className="font-headline font-bold text-lg text-on-surface dark:text-white tabular-nums">
-                          05
+                          06
                         </dd>
                       </div>
                       <div className="py-3 flex items-baseline justify-between gap-4">

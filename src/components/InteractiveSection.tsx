@@ -6,6 +6,7 @@ import {
   Database,
   Gavel,
   LineChart,
+  TrendingUp,
   Truck,
 } from 'lucide-react';
 import {
@@ -26,6 +27,7 @@ import { CriterioPreview } from './criterio/CriterioPreview';
 import { LookerDashboardPreview } from './looker/LookerDashboardPreview';
 import { PowerBiDashboardPreview } from './powerbi/PowerBiDashboardPreview';
 import { SaboresAppPreview } from './saboresapp/SaboresAppPreview';
+import { TermoIndDashboardPreview } from './termoind/TermoIndDashboardPreview';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SQL_DOMAIN_LABELS_EN, SQL_MODULE_LABELS_EN } from '../i18n/portfolioEn';
 
@@ -51,6 +53,12 @@ const TABS: { id: PreviewTabId; label: string; labelEn: string; icon: typeof Lin
     label: 'Power BI · Siniestros y Multas',
     labelEn: 'Power BI · Incidents & Fines',
     icon: Gavel,
+  },
+  {
+    id: 'termoind',
+    label: 'Power BI · Finanzas y Planta',
+    labelEn: 'Power BI · Finance & Plant',
+    icon: TrendingUp,
   },
   {
     id: 'eclipse',
@@ -248,6 +256,18 @@ export function InteractiveSection({
               className="p-4 sm:p-5 lg:p-6 glass-panel panel-reveal"
             >
               <PowerBiDashboardPreview initialView={smSub} />
+            </div>
+          )}
+
+          {/* PANEL 3B: TERMOIND S.A. · FINANZAS Y PLANTA (POWER BI + EXCEL + API SIMPLE TEMPO) */}
+          {activeTab === 'termoind' && (
+            <div
+              role="tabpanel"
+              id="panel-termoind"
+              aria-labelledby="tab-termoind"
+              className="p-4 sm:p-5 lg:p-6 glass-panel panel-reveal"
+            >
+              <TermoIndDashboardPreview />
             </div>
           )}
 

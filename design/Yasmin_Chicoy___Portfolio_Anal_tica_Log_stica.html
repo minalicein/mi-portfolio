@@ -14,7 +14,7 @@
     />
     <meta
       property="og:description"
-      content="Portfolio de Yasmin Chicoy: 4 casos de estudio y 5 proyectos interactivos (Looker Studio, Power BI, SQL, Calidad de Datos y app operativa) con datos anonimizados."
+      content="Portfolio de Yasmin Chicoy: 4 casos de estudio y 6 proyectos interactivos (Looker Studio, Power BI, SQL, Calidad de Datos y app operativa) con datos anonimizados."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -11312,6 +11312,30 @@ var ArrowRight = createLucideIcon("arrow-right", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ArrowUpDown = createLucideIcon("arrow-up-down", [
+	["path", {
+		d: "m21 16-4 4-4-4",
+		key: "f6ql7i"
+	}],
+	["path", {
+		d: "M17 20V4",
+		key: "1ejh1v"
+	}],
+	["path", {
+		d: "m3 8 4-4 4 4",
+		key: "11wl7u"
+	}],
+	["path", {
+		d: "M7 4v16",
+		key: "1glfcx"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var ArrowUpRight = createLucideIcon("arrow-up-right", [["path", {
 	d: "M7 7h10v10",
 	key: "1tivn9"
@@ -12602,6 +12626,19 @@ var Trash2 = createLucideIcon("trash-2", [
 		key: "e791ji"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var TrendingUp = createLucideIcon("trending-up", [["path", {
+	d: "M16 7h6v6",
+	key: "box55l"
+}], ["path", {
+	d: "m22 7-8.5 8.5-5-5L2 17",
+	key: "1t1m79"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -32326,6 +32363,2984 @@ function SaboresAppPreview() {
 		]
 	});
 }
+// src/data/termoIndData.ts
+var TERMO_BASE_TOTALS = {
+	totalSales: 10783152277.68,
+	pendingDebt: 225905318.86,
+	pctPending: 2.09
+};
+var TERMO_CLIENTS = [
+	{
+		id: "Cliente A",
+		labelEs: "Cliente A",
+		labelEn: "Client A",
+		pos: "9999",
+		periodGroup: "2025_2026",
+		totalSales: 135645e4,
+		pendingDebt: 813e4,
+		pctPending: .6,
+		isTopSales: true,
+		isTopDebt: false
+	},
+	{
+		id: "Cliente B",
+		labelEs: "Cliente B",
+		labelEn: "Client B",
+		pos: "9999",
+		periodGroup: "2025_2026",
+		totalSales: 996866322.6,
+		pendingDebt: 97746388,
+		pctPending: 9.81,
+		isTopSales: true,
+		isTopDebt: true
+	},
+	{
+		id: "Cliente C",
+		labelEs: "Cliente C",
+		labelEn: "Client C",
+		pos: "9999",
+		periodGroup: "2025_2026",
+		totalSales: 8311e5,
+		pendingDebt: 492e4,
+		pctPending: .59,
+		isTopSales: true,
+		isTopDebt: false
+	},
+	{
+		id: "Cliente D",
+		labelEs: "Cliente D",
+		labelEn: "Client D",
+		pos: "4",
+		periodGroup: "2024_2025",
+		totalSales: 69145e4,
+		pendingDebt: 384e4,
+		pctPending: .56,
+		isTopSales: true,
+		isTopDebt: false
+	},
+	{
+		id: "Cliente E",
+		labelEs: "Cliente E",
+		labelEn: "Client E",
+		pos: "1",
+		periodGroup: "2024_2025",
+		totalSales: 58209e4,
+		pendingDebt: 279e4,
+		pctPending: .48,
+		isTopSales: true,
+		isTopDebt: false
+	},
+	{
+		id: "Cliente F",
+		labelEs: "Cliente F",
+		labelEn: "Client F",
+		pos: "9999",
+		periodGroup: "2025_2026",
+		totalSales: 60984e3,
+		pendingDebt: 40656e3,
+		pctPending: 66.67,
+		isTopSales: false,
+		isTopDebt: true
+	},
+	{
+		id: "Cliente G",
+		labelEs: "Cliente G",
+		labelEn: "Client G",
+		pos: "9999",
+		periodGroup: "2025_2026",
+		totalSales: 26553450,
+		pendingDebt: 26553450,
+		pctPending: 100,
+		isTopSales: false,
+		isTopDebt: true
+	},
+	{
+		id: "Cliente H",
+		labelEs: "Cliente H",
+		labelEn: "Client H",
+		pos: "4",
+		periodGroup: "2025_2026",
+		totalSales: 88166187.02,
+		pendingDebt: 16285280.58,
+		pctPending: 18.47,
+		isTopSales: false,
+		isTopDebt: true
+	},
+	{
+		id: "Cliente I",
+		labelEs: "Cliente I",
+		labelEn: "Client I",
+		pos: "1",
+		periodGroup: "2024_2025",
+		totalSales: 314832753.9,
+		pendingDebt: 12696768.75,
+		pctPending: 4.03,
+		isTopSales: false,
+		isTopDebt: true
+	},
+	{
+		id: "Cliente J",
+		labelEs: "Cliente J",
+		labelEn: "Client J",
+		pos: "4",
+		periodGroup: "2024_2025",
+		totalSales: 20890577.62,
+		pendingDebt: 10445288.81,
+		pctPending: 50,
+		isTopSales: false,
+		isTopDebt: false
+	},
+	{
+		id: "Cliente K",
+		labelEs: "Cliente K",
+		labelEn: "Client K",
+		pos: "1",
+		periodGroup: "2025_2026",
+		totalSales: 1425e5,
+		pendingDebt: 1842142.72,
+		pctPending: 1.29,
+		isTopSales: false,
+		isTopDebt: false
+	}
+];
+var TERMO_OTHER_PORTFOLIO = {
+	totalSales: TERMO_BASE_TOTALS.totalSales - TERMO_CLIENTS.reduce((acc, c) => acc + c.totalSales, 0),
+	pendingDebt: Math.max(0, TERMO_BASE_TOTALS.pendingDebt - TERMO_CLIENTS.reduce((acc, c) => acc + c.pendingDebt, 0))
+};
+var OPS_MONTHLY = [
+	{
+		key: "2025-05",
+		monthEs: "May",
+		monthEn: "May",
+		year: 2025,
+		avgDailyAssembled: 94
+	},
+	{
+		key: "2025-06",
+		monthEs: "Jun",
+		monthEn: "Jun",
+		year: 2025,
+		avgDailyAssembled: 159,
+		avgDailyDispatched: 244,
+		totalAssembled: 3362,
+		totalDispatched: 244
+	},
+	{
+		key: "2025-07",
+		monthEs: "Jul",
+		monthEn: "Jul",
+		year: 2025,
+		avgDailyAssembled: 153,
+		avgDailyDispatched: 160,
+		totalAssembled: 3965,
+		totalDispatched: 3670
+	},
+	{
+		key: "2025-08",
+		monthEs: "Ago",
+		monthEn: "Aug",
+		year: 2025,
+		absenteeism: 1.7,
+		avgDailyAssembled: 193,
+		avgDailyDispatched: 182,
+		productivityTotal: 1.59,
+		totalAssembled: 4052,
+		totalDispatched: 3816
+	},
+	{
+		key: "2025-09",
+		monthEs: "Sep",
+		monthEn: "Sep",
+		year: 2025,
+		absenteeism: 4.5,
+		avgDailyAssembled: 188,
+		avgDailyDispatched: 185,
+		productivityTotal: 1.27,
+		totalAssembled: 4126,
+		totalDispatched: 4078
+	},
+	{
+		key: "2025-10",
+		monthEs: "Oct",
+		monthEn: "Oct",
+		year: 2025,
+		absenteeism: 8.5,
+		avgDailyAssembled: 166,
+		avgDailyDispatched: 159,
+		productivityTotal: 1.12,
+		totalAssembled: 3646,
+		totalDispatched: 3497
+	},
+	{
+		key: "2025-11",
+		monthEs: "Nov",
+		monthEn: "Nov",
+		year: 2025,
+		absenteeism: 5.6,
+		avgDailyAssembled: 168,
+		avgDailyDispatched: 144,
+		productivityTotal: 1.16,
+		totalAssembled: 3196,
+		totalDispatched: 2736
+	},
+	{
+		key: "2025-12",
+		monthEs: "Dic",
+		monthEn: "Dec",
+		year: 2025,
+		absenteeism: 10.5,
+		avgDailyAssembled: 148,
+		avgDailyDispatched: 148,
+		productivityTotal: 1.14,
+		totalAssembled: 3110,
+		totalDispatched: 2671
+	},
+	{
+		key: "2026-01",
+		monthEs: "Ene",
+		monthEn: "Jan",
+		year: 2026,
+		absenteeism: 8.8,
+		avgDailyAssembled: 122,
+		avgDailyDispatched: 197,
+		productivityTotal: 1.07,
+		totalAssembled: 2570,
+		totalDispatched: 3542
+	},
+	{
+		key: "2026-02",
+		monthEs: "Feb",
+		monthEn: "Feb",
+		year: 2026,
+		absenteeism: 4.2,
+		avgDailyAssembled: 175,
+		avgDailyDispatched: 187,
+		productivityTotal: 1.26,
+		totalAssembled: 3154,
+		totalDispatched: 3370
+	},
+	{
+		key: "2026-03",
+		monthEs: "Mar",
+		monthEn: "Mar",
+		year: 2026,
+		absenteeism: 8.4,
+		avgDailyAssembled: 205,
+		avgDailyDispatched: 200,
+		productivityTotal: 1.14,
+		totalAssembled: 3068,
+		totalDispatched: 2993
+	}
+];
+var PRODUCTION_LINES = [
+	{
+		key: "standard",
+		labelEs: "Línea Estándar (50–80 L)",
+		labelEn: "Standard Line (50–80 L)",
+		shortEs: "Estándar",
+		shortEn: "Standard",
+		color: "#047857"
+	},
+	{
+		key: "highCap",
+		labelEs: "Línea Alta Capacidad (100–120 L)",
+		labelEn: "High Capacity (100–120 L)",
+		shortEs: "Alta Cap.",
+		shortEn: "High Cap.",
+		color: "#0D9488"
+	},
+	{
+		key: "special",
+		labelEs: "Línea Eléctrica / Especial",
+		labelEn: "Electric / Special Line",
+		shortEs: "Especial",
+		shortEn: "Special",
+		color: "#475569"
+	}
+];
+var PRODUCTION_MIX = [
+	{
+		key: "2025-10",
+		monthEs: "Oct",
+		monthEn: "Oct",
+		year: 2025,
+		standard: 30,
+		highCap: 45,
+		special: 31,
+		total: 106
+	},
+	{
+		key: "2025-11",
+		monthEs: "Nov",
+		monthEn: "Nov",
+		year: 2025,
+		standard: 1017,
+		highCap: 1005,
+		special: 1174,
+		total: 3196
+	},
+	{
+		key: "2025-12",
+		monthEs: "Dic",
+		monthEn: "Dec",
+		year: 2025,
+		standard: 672,
+		highCap: 1156,
+		special: 1282,
+		total: 3110
+	},
+	{
+		key: "2026-01",
+		monthEs: "Ene",
+		monthEn: "Jan",
+		year: 2026,
+		standard: 792,
+		highCap: 794,
+		special: 984,
+		total: 2570
+	},
+	{
+		key: "2026-02",
+		monthEs: "Feb",
+		monthEn: "Feb",
+		year: 2026,
+		standard: 911,
+		highCap: 1028,
+		special: 1215,
+		total: 3154
+	},
+	{
+		key: "2026-03",
+		monthEs: "Mar",
+		monthEn: "Mar",
+		year: 2026,
+		standard: 1640,
+		highCap: 1482,
+		special: 1746,
+		total: 4868
+	},
+	{
+		key: "2026-04",
+		monthEs: "Abr",
+		monthEn: "Apr",
+		year: 2026,
+		standard: 637,
+		highCap: 626,
+		special: 725,
+		total: 1988
+	}
+];
+var P4_MONTHS = [
+	{
+		monthEs: "Ago",
+		monthEn: "Aug",
+		year: 2025
+	},
+	{
+		monthEs: "Sep",
+		monthEn: "Sep",
+		year: 2025
+	},
+	{
+		monthEs: "Oct",
+		monthEn: "Oct",
+		year: 2025
+	},
+	{
+		monthEs: "Nov",
+		monthEn: "Nov",
+		year: 2025
+	},
+	{
+		monthEs: "Dic",
+		monthEn: "Dec",
+		year: 2025
+	},
+	{
+		monthEs: "Ene",
+		monthEn: "Jan",
+		year: 2026
+	},
+	{
+		monthEs: "Feb",
+		monthEn: "Feb",
+		year: 2026
+	},
+	{
+		monthEs: "Mar",
+		monthEn: "Mar",
+		year: 2026
+	}
+];
+var SECTOR_PRODUCTIVITY = [
+	{
+		id: "soldado",
+		labelEs: "Soldado longitudinal",
+		labelEn: "Longitudinal Welding",
+		color: "#047857",
+		values: [
+			12.61,
+			10.39,
+			9.06,
+			9.81,
+			9.29,
+			8.18,
+			8.13,
+			11.06
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	},
+	{
+		id: "robot",
+		labelEs: "Robot soldadura",
+		labelEn: "Welding Robot",
+		color: "#0D9488",
+		values: [
+			12.85,
+			17.11,
+			16.7,
+			16.67,
+			18.33,
+			14.27,
+			16.64,
+			11.75
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	},
+	{
+		id: "ph",
+		labelEs: "Prueba Hidráulica (PH)",
+		labelEn: "Hydrostatic Test (HT)",
+		color: "#334155",
+		values: [
+			5.8,
+			5.6,
+			4.55,
+			5.32,
+			6.71,
+			4.82,
+			4.94,
+			6.16
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	},
+	{
+		id: "enlozado",
+		labelEs: "Enlozado",
+		labelEn: "Enameling",
+		color: "#059669",
+		values: [
+			7.34,
+			10,
+			8.07,
+			9.62,
+			8.75,
+			8.46,
+			8,
+			11.44
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	},
+	{
+		id: "horno",
+		labelEs: "Horno",
+		labelEn: "Kiln / Furnace",
+		color: "#475569",
+		values: [
+			16.54,
+			18.82,
+			16.78,
+			17.58,
+			16.72,
+			16.33,
+			14.19,
+			13.86
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	},
+	{
+		id: "armado",
+		labelEs: "Armado",
+		labelEn: "Assembly",
+		color: "#0F766E",
+		values: [
+			3.11,
+			3.3,
+			2.81,
+			3.12,
+			3.01,
+			3.32,
+			3.28,
+			2.82
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	}
+];
+var PROCESS_EFFICIENCY = [
+	{
+		id: "armado-l1-3",
+		labelEs: "Armado Línea 1 (3 Op.)",
+		labelEn: "Assembly Line 1 (3 Op.)",
+		areaEs: "Armado",
+		areaEn: "Assembly",
+		values: [
+			93,
+			91,
+			75,
+			88,
+			86,
+			117,
+			97,
+			101
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	},
+	{
+		id: "armado-l1-2",
+		labelEs: "Armado Línea 1 (2 Op.)",
+		labelEn: "Assembly Line 1 (2 Op.)",
+		areaEs: "Armado",
+		areaEn: "Assembly",
+		values: [
+			89,
+			86,
+			81,
+			90,
+			84,
+			96,
+			94,
+			98
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	},
+	{
+		id: "armado-l2-3",
+		labelEs: "Armado Línea 2 (3 Op.)",
+		labelEn: "Assembly Line 2 (3 Op.)",
+		areaEs: "Armado",
+		areaEn: "Assembly",
+		values: [
+			88,
+			92,
+			79,
+			84,
+			87,
+			104,
+			95,
+			99
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	},
+	{
+		id: "enlozado-2",
+		labelEs: "Enlozado (2 Op.)",
+		labelEn: "Enameling (2 Op.)",
+		areaEs: "Superficies",
+		areaEn: "Surface",
+		values: [
+			84,
+			96,
+			89,
+			93,
+			90,
+			88,
+			85,
+			102
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	},
+	{
+		id: "horno",
+		labelEs: "Horno",
+		labelEn: "Kiln / Furnace",
+		areaEs: "Tratamiento",
+		areaEn: "Thermal",
+		values: [
+			94,
+			103,
+			95,
+			99,
+			96,
+			92,
+			87,
+			89
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	},
+	{
+		id: "lavado-kit",
+		labelEs: "Lavado Kit",
+		labelEn: "Kit Washing",
+		areaEs: "Preparación",
+		areaEn: "Prep",
+		values: [
+			91,
+			89,
+			85,
+			94,
+			92,
+			97,
+			93,
+			96
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	},
+	{
+		id: "ph-2",
+		labelEs: "Prueba Hidráulica x2",
+		labelEn: "Hydrostatic Test x2",
+		areaEs: "Calidad",
+		areaEn: "Quality",
+		values: [
+			86,
+			84,
+			78,
+			85,
+			95,
+			81,
+			82,
+			92
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	},
+	{
+		id: "ph-3",
+		labelEs: "Prueba Hidráulica x3",
+		labelEn: "Hydrostatic Test x3",
+		areaEs: "Calidad",
+		areaEn: "Quality",
+		values: [
+			90,
+			88,
+			82,
+			91,
+			98,
+			86,
+			87,
+			95
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	},
+	{
+		id: "ph-4",
+		labelEs: "Prueba Hidráulica x4",
+		labelEn: "Hydrostatic Test x4",
+		areaEs: "Calidad",
+		areaEn: "Quality",
+		values: [
+			92,
+			90,
+			85,
+			93,
+			101,
+			89,
+			91,
+			97
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	},
+	{
+		id: "robot-soldadura",
+		labelEs: "Robot Soldadura",
+		labelEn: "Welding Robot",
+		areaEs: "Soldado",
+		areaEn: "Welding",
+		values: [
+			87,
+			102,
+			98,
+			99,
+			106,
+			91,
+			100,
+			88
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	},
+	{
+		id: "cuplas-2",
+		labelEs: "Soldado de Cuplas 2",
+		labelEn: "Coupling Welding 2",
+		areaEs: "Soldado",
+		areaEn: "Welding",
+		values: [
+			85,
+			88,
+			83,
+			91,
+			89,
+			95,
+			92,
+			96
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	},
+	{
+		id: "cuplas-3",
+		labelEs: "Soldado de Cuplas 3",
+		labelEn: "Coupling Welding 3",
+		areaEs: "Soldado",
+		areaEn: "Welding",
+		values: [
+			92,
+			94,
+			87,
+			93,
+			91,
+			99,
+			97,
+			103
+		].map((v, i) => ({
+			...P4_MONTHS[i],
+			value: v
+		}))
+	}
+];
+var P6_MONTHS_4 = [
+	{
+		monthEs: "Oct",
+		monthEn: "Oct",
+		year: 2025
+	},
+	{
+		monthEs: "Nov",
+		monthEn: "Nov",
+		year: 2025
+	},
+	{
+		monthEs: "Dic",
+		monthEn: "Dec",
+		year: 2025
+	},
+	{
+		monthEs: "Ene",
+		monthEn: "Jan",
+		year: 2026
+	}
+];
+var OPERATOR_EFFICIENCY = [
+	{
+		id: "op-01",
+		labelEs: "Operario 01",
+		labelEn: "Operator 01",
+		sectorEs: "Armado L1",
+		sectorEn: "Assembly L1",
+		values: [
+			88.4,
+			91.2,
+			87.6,
+			93.1
+		].map((v, i) => ({
+			...P6_MONTHS_4[i],
+			value: v
+		}))
+	},
+	{
+		id: "op-02",
+		labelEs: "Operario 02",
+		labelEn: "Operator 02",
+		sectorEs: "Soldado",
+		sectorEn: "Welding",
+		values: [
+			95.2,
+			92.8,
+			94.1,
+			96.5
+		].map((v, i) => ({
+			...P6_MONTHS_4[i],
+			value: v
+		}))
+	},
+	{
+		id: "op-03",
+		labelEs: "Operario 03",
+		labelEn: "Operator 03",
+		sectorEs: "Enlozado",
+		sectorEn: "Enameling",
+		values: [
+			81.6,
+			85.3,
+			83.9,
+			80.2
+		].map((v, i) => ({
+			...P6_MONTHS_4[i],
+			value: v
+		}))
+	},
+	{
+		id: "op-04",
+		labelEs: "Operario 04",
+		labelEn: "Operator 04",
+		sectorEs: "Horno",
+		sectorEn: "Kiln",
+		values: [
+			97.4,
+			99.1,
+			95.8,
+			91.6
+		].map((v, i) => ({
+			...P6_MONTHS_4[i],
+			value: v
+		}))
+	},
+	{
+		id: "op-05",
+		labelEs: "Operario 05",
+		labelEn: "Operator 05",
+		sectorEs: "Armado L2",
+		sectorEn: "Assembly L2",
+		values: [
+			78.9,
+			83.4,
+			86.2,
+			88
+		].map((v, i) => ({
+			...P6_MONTHS_4[i],
+			value: v
+		}))
+	},
+	{
+		id: "op-06",
+		labelEs: "Operario 06",
+		labelEn: "Operator 06",
+		sectorEs: "Robot",
+		sectorEn: "Robot",
+		values: [
+			101.2,
+			98.6,
+			104.3,
+			96.7
+		].map((v, i) => ({
+			...P6_MONTHS_4[i],
+			value: v
+		}))
+	},
+	{
+		id: "op-07",
+		labelEs: "Operario 07",
+		labelEn: "Operator 07",
+		sectorEs: "Armado L1",
+		sectorEn: "Assembly L1",
+		values: [
+			84.89,
+			82.58,
+			84.47,
+			79.11
+		].map((v, i) => ({
+			...P6_MONTHS_4[i],
+			value: v
+		}))
+	},
+	{
+		id: "op-08",
+		labelEs: "Operario 08",
+		labelEn: "Operator 08",
+		sectorEs: "Prueba Hidr.",
+		sectorEn: "Hydro Test",
+		values: [
+			86.5,
+			90.4,
+			93.7,
+			89.2
+		].map((v, i) => ({
+			...P6_MONTHS_4[i],
+			value: v
+		}))
+	},
+	{
+		id: "op-09",
+		labelEs: "Operario 09",
+		labelEn: "Operator 09",
+		sectorEs: "Soldado",
+		sectorEn: "Welding",
+		values: [
+			92.1,
+			89.5,
+			90.8,
+			94.3
+		].map((v, i) => ({
+			...P6_MONTHS_4[i],
+			value: v
+		}))
+	},
+	{
+		id: "op-10",
+		labelEs: "Operario 10",
+		labelEn: "Operator 10",
+		sectorEs: "Enlozado",
+		sectorEn: "Enameling",
+		values: [
+			89,
+			93.2,
+			91.5,
+			87.8
+		].map((v, i) => ({
+			...P6_MONTHS_4[i],
+			value: v
+		}))
+	},
+	{
+		id: "op-11",
+		labelEs: "Operario 11",
+		labelEn: "Operator 11",
+		sectorEs: "Lavado Kit",
+		sectorEn: "Kit Wash",
+		values: [
+			91.3,
+			94.6,
+			92.4,
+			96.2
+		].map((v, i) => ({
+			...P6_MONTHS_4[i],
+			value: v
+		}))
+	},
+	{
+		id: "op-12",
+		labelEs: "Operario 12",
+		labelEn: "Operator 12",
+		sectorEs: "Armado L2",
+		sectorEn: "Assembly L2",
+		values: [
+			83.2,
+			86.7,
+			88.9,
+			91.4
+		].map((v, i) => ({
+			...P6_MONTHS_4[i],
+			value: v
+		}))
+	}
+];
+var TERMO_PAGE_META = [
+	{
+		id: 1,
+		shortEs: "1 · Finanzas (API)",
+		shortEn: "1 · Finance (API)",
+		titleEs: "Finanzas y Cartera de Clientes",
+		titleEn: "Finance & Receivables",
+		sourceEs: "API Simple Tempo",
+		sourceEn: "Simple Tempo API",
+		descEs: "Ventas acumuladas, saldo pendiente, concentración Top 5 y matriz riesgo/volumen con filtros por punto de venta y período.",
+		descEn: "Cumulative sales, outstanding balance, Top 5 concentration, and risk/volume matrix filtered by POS and period.",
+		metricEs: "$10.783,15 M ventas",
+		metricEn: "$10,783.15M sales"
+	},
+	{
+		id: 2,
+		shortEs: "2 · Operaciones",
+		shortEn: "2 · Operations",
+		titleEs: "Operaciones y Productividad Planta",
+		titleEn: "Plant Operations & Output",
+		sourceEs: "Excel + Power BI",
+		sourceEn: "Excel + Power BI",
+		descEs: "Ausentismo mensual, ritmo diario de armado y despachos, productividad global (T/HH) y balance del pulmón de producto terminado.",
+		descEn: "Monthly absenteeism, daily assembly and dispatch rates, overall productivity (U/MH), and finished-goods buffer balance.",
+		metricEs: "May 2025 – Mar 2026",
+		metricEn: "May 2025 – Mar 2026"
+	},
+	{
+		id: 3,
+		shortEs: "3 · Mix Producción",
+		shortEn: "3 · Production Mix",
+		titleEs: "Producción y Mix de Líneas",
+		titleEn: "Production & Line Mix",
+		sourceEs: "Excel + Power BI",
+		sourceEn: "Excel + Power BI",
+		descEs: "Rediseño completo del gráfico original sobrecargado: volumen por línea (apilado/agrupado) y participación porcentual 100% legible.",
+		descEn: "Complete redesign of the cluttered original chart: volume by line (stacked/grouped) and readable 100% mix share.",
+		metricEs: "18.992 unidades",
+		metricEn: "18,992 units"
+	},
+	{
+		id: 4,
+		shortEs: "4 · Por Sector",
+		shortEn: "4 · By Sector",
+		titleEs: "Productividad por Sector (T/HH)",
+		titleEn: "Productivity by Sector (U/MH)",
+		sourceEs: "Excel + Power BI",
+		sourceEn: "Excel + Power BI",
+		descEs: "Comparativo de rendimiento en 6 sectores productivos clave con línea de promedio mensual y selección interactiva.",
+		descEn: "Performance tracking across 6 key production sectors with monthly average reference line and interactive selection.",
+		metricEs: "6 sectores",
+		metricEn: "6 sectors"
+	},
+	{
+		id: 5,
+		shortEs: "5 · Por Proceso",
+		shortEn: "5 · By Process",
+		titleEs: "Eficiencia Real por Proceso / Actividad",
+		titleEn: "Actual Efficiency by Process",
+		sourceEs: "Excel + Power BI",
+		sourceEn: "Excel + Power BI",
+		descEs: "Evolución mensual frente al objetivo del 100% para 12 actividades de planta con selector rápido en mosaico.",
+		descEn: "Monthly trend vs. 100% target across 12 plant activities with quick tile selector.",
+		metricEs: "12 actividades",
+		metricEn: "12 activities"
+	},
+	{
+		id: 6,
+		shortEs: "6 · Por Operario",
+		shortEn: "6 · By Operator",
+		titleEs: "Eficiencia Real por Operario",
+		titleEn: "Actual Efficiency by Operator",
+		sourceEs: "Excel + Power BI",
+		sourceEn: "Excel + Power BI",
+		descEs: "Seguimiento individual anonimizado (Operario 01–12) con búsqueda rápida, brecha vs. meta y resumen mensual.",
+		descEn: "Anonymized individual tracking (Operator 01–12) with instant search, target gap, and monthly summary.",
+		metricEs: "12 operarios",
+		metricEn: "12 operators"
+	}
+];
+// src/components/termoind/TermoIndCharts.tsx
+var TI = {
+	header: "#0F1E1C",
+	headerSub: "#182D2A",
+	canvas: "#F1F5F4",
+	border: "#CBD5D1",
+	borderHover: "#94ABA4",
+	grid: "#DCE5E2",
+	text: "#0F172A",
+	muted: "#526360",
+	emeraldDeep: "#064E3B",
+	emeraldDark: "#047857",
+	emerald: "#059669",
+	emeraldMid: "#10B981",
+	emeraldSoft: "#A7F3D0",
+	teal: "#0D9488",
+	tealLight: "#5EEAD4",
+	slateDark: "#334155",
+	slate: "#475569",
+	slateLight: "#94A3B8",
+	slatePale: "#CBD5E1",
+	amber: "#B45309",
+	amberSoft: "#FEF3C7"
+};
+function fmtMoneyMillions(ars, isEn) {
+	return `$${(ars / 1e6).toLocaleString(isEn ? "en-US" : "es-AR", {
+		minimumFractionDigits: 2,
+		maximumFractionDigits: 2
+	})} ${isEn ? "M" : "M"}`;
+}
+function fmtMoneyExact(ars, isEn) {
+	return `$${ars.toLocaleString(isEn ? "en-US" : "es-AR", {
+		minimumFractionDigits: 2,
+		maximumFractionDigits: 2
+	})}`;
+}
+function fmtNum(v, isEn, decimals = 0) {
+	return v.toLocaleString(isEn ? "en-US" : "es-AR", {
+		minimumFractionDigits: decimals,
+		maximumFractionDigits: decimals
+	});
+}
+function fmtPct(v, isEn, decimals = 2) {
+	return `${v.toLocaleString(isEn ? "en-US" : "es-AR", {
+		minimumFractionDigits: decimals,
+		maximumFractionDigits: decimals
+	})}%`;
+}
+function TiCard({ title, subtitle, children, className = "", activeFilter, onClearFilter, headerRight }) {
+	const { isEn } = useLanguage();
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: `rounded-xl border bg-gradient-to-b from-white via-white to-[#F6FAF9] px-4 py-3.5 flex flex-col min-w-0 transition-all duration-150 ${activeFilter ? "border-[#059669] ring-1 ring-[#059669]/25 shadow-[0_2px_6px_rgba(5,150,105,0.12),0_12px_26px_-14px_rgba(6,78,59,0.28)]" : "border-[#CBD5D1] shadow-[0_1px_2px_rgba(15,30,28,0.04),0_8px_20px_-14px_rgba(15,30,28,0.18)] hover:border-[#94ABA4]"} ${className}`,
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#E3ECE9] min-w-0",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex items-baseline gap-2 min-w-0",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("h4", {
+					className: "text-[11px] sm:text-xs font-bold text-[#0F172A] tracking-[-0.01em] truncate",
+					children: title
+				}), subtitle && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: "text-[9.5px] font-medium text-[#526360] whitespace-nowrap shrink-0 tabular-nums",
+					children: subtitle
+				})]
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex items-center gap-2 shrink-0",
+				children: [headerRight, activeFilter && onClearFilter && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: onClearFilter,
+					className: "inline-flex items-center gap-0.5 text-[9.5px] font-semibold text-[#047857] hover:text-[#064E3B] cursor-pointer whitespace-nowrap",
+					title: isEn ? "Clear selection" : "Quitar selección",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(X, {
+						className: "w-3 h-3",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isEn ? "Clear" : "Limpiar" })]
+				})]
+			})]
+		}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "flex-1 min-w-0 flex flex-col justify-center",
+			children
+		})]
+	});
+}
+function TiKpiTile({ label, value, meta, accent = "emerald" }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "relative overflow-hidden rounded-xl border border-[#CBD5D1] bg-gradient-to-b from-white to-[#F5F9F8] px-4 py-3.5 shadow-[0_1px_2px_rgba(15,30,28,0.04),0_8px_20px_-14px_rgba(15,30,28,0.16)] flex flex-col gap-1 min-w-0",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+				"aria-hidden": "true",
+				className: `absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${accent === "emerald" ? "from-[#064E3B] via-[#059669] to-[#34D399]" : accent === "amber" ? "from-[#92400E] via-[#D97706] to-[#FBBF24]" : "from-[#1E293B] via-[#475569] to-[#94A3B8]"}`
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+				className: "text-[10px] font-semibold text-[#526360] tracking-[0.02em] truncate",
+				children: label
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+				className: "text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight tabular-nums leading-tight truncate",
+				children: value
+			}),
+			meta && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+				className: "text-[10px] font-medium text-[#526360] tabular-nums truncate",
+				children: meta
+			})
+		]
+	});
+}
+function TiDonutChart({ slices, centerLabel, centerValue, formatVal, selectedId, onSelect }) {
+	const { isEn } = useLanguage();
+	const [hoverId, setHoverId] = import_react.useState(null);
+	const total = slices.reduce((s, d) => s + Math.max(0, d.value), 0);
+	const radius = 52;
+	const strokeW = 20;
+	const circ = 2 * Math.PI * radius;
+	if (total <= 0) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "py-6 text-center text-[11px] text-[#526360]",
+		children: isEn ? "No data for active filters" : "Sin datos para los filtros activos"
+	});
+	let cumulative = 0;
+	const segments = slices.filter((d) => d.value > 0).map((d) => {
+		const share = d.value / total;
+		const dash = share * circ;
+		const offset = -cumulative * circ;
+		cumulative += share;
+		return {
+			...d,
+			share,
+			dash,
+			offset
+		};
+	});
+	const activeSeg = segments.find((s) => s.id === (hoverId ?? selectedId));
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "flex flex-col sm:flex-row items-center gap-4 min-w-0",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "relative w-[142px] h-[142px] shrink-0",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+				viewBox: "0 0 144 144",
+				className: "w-full h-full -rotate-90",
+				role: "img",
+				"aria-label": centerLabel,
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: "72",
+					cy: "72",
+					r: radius,
+					fill: "none",
+					stroke: "#E8F0ED",
+					strokeWidth: strokeW
+				}), segments.map((seg) => {
+					const isSel = selectedId === seg.id;
+					const isHov = hoverId === seg.id;
+					const isDim = selectedId && !isSel || hoverId && !isHov && !isSel;
+					return /* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: "72",
+						cy: "72",
+						r: radius,
+						fill: "none",
+						stroke: seg.color,
+						strokeWidth: isHov || isSel ? 23 : strokeW,
+						strokeDasharray: `${Math.max(1.5, seg.dash - 1.5)} ${circ}`,
+						strokeDashoffset: seg.offset,
+						className: `transition-all duration-150 ${onSelect ? "cursor-pointer" : ""}`,
+						opacity: isDim ? .35 : 1,
+						onMouseEnter: () => setHoverId(seg.id),
+						onMouseLeave: () => setHoverId(null),
+						onClick: () => onSelect?.(seg.id)
+					}, seg.id);
+				})]
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "absolute inset-0 flex flex-col items-center justify-center text-center px-3 pointer-events-none",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: "text-[9px] font-medium text-[#526360] leading-tight truncate max-w-[82px]",
+					children: activeSeg ? activeSeg.label : centerLabel
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: "text-[12px] font-extrabold text-[#0F172A] tabular-nums leading-tight mt-0.5",
+					children: activeSeg ? fmtPct(activeSeg.share * 100, isEn, 1) : centerValue
+				})]
+			})]
+		}), /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
+			className: "flex-1 w-full min-w-0 flex flex-col gap-1",
+			children: segments.map((seg) => {
+				const isSel = selectedId === seg.id;
+				return /* @__PURE__ */ import_jsx_runtime.jsx("li", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: () => onSelect?.(seg.id),
+					onMouseEnter: () => setHoverId(seg.id),
+					onMouseLeave: () => setHoverId(null),
+					disabled: !onSelect,
+					className: `w-full flex items-center justify-between gap-2 px-2 py-1 rounded-md text-left transition-all text-[10.5px] ${onSelect ? "cursor-pointer hover:bg-[#EDF5F3]" : "cursor-default"} ${isSel ? "bg-[#E6F4F0] ring-1 ring-[#059669]/40 font-semibold" : ""} ${Boolean(selectedId && !isSel) ? "opacity-45" : "opacity-100"}`,
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "flex items-center gap-1.5 min-w-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "w-2.5 h-2.5 rounded-[3px] shrink-0",
+							style: { backgroundColor: seg.color }
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "truncate text-[#0F172A]",
+							children: seg.label
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "shrink-0 tabular-nums text-[#334155] font-medium whitespace-nowrap",
+						children: [
+							formatVal(seg.value),
+							" ",
+							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "text-[#64748B]",
+								children: [
+									"(",
+									fmtPct(seg.share * 100, isEn, 1),
+									")"
+								]
+							})
+						]
+					})]
+				}) }, seg.id);
+			})
+		})]
+	});
+}
+function TiBarChart({ data, color = TI.emeraldDark, peakColor = TI.emeraldDeep, height = 178, formatVal, formatAxis, refLine, refLabel, selectedKey, onSelect, showAllLabels = true }) {
+	const { isEn } = useLanguage();
+	const uid = import_react.useId().replace(/:/g, "");
+	const [hoverIdx, setHoverIdx] = import_react.useState(null);
+	if (data.length === 0) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "py-8 text-center text-[11px] text-[#526360]",
+		children: isEn ? "No data available" : "Sin datos disponibles"
+	});
+	const W = 520;
+	const H = height;
+	const padL = 40;
+	const padR = refLine !== void 0 ? 48 : 12;
+	const padT = 22;
+	const padB = data.some((d) => d.sublabel) ? 38 : 26;
+	const plotW = 480 - padR;
+	const plotH = H - padT - padB;
+	const rawMax = Math.max(...data.map((d) => d.value), refLine ?? 0, 1);
+	const yMax = rawMax * 1.18;
+	const yTicks = [
+		0,
+		.5,
+		1
+	].map((t) => t * yMax);
+	const axisFmt = formatAxis ?? ((v) => fmtNum(v, isEn, rawMax < 10 ? 1 : 0));
+	const maxVal = Math.max(...data.map((d) => d.value));
+	const slotW = plotW / data.length;
+	const barW = Math.min(46, Math.max(12, slotW * .62));
+	const hoverItem = hoverIdx !== null ? data[hoverIdx] : null;
+	const showLabel = (i) => showAllLabels || data.length <= 9 || i === 0 || i === data.length - 1 || i % 2 === 0;
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "relative w-full min-w-0",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+			viewBox: `0 0 ${W} ${H}`,
+			className: "w-full h-auto overflow-visible block",
+			onMouseLeave: () => setHoverIdx(null),
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsxs("defs", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+					id: `tiBar-${uid}`,
+					x1: "0",
+					y1: "0",
+					x2: "0",
+					y2: "1",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: color,
+						stopOpacity: "1"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: color,
+						stopOpacity: "0.72"
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+					id: `tiPeak-${uid}`,
+					x1: "0",
+					y1: "0",
+					x2: "0",
+					y2: "1",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: peakColor,
+						stopOpacity: "1"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: color,
+						stopOpacity: "0.88"
+					})]
+				})] }),
+				yTicks.map((tv) => {
+					const y = padT + plotH - tv / yMax * plotH;
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+						x1: padL,
+						x2: W - padR,
+						y1: y,
+						y2: y,
+						stroke: TI.grid,
+						strokeDasharray: "2 3"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 34,
+						y: y + 3,
+						textAnchor: "end",
+						className: "fill-[#526360] text-[9.5px] tabular-nums",
+						children: axisFmt(tv)
+					})] }, tv);
+				}),
+				refLine !== void 0 && refLine > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: padL,
+					x2: W - padR,
+					y1: padT + plotH - refLine / yMax * plotH,
+					y2: padT + plotH - refLine / yMax * plotH,
+					stroke: TI.slateDark,
+					strokeWidth: "1.2",
+					strokeDasharray: "4 3"
+				}), refLabel && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: W - padR + 4,
+					y: padT + plotH - refLine / yMax * plotH + 3,
+					className: "fill-[#334155] text-[9px] font-semibold tabular-nums",
+					children: refLabel
+				})] }),
+				data.map((d, i) => {
+					const cx = padL + slotW * i + slotW / 2;
+					const bh = Math.max(2, d.value / yMax * plotH);
+					const y = padT + plotH - bh;
+					const isSel = selectedKey === d.key;
+					const isHov = hoverIdx === i;
+					const isPeak = d.value === maxVal;
+					const isDim = Boolean(selectedKey && !isSel);
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+						className: onSelect ? "cursor-pointer" : "",
+						onMouseEnter: () => setHoverIdx(i),
+						onClick: () => onSelect?.(d.key),
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+								x: padL + slotW * i,
+								y: padT,
+								width: slotW,
+								height: plotH,
+								fill: isHov ? "rgba(5, 150, 105, 0.08)" : "transparent",
+								rx: "4"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+								x: cx - barW / 2,
+								y,
+								width: barW,
+								height: bh,
+								rx: "4",
+								fill: isSel || isPeak ? `url(#tiPeak-${uid})` : `url(#tiBar-${uid})`,
+								opacity: isDim ? .35 : 1,
+								stroke: isSel ? TI.emeraldDeep : "none",
+								strokeWidth: isSel ? 1.5 : 0,
+								className: "transition-opacity duration-150"
+							}),
+							(showLabel(i) || isHov || isSel) && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+								x: cx,
+								y: Math.max(10, y - 5),
+								textAnchor: "middle",
+								className: `text-[9px] tabular-nums ${isSel || isPeak || isHov ? "fill-[#064E3B] font-bold" : "fill-[#334155] font-medium"}`,
+								children: formatVal(d.value)
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+								x: cx,
+								y: padT + plotH + 14,
+								textAnchor: "middle",
+								className: `text-[9.5px] ${isSel || isHov ? "fill-[#064E3B] font-bold" : "fill-[#526360]"}`,
+								children: d.label
+							}),
+							d.sublabel && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+								x: cx,
+								y: padT + plotH + 26,
+								textAnchor: "middle",
+								className: "fill-[#7B8E89] text-[8px] tabular-nums",
+								children: d.sublabel
+							})
+						]
+					}, d.key);
+				})
+			]
+		}), hoverItem && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "absolute top-0 right-1 pointer-events-none rounded-lg bg-[#0F1E1C]/95 text-white px-2.5 py-1.5 text-[10px] shadow-lg border border-[#2A4743] tabular-nums z-10",
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "font-semibold text-[#A7F3D0]",
+					children: [hoverItem.label, hoverItem.sublabel ? ` ${hoverItem.sublabel}` : ""]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "font-bold",
+					children: formatVal(hoverItem.value)
+				}),
+				onSelect && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "text-[9px] text-white/65 mt-0.5",
+					children: isEn ? "Click to filter" : "Clic para filtrar"
+				})
+			]
+		})]
+	});
+}
+function TiMultiBarChart({ data, series, mode = "grouped", height = 205, formatVal, selectedKey, onSelect, hiddenKeys = [], onToggleSeries }) {
+	const { isEn } = useLanguage();
+	const [hoverIdx, setHoverIdx] = import_react.useState(null);
+	const visible = series.filter((s) => !hiddenKeys.includes(s.key));
+	if (data.length === 0 || visible.length === 0) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "py-8 text-center text-[11px] text-[#526360]",
+		children: isEn ? "Select at least one series" : "Seleccioná al menos una serie"
+	});
+	const W = 560;
+	const H = height;
+	const padL = 42;
+	const padT = 16;
+	const padB = data.some((d) => d.sublabel) ? 38 : 26;
+	const plotW = 506;
+	const plotH = H - padT - padB;
+	const yMax = mode === "percent" ? 100 : mode === "stacked" ? Math.max(...data.map((d) => visible.reduce((sum, s) => sum + (d.values[s.key] ?? 0), 0)), 1) * 1.16 : Math.max(...data.flatMap((d) => visible.map((s) => d.values[s.key] ?? 0)), 1) * 1.16;
+	const yTicks = mode === "percent" ? [
+		0,
+		25,
+		50,
+		75,
+		100
+	] : [
+		0,
+		.5,
+		1
+	].map((t) => t * yMax);
+	const slotW = plotW / data.length;
+	const hoverItem = hoverIdx !== null ? data[hoverIdx] : null;
+	const hoverTotal = hoverItem ? visible.reduce((sum, s) => sum + (hoverItem.values[s.key] ?? 0), 0) : 0;
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "flex flex-col gap-2 min-w-0",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "flex flex-wrap items-center gap-2",
+			children: series.map((s) => {
+				const isHidden = hiddenKeys.includes(s.key);
+				return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: () => onToggleSeries?.(s.key),
+					disabled: !onToggleSeries,
+					className: `inline-flex items-center gap-1.5 text-[10px] font-medium px-2 py-0.5 rounded transition-opacity ${onToggleSeries ? "cursor-pointer hover:bg-[#EDF5F3]" : "cursor-default"} ${isHidden ? "opacity-40 line-through" : "opacity-100 text-[#334155]"}`,
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "w-2.5 h-2.5 rounded-[3px] shrink-0",
+						style: { backgroundColor: s.color }
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: s.label })]
+				}, s.key);
+			})
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "relative w-full min-w-0",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+				viewBox: `0 0 ${W} ${H}`,
+				className: "w-full h-auto overflow-visible block",
+				onMouseLeave: () => setHoverIdx(null),
+				children: [yTicks.map((tv) => {
+					const y = padT + plotH - tv / yMax * plotH;
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+						x1: padL,
+						x2: 548,
+						y1: y,
+						y2: y,
+						stroke: TI.grid,
+						strokeDasharray: "2 3"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 36,
+						y: y + 3,
+						textAnchor: "end",
+						className: "fill-[#526360] text-[9.5px] tabular-nums",
+						children: mode === "percent" ? `${tv}%` : formatVal(Math.round(tv))
+					})] }, tv);
+				}), data.map((d, i) => {
+					const cx = padL + slotW * i + slotW / 2;
+					const isSel = selectedKey === d.key;
+					const isHov = hoverIdx === i;
+					const isDim = Boolean(selectedKey && !isSel);
+					const colTotal = visible.reduce((sum, s) => sum + (d.values[s.key] ?? 0), 0) || 1;
+					const stackedW = Math.min(44, Math.max(14, slotW * .58));
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+						className: onSelect ? "cursor-pointer" : "",
+						onMouseEnter: () => setHoverIdx(i),
+						onClick: () => onSelect?.(d.key),
+						opacity: isDim ? .35 : 1,
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+								x: padL + slotW * i,
+								y: padT,
+								width: slotW,
+								height: plotH,
+								fill: isHov ? "rgba(5, 150, 105, 0.07)" : "transparent",
+								rx: "4"
+							}),
+							mode === "grouped" ? (() => {
+								const groupW = Math.min(slotW * .78, visible.length * 22);
+								const singleW = Math.max(6, (groupW - (visible.length - 1) * 3) / visible.length);
+								const startX = cx - groupW / 2;
+								return visible.map((s, si) => {
+									const val = d.values[s.key] ?? 0;
+									const bh = Math.max(2, val / yMax * plotH);
+									return /* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+										x: startX + si * (singleW + 3),
+										y: padT + plotH - bh,
+										width: singleW,
+										height: bh,
+										rx: "3",
+										fill: s.color
+									}, s.key);
+								});
+							})() : (() => {
+								let yCursor = padT + plotH;
+								return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [visible.map((s, si) => {
+									const rawVal = d.values[s.key] ?? 0;
+									const scaled = mode === "percent" ? rawVal / colTotal * 100 : rawVal;
+									const bh = Math.max(0, scaled / yMax * plotH);
+									yCursor -= bh;
+									return /* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+										x: cx - stackedW / 2,
+										y: yCursor,
+										width: stackedW,
+										height: bh,
+										rx: si === visible.length - 1 ? 3 : 0,
+										fill: s.color
+									}, s.key);
+								}), mode === "stacked" && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+									x: cx,
+									y: Math.max(10, yCursor - 4),
+									textAnchor: "middle",
+									className: "fill-[#0F172A] text-[8.5px] font-bold tabular-nums",
+									children: formatVal(colTotal)
+								})] });
+							})(),
+							/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+								x: cx,
+								y: padT + plotH + 14,
+								textAnchor: "middle",
+								className: `text-[9.5px] ${isSel || isHov ? "fill-[#064E3B] font-bold" : "fill-[#526360]"}`,
+								children: d.label
+							}),
+							d.sublabel && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+								x: cx,
+								y: padT + plotH + 26,
+								textAnchor: "middle",
+								className: "fill-[#7B8E89] text-[8px] tabular-nums",
+								children: d.sublabel
+							})
+						]
+					}, d.key);
+				})]
+			}), hoverItem && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "absolute top-0 right-1 pointer-events-none rounded-lg bg-[#0F1E1C]/95 text-white px-2.5 py-2 text-[10px] shadow-lg border border-[#2A4743] tabular-nums z-10 min-w-[140px]",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "font-semibold text-[#A7F3D0] mb-1",
+						children: [hoverItem.label, hoverItem.sublabel ? ` ${hoverItem.sublabel}` : ""]
+					}),
+					visible.map((s) => {
+						const v = hoverItem.values[s.key] ?? 0;
+						const pct = hoverTotal > 0 ? v / hoverTotal * 100 : 0;
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center justify-between gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "flex items-center gap-1.5 text-white/85",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "w-2 h-2 rounded-[2px] shrink-0",
+									style: { backgroundColor: s.color }
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: s.label })]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "font-semibold",
+								children: mode === "percent" ? fmtPct(pct, isEn, 1) : formatVal(v)
+							})]
+						}, s.key);
+					}),
+					mode !== "percent" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center justify-between gap-3 border-t border-white/15 mt-1 pt-1 font-bold",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Total" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: formatVal(hoverTotal) })]
+					})
+				]
+			})]
+		})]
+	});
+}
+function TiBubbleChart({ data, selectedId, onSelect }) {
+	const { isEn } = useLanguage();
+	const [hoverId, setHoverId] = import_react.useState(null);
+	if (data.length === 0) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "py-10 text-center text-[11px] text-[#526360]",
+		children: isEn ? "No clients match active filters" : "Sin clientes para los filtros activos"
+	});
+	const W = 540;
+	const H = 225;
+	const padL = 54;
+	const padT = 18;
+	const plotW = 466;
+	const plotH = 173;
+	const maxX = Math.max(...data.map((d) => d.x), 1) * 1.12;
+	const maxY = Math.max(...data.map((d) => d.y), 1) * 1.18;
+	const xTicks = [
+		0,
+		.33,
+		.66,
+		1
+	].map((t) => t * maxX);
+	const yTicks = [
+		0,
+		.5,
+		1
+	].map((t) => t * maxY);
+	const hovered = data.find((d) => d.id === hoverId);
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "relative w-full min-w-0",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+			viewBox: `0 0 ${W} ${H}`,
+			className: "w-full h-auto overflow-visible block",
+			onMouseLeave: () => setHoverId(null),
+			children: [
+				yTicks.map((tv) => {
+					const y = 191 - tv / maxY * plotH;
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+						x1: padL,
+						x2: 520,
+						y1: y,
+						y2: y,
+						stroke: TI.grid,
+						strokeDasharray: "2 3"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 47,
+						y: y + 3,
+						textAnchor: "end",
+						className: "fill-[#526360] text-[9.5px] tabular-nums",
+						children: `$${fmtNum(tv / 1e6, isEn, 0)}M`
+					})] }, `y-${tv}`);
+				}),
+				xTicks.map((tv) => {
+					const x = padL + tv / maxX * plotW;
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+						x1: x,
+						x2: x,
+						y1: padT,
+						y2: 191,
+						stroke: "#EEF3F1"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x,
+						y: 206,
+						textAnchor: "middle",
+						className: "fill-[#526360] text-[9.5px] tabular-nums",
+						children: `$${fmtNum(tv / 1e6, isEn, 0)}M`
+					})] }, `x-${tv}`);
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 287,
+					y: 221,
+					textAnchor: "middle",
+					className: "fill-[#334155] text-[9.5px] font-semibold",
+					children: isEn ? "Total Sales (ARS Millions)" : "Total Ventas (ARS Millones)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 11,
+					y: 104.5,
+					textAnchor: "middle",
+					transform: `rotate(-90 11 104.5)`,
+					className: "fill-[#334155] text-[9.5px] font-semibold",
+					children: isEn ? "Pending Debt" : "Saldo Pendiente"
+				}),
+				data.map((d) => {
+					const cx = padL + d.x / maxX * plotW;
+					const cy = 191 - d.y / maxY * plotH;
+					const r = 6 + Math.sqrt(Math.max(0, d.y) / maxY) * 14;
+					const isSel = selectedId === d.id;
+					const isHov = hoverId === d.id;
+					const isDim = Boolean(selectedId && !isSel);
+					const fill = d.pct >= 40 ? TI.amber : d.pct >= 8 ? TI.emeraldDark : TI.teal;
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+						className: "cursor-pointer",
+						onMouseEnter: () => setHoverId(d.id),
+						onClick: () => onSelect?.(d.id),
+						opacity: isDim ? .25 : 1,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+							cx,
+							cy,
+							r: isHov || isSel ? r + 2.5 : r,
+							fill,
+							fillOpacity: isSel || isHov ? .92 : .72,
+							stroke: isSel ? TI.header : "#FFFFFF",
+							strokeWidth: isSel ? 2.2 : 1.5,
+							className: "transition-all duration-150"
+						}), (isSel || isHov || d.y >= maxY * .35 || d.x >= maxX * .65) && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: cx,
+							y: Math.max(12, cy - r - 5),
+							textAnchor: "middle",
+							className: "fill-[#0F172A] text-[9px] font-semibold pointer-events-none",
+							children: d.label
+						})]
+					}, d.id);
+				})
+			]
+		}), hovered && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "absolute top-0 right-2 pointer-events-none rounded-lg bg-[#0F1E1C]/95 text-white px-2.5 py-2 text-[10px] shadow-lg border border-[#2A4743] tabular-nums z-10",
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "font-bold text-[#A7F3D0]",
+					children: hovered.label
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+					isEn ? "Sales" : "Ventas",
+					": ",
+					fmtMoneyMillions(hovered.x, isEn)
+				] }),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+					isEn ? "Pending" : "Pendiente",
+					": ",
+					fmtMoneyMillions(hovered.y, isEn)
+				] }),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "text-white/80",
+					children: [
+						isEn ? "Debt share" : "% Pendiente",
+						": ",
+						fmtPct(hovered.pct, isEn, 2)
+					]
+				})
+			]
+		})]
+	});
+}
+// src/components/termoind/TermoIndDashboardPreview.tsx
+var DONUT_PALETTE = [
+	TI.emeraldDeep,
+	TI.emeraldDark,
+	TI.teal,
+	TI.slateDark,
+	TI.slateLight
+];
+function TermoIndDashboardPreview() {
+	const { isEn, t } = useLanguage();
+	const [activePage, setActivePage] = import_react.useState(1);
+	const [fullscreen, setFullscreen] = import_react.useState(false);
+	const [posFilter, setPosFilter] = import_react.useState("all");
+	const [p1Range, setP1Range] = import_react.useState("all");
+	const [selectedClient, setSelectedClient] = import_react.useState(void 0);
+	const [sortKey, setSortKey] = import_react.useState("pendingDebt");
+	const [sortAsc, setSortAsc] = import_react.useState(false);
+	const [p2Range, setP2Range] = import_react.useState("all");
+	const [selectedOpsMonth, setSelectedOpsMonth] = import_react.useState(void 0);
+	const [p3Mode, setP3Mode] = import_react.useState("stacked");
+	const [p3Range, setP3Range] = import_react.useState("all");
+	const [p3Month, setP3Month] = import_react.useState(void 0);
+	const [p3HiddenLines, setP3HiddenLines] = import_react.useState([]);
+	const [p4Range, setP4Range] = import_react.useState("all");
+	const [selectedSector, setSelectedSector] = import_react.useState(void 0);
+	const [selectedProcessId, setSelectedProcessId] = import_react.useState("armado-l1-3");
+	const [p5Range, setP5Range] = import_react.useState("all");
+	const [selectedOperatorId, setSelectedOperatorId] = import_react.useState("op-07");
+	const [opQuery, setOpQuery] = import_react.useState("");
+	import_react.useEffect(() => {
+		if (!fullscreen) return;
+		const onKey = (e) => {
+			if (e.key === "Escape") setFullscreen(false);
+		};
+		window.addEventListener("keydown", onKey);
+		return () => window.removeEventListener("keydown", onKey);
+	}, [fullscreen]);
+	const currentMeta = TERMO_PAGE_META.find((p) => p.id === activePage) ?? TERMO_PAGE_META[0];
+	const resetCurrentPage = () => {
+		if (activePage === 1) {
+			setPosFilter("all");
+			setP1Range("all");
+			setSelectedClient(void 0);
+		} else if (activePage === 2) {
+			setP2Range("all");
+			setSelectedOpsMonth(void 0);
+		} else if (activePage === 3) {
+			setP3Range("all");
+			setP3Month(void 0);
+			setP3HiddenLines([]);
+		} else if (activePage === 4) {
+			setP4Range("all");
+			setSelectedSector(void 0);
+		} else if (activePage === 5) {
+			setP5Range("all");
+			setSelectedProcessId("armado-l1-3");
+		} else {
+			setOpQuery("");
+			setSelectedOperatorId("op-07");
+		}
+	};
+	const p1FilteredClients = import_react.useMemo(() => {
+		return TERMO_CLIENTS.filter((c) => {
+			if (posFilter !== "all" && c.pos !== posFilter) return false;
+			if (p1Range !== "all" && c.periodGroup !== p1Range) return false;
+			return true;
+		});
+	}, [posFilter, p1Range]);
+	const p1Totals = import_react.useMemo(() => {
+		if (selectedClient) {
+			const match = p1FilteredClients.find((c) => c.id === selectedClient);
+			if (match) return {
+				sales: match.totalSales,
+				debt: match.pendingDebt,
+				pct: match.totalSales > 0 ? match.pendingDebt / match.totalSales * 100 : 0
+			};
+		}
+		if (posFilter === "all" && p1Range === "all") return {
+			sales: TERMO_BASE_TOTALS.totalSales,
+			debt: TERMO_BASE_TOTALS.pendingDebt,
+			pct: TERMO_BASE_TOTALS.pctPending
+		};
+		const baseSales = p1FilteredClients.reduce((s, c) => s + c.totalSales, 0);
+		const baseDebt = p1FilteredClients.reduce((s, c) => s + c.pendingDebt, 0);
+		const share = baseSales / TERMO_CLIENTS.reduce((s, c) => s + c.totalSales, 0);
+		const sales = baseSales + TERMO_OTHER_PORTFOLIO.totalSales * share;
+		const debt = baseDebt + TERMO_OTHER_PORTFOLIO.pendingDebt * share;
+		return {
+			sales,
+			debt,
+			pct: sales > 0 ? debt / sales * 100 : 0
+		};
+	}, [
+		p1FilteredClients,
+		posFilter,
+		p1Range,
+		selectedClient
+	]);
+	const p1TopSales = import_react.useMemo(() => {
+		return [...p1FilteredClients].sort((a, b) => b.totalSales - a.totalSales).slice(0, 5).map((c, i) => ({
+			id: c.id,
+			label: isEn ? c.labelEn : c.labelEs,
+			value: c.totalSales / 1e6,
+			color: DONUT_PALETTE[i % DONUT_PALETTE.length]
+		}));
+	}, [p1FilteredClients, isEn]);
+	const p1TopDebt = import_react.useMemo(() => {
+		return [...p1FilteredClients].filter((c) => c.pendingDebt > 0).sort((a, b) => b.pendingDebt - a.pendingDebt).slice(0, 5).map((c, i) => ({
+			id: c.id,
+			label: isEn ? c.labelEn : c.labelEs,
+			value: c.pendingDebt / 1e6,
+			color: i === 0 ? TI.amber : DONUT_PALETTE[i % DONUT_PALETTE.length]
+		}));
+	}, [p1FilteredClients, isEn]);
+	const p1SortedTable = import_react.useMemo(() => {
+		return [...selectedClient ? p1FilteredClients.filter((c) => c.id === selectedClient) : p1FilteredClients].sort((a, b) => {
+			const diff = a[sortKey] - b[sortKey];
+			return sortAsc ? diff : -diff;
+		});
+	}, [
+		p1FilteredClients,
+		selectedClient,
+		sortKey,
+		sortAsc
+	]);
+	const toggleSort = (key) => {
+		if (sortKey === key) setSortAsc((v) => !v);
+		else {
+			setSortKey(key);
+			setSortAsc(false);
+		}
+	};
+	const p2Rows = import_react.useMemo(() => {
+		return OPS_MONTHLY.filter((r) => {
+			if (p2Range === "2025") return r.year === 2025;
+			if (p2Range === "2026") return r.year === 2026;
+			return true;
+		});
+	}, [p2Range]);
+	const p2Kpis = import_react.useMemo(() => {
+		const focus = selectedOpsMonth ? p2Rows.filter((r) => r.key === selectedOpsMonth) : p2Rows;
+		const avg = (arr) => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+		const absVals = focus.map((r) => r.absenteeism).filter((v) => v !== void 0);
+		const dispVals = focus.map((r) => r.avgDailyDispatched).filter((v) => v !== void 0);
+		const prodVals = focus.map((r) => r.productivityTotal).filter((v) => v !== void 0);
+		return {
+			avgArm: avg(focus.map((r) => r.avgDailyAssembled)),
+			avgDisp: avg(dispVals),
+			avgAbs: avg(absVals),
+			avgProd: avg(prodVals),
+			hasAbs: absVals.length > 0,
+			hasDisp: dispVals.length > 0,
+			hasProd: prodVals.length > 0
+		};
+	}, [p2Rows, selectedOpsMonth]);
+	const p3Rows = import_react.useMemo(() => {
+		return PRODUCTION_MIX.filter((r) => {
+			if (p3Range === "2025") return r.year === 2025;
+			if (p3Range === "2026") return r.year === 2026;
+			return true;
+		});
+	}, [p3Range]);
+	const p3VisibleLines = PRODUCTION_LINES.filter((l) => !p3HiddenLines.includes(l.key));
+	const p3Kpis = import_react.useMemo(() => {
+		const focus = p3Month ? p3Rows.filter((r) => r.key === p3Month) : p3Rows;
+		const sum = focus.reduce((acc, r) => acc + p3VisibleLines.reduce((ls, l) => ls + r[l.key], 0), 0);
+		const peak = [...p3Rows].sort((a, b) => b.total - a.total)[0];
+		const lead = PRODUCTION_LINES.map((l) => ({
+			line: l,
+			total: focus.reduce((s, r) => s + r[l.key], 0)
+		})).sort((a, b) => b.total - a.total)[0];
+		return {
+			total: sum,
+			peakLabel: peak ? `${isEn ? peak.monthEn : peak.monthEs} ${peak.year}` : "-",
+			peakVal: peak ? peak.total : 0,
+			leadName: lead ? isEn ? lead.line.shortEn : lead.line.shortEs : "-",
+			leadShare: sum > 0 && lead ? lead.total / sum * 100 : 0
+		};
+	}, [
+		p3Rows,
+		p3Month,
+		p3VisibleLines,
+		isEn
+	]);
+	const toggleP3Line = (key) => {
+		setP3HiddenLines((prev) => prev.includes(key) ? prev.filter((k) => k !== key) : prev.length < PRODUCTION_LINES.length - 1 ? [...prev, key] : prev);
+	};
+	const activeProcess = PROCESS_EFFICIENCY.find((p) => p.id === selectedProcessId) ?? PROCESS_EFFICIENCY[0];
+	const p5Values = activeProcess.values.filter((v) => p5Range === "all" ? true : p5Range === "2025" ? v.year === 2025 : v.year === 2026);
+	const p5Avg = p5Values.length ? p5Values.reduce((s, v) => s + v.value, 0) / p5Values.length : 0;
+	const p5Max = p5Values.length ? Math.max(...p5Values.map((v) => v.value)) : 0;
+	const filteredOperators = OPERATOR_EFFICIENCY.filter((op) => {
+		const q = opQuery.trim().toLowerCase();
+		if (!q) return true;
+		return op.labelEs.toLowerCase().includes(q) || op.labelEn.toLowerCase().includes(q) || op.sectorEs.toLowerCase().includes(q) || op.sectorEn.toLowerCase().includes(q);
+	});
+	const activeOperator = OPERATOR_EFFICIENCY.find((o) => o.id === selectedOperatorId) ?? OPERATOR_EFFICIENCY[6];
+	const opAvg = activeOperator.values.reduce((s, v) => s + v.value, 0) / activeOperator.values.length;
+	const opBest = Math.max(...activeOperator.values.map((v) => v.value));
+	const activeChips = [];
+	if (activePage === 1) {
+		if (posFilter !== "all") activeChips.push({
+			label: `${isEn ? "POS" : "Pto. Venta"}: ${posFilter}`,
+			onClear: () => setPosFilter("all")
+		});
+		if (p1Range !== "all") activeChips.push({
+			label: p1Range === "2024_2025" ? "2024–2025" : "2025–2026",
+			onClear: () => setP1Range("all")
+		});
+		if (selectedClient) {
+			const c = TERMO_CLIENTS.find((x) => x.id === selectedClient);
+			activeChips.push({
+				label: c ? isEn ? c.labelEn : c.labelEs : selectedClient,
+				onClear: () => setSelectedClient(void 0)
+			});
+		}
+	} else if (activePage === 2) {
+		if (p2Range !== "all") activeChips.push({
+			label: p2Range,
+			onClear: () => setP2Range("all")
+		});
+		if (selectedOpsMonth) activeChips.push({
+			label: selectedOpsMonth,
+			onClear: () => setSelectedOpsMonth(void 0)
+		});
+	} else if (activePage === 3) {
+		if (p3Range !== "all") activeChips.push({
+			label: p3Range,
+			onClear: () => setP3Range("all")
+		});
+		if (p3Month) activeChips.push({
+			label: p3Month,
+			onClear: () => setP3Month(void 0)
+		});
+		if (p3HiddenLines.length > 0) activeChips.push({
+			label: isEn ? `${p3HiddenLines.length} hidden line(s)` : `${p3HiddenLines.length} línea(s) oculta(s)`,
+			onClear: () => setP3HiddenLines([])
+		});
+	} else if (activePage === 4) {
+		if (p4Range !== "all") activeChips.push({
+			label: p4Range,
+			onClear: () => setP4Range("all")
+		});
+		if (selectedSector) {
+			const sec = SECTOR_PRODUCTIVITY.find((s) => s.id === selectedSector);
+			activeChips.push({
+				label: sec ? isEn ? sec.labelEn : sec.labelEs : selectedSector,
+				onClear: () => setSelectedSector(void 0)
+			});
+		}
+	} else if (activePage === 5 && p5Range !== "all") activeChips.push({
+		label: p5Range,
+		onClear: () => setP5Range("all")
+	});
+	const renderPageTabs = () => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		role: "tablist",
+		"aria-label": t("Páginas del tablero TermoInd S.A.", "TermoInd S.A. dashboard pages"),
+		className: "flex flex-wrap items-center gap-1",
+		children: TERMO_PAGE_META.map((pg) => {
+			const isActive = activePage === pg.id;
+			return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+				type: "button",
+				role: "tab",
+				"aria-selected": isActive,
+				onClick: () => setActivePage(pg.id),
+				className: `px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap border ${isActive ? "bg-[#064E3B] border-[#064E3B] text-white shadow-sm" : "bg-white border-[#CBD5D1] text-[#334155] hover:border-[#059669] hover:text-[#064E3B]"}`,
+				children: isEn ? pg.shortEn : pg.shortEs
+			}, pg.id);
+		})
+	});
+	const renderReportBody = (inModal = false) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: `rounded-xl border border-[#B6C7C1] bg-[#F1F5F4] overflow-hidden shadow-[0_14px_34px_-18px_rgba(15,30,28,0.28)] flex flex-col ${inModal ? "max-h-[82vh] overflow-y-auto" : ""}`,
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "bg-gradient-to-r from-[#0F1E1C] via-[#132925] to-[#0E221F] text-white px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-3 min-w-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "w-8 h-8 rounded-lg bg-[#059669]/25 border border-[#34D399]/35 flex items-center justify-center shrink-0",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(TrendingUp, {
+							className: "w-4 h-4 text-[#6EE7B7]",
+							"aria-hidden": "true"
+						})
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap items-baseline gap-x-2 gap-y-0",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-xs sm:text-sm font-bold tracking-tight",
+									children: "TermoInd S.A."
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-white/35 text-xs hidden sm:inline",
+									"aria-hidden": "true",
+									children: "|"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-[11px] text-[#A7F3D0] font-medium truncate",
+									children: isEn ? currentMeta.titleEn : currentMeta.titleEs
+								})
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-2 text-[10px] text-white/70 mt-0.5",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t("Fuente:", "Source:") }),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-[#6EE7B7] font-medium",
+									children: isEn ? currentMeta.sourceEn : currentMeta.sourceEs
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									"aria-hidden": "true",
+									children: "·"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t("Datos anonimizados", "Anonymized data") })
+							]
+						})]
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex flex-wrap items-center gap-2",
+					children: [
+						activePage === 1 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("select", {
+							"aria-label": t("Filtrar por punto de venta", "Filter by POS"),
+							value: posFilter,
+							onChange: (e) => {
+								setPosFilter(e.target.value);
+								setSelectedClient(void 0);
+							},
+							className: "bg-[#18332E] text-white text-[10.5px] font-medium border border-[#2F5750] rounded-md px-2 py-1 cursor-pointer focus:outline-none focus:border-[#34D399]",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: "all",
+									children: t("Pto. Venta: Todos", "POS: All")
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: "1",
+									children: t("Pto. Venta: 1", "POS: 1")
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: "4",
+									children: t("Pto. Venta: 4", "POS: 4")
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: "9999",
+									children: t("Pto. Venta: 9999", "POS: 9999")
+								})
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("select", {
+							"aria-label": t("Filtrar por período", "Filter by period"),
+							value: p1Range,
+							onChange: (e) => {
+								setP1Range(e.target.value);
+								setSelectedClient(void 0);
+							},
+							className: "bg-[#18332E] text-white text-[10.5px] font-medium border border-[#2F5750] rounded-md px-2 py-1 cursor-pointer focus:outline-none focus:border-[#34D399]",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: "all",
+									children: t("Ago 2024 – Mar 2026", "Aug 2024 – Mar 2026")
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: "2024_2025",
+									children: "2024 – 2025"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: "2025_2026",
+									children: "2025 – 2026"
+								})
+							]
+						})] }),
+						(activePage === 2 || activePage === 3 || activePage === 4 || activePage === 5) && /* @__PURE__ */ import_jsx_runtime.jsxs("select", {
+							"aria-label": t("Filtrar año", "Filter year"),
+							value: activePage === 2 ? p2Range : activePage === 3 ? p3Range : activePage === 4 ? p4Range : p5Range,
+							onChange: (e) => {
+								const v = e.target.value;
+								if (activePage === 2) {
+									setP2Range(v);
+									setSelectedOpsMonth(void 0);
+								} else if (activePage === 3) {
+									setP3Range(v);
+									setP3Month(void 0);
+								} else if (activePage === 4) setP4Range(v);
+								else setP5Range(v);
+							},
+							className: "bg-[#18332E] text-white text-[10.5px] font-medium border border-[#2F5750] rounded-md px-2 py-1 cursor-pointer focus:outline-none focus:border-[#34D399]",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: "all",
+									children: t("Todos los períodos", "All periods")
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: "2025",
+									children: "2025"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: "2026",
+									children: "2026"
+								})
+							]
+						}),
+						activeChips.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: resetCurrentPage,
+							className: "inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 text-white text-[10px] font-semibold px-2 py-1 rounded-md border border-white/15 cursor-pointer transition-colors",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, {
+								className: "w-3 h-3",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t("Limpiar", "Reset") })]
+						})
+					]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "px-4 py-2 bg-[#E6EFEC] border-b border-[#CBD5D1] flex flex-wrap items-center justify-between gap-2 text-[10.5px]",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex flex-wrap items-center gap-1.5 min-w-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(SlidersHorizontal, {
+						className: "w-3.5 h-3.5 text-[#047857] shrink-0",
+						"aria-hidden": "true"
+					}), activeChips.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "text-[#41534F]",
+						children: activePage === 1 ? t("Hacé clic en un sector, burbuja o fila para filtrar todo el análisis financiero.", "Click a slice, bubble, or row to cross-filter the financial analysis.") : activePage === 2 ? t("Hacé clic en cualquier mes para resaltar y recalcular los indicadores.", "Click any month to highlight and recalculate indicators.") : activePage === 3 ? t("Alterná apilado/agrupado, ocultá líneas desde la leyenda o filtrá un mes.", "Toggle stacked/grouped, hide lines via legend, or filter a month.") : activePage === 4 ? t("Hacé clic en una tarjeta de sector para enfocar su rendimiento mensual.", "Click any sector card to focus on its monthly performance.") : activePage === 5 ? t("Elegí un proceso o actividad en el mosaico para comparar contra la meta del 100%.", "Pick a process or activity tile to compare against the 100% target.") : t("Buscá o elegí un operario anonimizado para ver su evolución mensual.", "Search or pick an anonymized operator to view their monthly trend.")
+					}) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "font-semibold text-[#064E3B]",
+							children: t("Filtros activos:", "Active filters:")
+						}),
+						activeChips.map((chip) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: chip.onClear,
+							className: "inline-flex items-center gap-1 bg-white border border-[#059669]/40 text-[#064E3B] px-2 py-0.5 rounded-md font-semibold cursor-pointer hover:bg-[#ECFDF5]",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: chip.label }), /* @__PURE__ */ import_jsx_runtime.jsx(X, {
+								className: "w-2.5 h-2.5",
+								"aria-hidden": "true"
+							})]
+						}, chip.label)),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: resetCurrentPage,
+							className: "inline-flex items-center gap-1 text-[#047857] hover:text-[#064E3B] font-semibold underline cursor-pointer ml-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(FunnelX, {
+								className: "w-3 h-3",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t("Limpiar todo", "Clear all") })]
+						})
+					] })]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: "text-[#526360] font-medium tabular-nums shrink-0",
+					children: t(`Página ${activePage} / 6`, `Page ${activePage} / 6`)
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "p-3.5 sm:p-4 flex flex-col gap-3.5",
+				children: [
+					activePage === 1 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-1 sm:grid-cols-3 gap-3",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx(TiKpiTile, {
+									label: t("Total Ventas Facturadas", "Total Invoiced Sales"),
+									value: fmtMoneyMillions(p1Totals.sales, isEn),
+									meta: selectedClient ? t("Cliente seleccionado", "Selected client") : t("Fuente: API Simple Tempo", "Source: Simple Tempo API"),
+									accent: "emerald"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx(TiKpiTile, {
+									label: t("Saldo Pendiente Total", "Total Outstanding Balance"),
+									value: fmtMoneyMillions(p1Totals.debt, isEn),
+									meta: t("Cuentas por cobrar activas", "Active receivables"),
+									accent: "amber"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx(TiKpiTile, {
+									label: t("% Deuda sobre Ventas", "% Balance of Sales"),
+									value: fmtPct(p1Totals.pct, isEn, 2),
+									meta: t(`${p1FilteredClients.length} cuentas clave visibles`, `${p1FilteredClients.length} key accounts shown`),
+									accent: "slate"
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-1 lg:grid-cols-12 gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(TiCard, {
+								title: t("Top 5 Clientes por Ventas", "Top 5 Clients by Sales"),
+								subtitle: t("ARS millones", "ARS millions"),
+								className: "lg:col-span-6",
+								activeFilter: Boolean(selectedClient),
+								onClearFilter: () => setSelectedClient(void 0),
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(TiDonutChart, {
+									slices: p1TopSales,
+									centerLabel: t("Top 5", "Top 5"),
+									centerValue: fmtMoneyMillions(p1TopSales.reduce((s, x) => s + x.value * 1e6, 0), isEn),
+									formatVal: (v) => `$${fmtNum(v, isEn, 1)}M`,
+									selectedId: selectedClient,
+									onSelect: (id) => setSelectedClient((prev) => prev === id ? void 0 : id)
+								})
+							}), /* @__PURE__ */ import_jsx_runtime.jsx(TiCard, {
+								title: t("Top 5 Saldo Pendiente por Cliente", "Top 5 Pending Balance by Client"),
+								subtitle: t("ARS millones", "ARS millions"),
+								className: "lg:col-span-6",
+								activeFilter: Boolean(selectedClient),
+								onClearFilter: () => setSelectedClient(void 0),
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(TiDonutChart, {
+									slices: p1TopDebt,
+									centerLabel: t("Deuda Top 5", "Top 5 Debt"),
+									centerValue: fmtMoneyMillions(p1TopDebt.reduce((s, x) => s + x.value * 1e6, 0), isEn),
+									formatVal: (v) => `$${fmtNum(v, isEn, 1)}M`,
+									selectedId: selectedClient,
+									onSelect: (id) => setSelectedClient((prev) => prev === id ? void 0 : id)
+								})
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-1 lg:grid-cols-12 gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(TiCard, {
+								title: t("Matriz Ventas vs. Saldo Pendiente", "Sales vs. Outstanding Balance"),
+								subtitle: t("Tamaño = deuda", "Size = debt"),
+								className: "lg:col-span-5",
+								activeFilter: Boolean(selectedClient),
+								onClearFilter: () => setSelectedClient(void 0),
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(TiBubbleChart, {
+									data: p1FilteredClients.map((c) => ({
+										id: c.id,
+										label: isEn ? c.labelEn : c.labelEs,
+										x: c.totalSales,
+										y: c.pendingDebt,
+										pct: c.pctPending
+									})),
+									selectedId: selectedClient,
+									onSelect: (id) => setSelectedClient((prev) => prev === id ? void 0 : id)
+								})
+							}), /* @__PURE__ */ import_jsx_runtime.jsx(TiCard, {
+								title: t("Detalle de Cartera y Deuda", "Receivables Detail Table"),
+								subtitle: t("Clic en fila para filtrar", "Click row to filter"),
+								className: "lg:col-span-7",
+								activeFilter: Boolean(selectedClient),
+								onClearFilter: () => setSelectedClient(void 0),
+								children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "overflow-x-auto max-h-[250px] overflow-y-auto",
+									children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
+										className: "w-full text-[11px] border-collapse",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("thead", {
+												className: "sticky top-0 bg-[#E6EFEC] text-[#0F1E1C] z-10",
+												children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", { children: [
+													/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+														className: "text-left py-2 px-2.5 font-semibold",
+														children: t("Cliente", "Client")
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+														className: "text-center py-2 px-2 font-semibold hidden sm:table-cell",
+														children: t("POS", "POS")
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+														className: "text-right py-2 px-2 font-semibold",
+														children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+															type: "button",
+															onClick: () => toggleSort("pendingDebt"),
+															className: "inline-flex items-center gap-1 cursor-pointer hover:text-[#047857]",
+															children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t("Deuda Pendiente", "Pending Debt") }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpDown, {
+																className: "w-3 h-3",
+																"aria-hidden": "true"
+															})]
+														})
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+														className: "text-right py-2 px-2 font-semibold",
+														children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+															type: "button",
+															onClick: () => toggleSort("totalSales"),
+															className: "inline-flex items-center gap-1 cursor-pointer hover:text-[#047857]",
+															children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t("Total Ventas", "Total Sales") }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpDown, {
+																className: "w-3 h-3",
+																"aria-hidden": "true"
+															})]
+														})
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+														className: "text-right py-2 px-2.5 font-semibold",
+														children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+															type: "button",
+															onClick: () => toggleSort("pctPending"),
+															className: "inline-flex items-center gap-1 cursor-pointer hover:text-[#047857]",
+															children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t("% Pend.", "% Due") }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpDown, {
+																className: "w-3 h-3",
+																"aria-hidden": "true"
+															})]
+														})
+													})
+												] })
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("tbody", {
+												className: "divide-y divide-[#E3ECE9]",
+												children: p1SortedTable.map((c) => {
+													const isSel = selectedClient === c.id;
+													return /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+														onClick: () => setSelectedClient((prev) => prev === c.id ? void 0 : c.id),
+														className: `cursor-pointer transition-colors ${isSel ? "bg-[#E6F4F0]" : "hover:bg-[#F1F7F5]"}`,
+														children: [
+															/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+																className: "py-1.5 px-2.5 font-semibold text-[#0F172A] whitespace-nowrap",
+																children: isEn ? c.labelEn : c.labelEs
+															}),
+															/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+																className: "py-1.5 px-2 text-center text-[#526360] tabular-nums hidden sm:table-cell",
+																children: c.pos
+															}),
+															/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+																className: "py-1.5 px-2 text-right tabular-nums text-[#0F172A] font-medium whitespace-nowrap",
+																children: fmtMoneyExact(c.pendingDebt, isEn)
+															}),
+															/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+																className: "py-1.5 px-2 text-right tabular-nums text-[#334155] whitespace-nowrap",
+																children: fmtMoneyExact(c.totalSales, isEn)
+															}),
+															/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+																className: `py-1.5 px-2.5 text-right tabular-nums font-semibold whitespace-nowrap ${c.pctPending >= 40 ? "text-[#B45309]" : c.pctPending >= 10 ? "text-[#047857]" : "text-[#475569]"}`,
+																children: fmtPct(c.pctPending, isEn, 2)
+															})
+														]
+													}, c.id);
+												})
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("tfoot", {
+												className: "sticky bottom-0 bg-[#0F1E1C] text-white font-bold text-[10.5px]",
+												children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", { children: [
+													/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+														className: "py-2 px-2.5",
+														colSpan: 2,
+														children: t("Total Cartera Filtrada", "Filtered Portfolio Total")
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+														className: "py-2 px-2 text-right tabular-nums whitespace-nowrap",
+														children: fmtMoneyExact(p1Totals.debt, isEn)
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+														className: "py-2 px-2 text-right tabular-nums whitespace-nowrap",
+														children: fmtMoneyExact(p1Totals.sales, isEn)
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+														className: "py-2 px-2.5 text-right tabular-nums whitespace-nowrap",
+														children: fmtPct(p1Totals.pct, isEn, 2)
+													})
+												] })
+											})
+										]
+									})
+								})
+							})]
+						})
+					] }),
+					activePage === 2 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-2 lg:grid-cols-4 gap-3",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx(TiKpiTile, {
+									label: t("Prom. Diario Armado", "Avg Daily Assembled"),
+									value: fmtNum(p2Kpis.avgArm, isEn, 0),
+									meta: t("unidades / día", "units / day"),
+									accent: "emerald"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx(TiKpiTile, {
+									label: t("Prom. Diario Despachado", "Avg Daily Dispatched"),
+									value: p2Kpis.hasDisp ? fmtNum(p2Kpis.avgDisp, isEn, 0) : "—",
+									meta: t("unidades / día", "units / day"),
+									accent: "slate"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx(TiKpiTile, {
+									label: t("Productividad Total", "Overall Productivity"),
+									value: p2Kpis.hasProd ? fmtNum(p2Kpis.avgProd, isEn, 2) : "—",
+									meta: t("T/HH promedio", "Units / MH avg"),
+									accent: "emerald"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx(TiKpiTile, {
+									label: t("Ausentismo Promedio", "Avg Absenteeism"),
+									value: p2Kpis.hasAbs ? fmtPct(p2Kpis.avgAbs, isEn, 1) : "—",
+									meta: t("dotación operativa", "plant workforce"),
+									accent: "amber"
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-1 md:grid-cols-3 gap-3",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx(TiCard, {
+									title: t("Ausentismo Mensual", "Monthly Absenteeism"),
+									subtitle: "%",
+									activeFilter: Boolean(selectedOpsMonth),
+									onClearFilter: () => setSelectedOpsMonth(void 0),
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(TiBarChart, {
+										data: p2Rows.filter((r) => r.absenteeism !== void 0).map((r) => ({
+											key: r.key,
+											label: isEn ? r.monthEn : r.monthEs,
+											sublabel: String(r.year),
+											value: r.absenteeism
+										})),
+										color: TI.slate,
+										peakColor: TI.amber,
+										formatVal: (v) => `${fmtNum(v, isEn, 1)}%`,
+										formatAxis: (v) => `${Math.round(v)}%`,
+										selectedKey: selectedOpsMonth,
+										onSelect: (k) => setSelectedOpsMonth((prev) => prev === k ? void 0 : k)
+									})
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx(TiCard, {
+									title: t("Promedio Diario Armado", "Avg Daily Assembled"),
+									subtitle: t("Termotanques", "Water heaters"),
+									activeFilter: Boolean(selectedOpsMonth),
+									onClearFilter: () => setSelectedOpsMonth(void 0),
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(TiBarChart, {
+										data: p2Rows.map((r) => ({
+											key: r.key,
+											label: isEn ? r.monthEn : r.monthEs,
+											sublabel: String(r.year),
+											value: r.avgDailyAssembled
+										})),
+										color: TI.emerald,
+										peakColor: TI.emeraldDeep,
+										formatVal: (v) => fmtNum(v, isEn, 0),
+										selectedKey: selectedOpsMonth,
+										onSelect: (k) => setSelectedOpsMonth((prev) => prev === k ? void 0 : k),
+										showAllLabels: false
+									})
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx(TiCard, {
+									title: t("Promedio Diario Despachado", "Avg Daily Dispatched"),
+									subtitle: t("Termotanques", "Water heaters"),
+									activeFilter: Boolean(selectedOpsMonth),
+									onClearFilter: () => setSelectedOpsMonth(void 0),
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(TiBarChart, {
+										data: p2Rows.filter((r) => r.avgDailyDispatched !== void 0).map((r) => ({
+											key: r.key,
+											label: isEn ? r.monthEn : r.monthEs,
+											sublabel: String(r.year),
+											value: r.avgDailyDispatched
+										})),
+										color: TI.teal,
+										peakColor: TI.slateDark,
+										formatVal: (v) => fmtNum(v, isEn, 0),
+										selectedKey: selectedOpsMonth,
+										onSelect: (k) => setSelectedOpsMonth((prev) => prev === k ? void 0 : k),
+										showAllLabels: false
+									})
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-1 lg:grid-cols-12 gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(TiCard, {
+								title: t("Productividad Total (T/HH)", "Total Productivity (U/MH)"),
+								subtitle: t("Eficiencia global", "Plant-wide"),
+								className: "lg:col-span-5",
+								activeFilter: Boolean(selectedOpsMonth),
+								onClearFilter: () => setSelectedOpsMonth(void 0),
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(TiBarChart, {
+									data: p2Rows.filter((r) => r.productivityTotal !== void 0).map((r) => ({
+										key: r.key,
+										label: isEn ? r.monthEn : r.monthEs,
+										sublabel: String(r.year),
+										value: r.productivityTotal
+									})),
+									color: TI.emeraldDark,
+									peakColor: TI.emeraldDeep,
+									formatVal: (v) => fmtNum(v, isEn, 2),
+									formatAxis: (v) => fmtNum(v, isEn, 1),
+									selectedKey: selectedOpsMonth,
+									onSelect: (k) => setSelectedOpsMonth((prev) => prev === k ? void 0 : k)
+								})
+							}), /* @__PURE__ */ import_jsx_runtime.jsx(TiCard, {
+								title: t("Volumen Mensual: Despachados vs. Armado", "Monthly Volume: Dispatched vs. Assembled"),
+								subtitle: t("Unidades totales", "Total units"),
+								className: "lg:col-span-7",
+								activeFilter: Boolean(selectedOpsMonth),
+								onClearFilter: () => setSelectedOpsMonth(void 0),
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(TiMultiBarChart, {
+									data: p2Rows.filter((r) => r.totalAssembled !== void 0 && r.totalDispatched !== void 0).map((r) => ({
+										key: r.key,
+										label: isEn ? r.monthEn : r.monthEs,
+										sublabel: String(r.year),
+										values: {
+											dispatched: r.totalDispatched,
+											assembled: r.totalAssembled
+										}
+									})),
+									series: [{
+										key: "dispatched",
+										label: t("Despachados", "Dispatched"),
+										color: TI.slateDark
+									}, {
+										key: "assembled",
+										label: t("Armados", "Assembled"),
+										color: TI.emerald
+									}],
+									mode: "grouped",
+									height: 196,
+									formatVal: (v) => fmtNum(v, isEn, 0),
+									selectedKey: selectedOpsMonth,
+									onSelect: (k) => setSelectedOpsMonth((prev) => prev === k ? void 0 : k)
+								})
+							})]
+						})
+					] }),
+					activePage === 3 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "grid grid-cols-1 sm:grid-cols-3 gap-3",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx(TiKpiTile, {
+								label: t("Producción Total del Período", "Total Period Production"),
+								value: fmtNum(p3Kpis.total, isEn, 0),
+								meta: t("unidades fabricadas", "units manufactured"),
+								accent: "emerald"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx(TiKpiTile, {
+								label: t("Mes Pico de Producción", "Peak Production Month"),
+								value: p3Kpis.peakLabel,
+								meta: `${fmtNum(p3Kpis.peakVal, isEn, 0)} ${t("unidades", "units")}`,
+								accent: "slate"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx(TiKpiTile, {
+								label: t("Línea con Mayor Peso", "Leading Production Line"),
+								value: p3Kpis.leadName,
+								meta: `${fmtPct(p3Kpis.leadShare, isEn, 1)} ${t("del mix visible", "of visible mix")}`,
+								accent: "emerald"
+							})
+						]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "grid grid-cols-1 lg:grid-cols-12 gap-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(TiCard, {
+							title: t("Total Producción por Línea", "Total Production by Line"),
+							subtitle: t("Sin solapamientos", "Redesigned view"),
+							className: "lg:col-span-6",
+							activeFilter: Boolean(p3Month),
+							onClearFilter: () => setP3Month(void 0),
+							headerRight: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "inline-flex rounded-md border border-[#CBD5D1] overflow-hidden text-[9.5px] font-semibold",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setP3Mode("stacked"),
+									className: `px-2 py-0.5 cursor-pointer transition-colors ${p3Mode === "stacked" ? "bg-[#064E3B] text-white" : "bg-white text-[#475569] hover:text-[#064E3B]"}`,
+									children: t("Apilado", "Stacked")
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setP3Mode("grouped"),
+									className: `px-2 py-0.5 cursor-pointer transition-colors ${p3Mode === "grouped" ? "bg-[#064E3B] text-white" : "bg-white text-[#475569] hover:text-[#064E3B]"}`,
+									children: t("Agrupado", "Grouped")
+								})]
+							}),
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(TiMultiBarChart, {
+								data: p3Rows.map((r) => ({
+									key: r.key,
+									label: isEn ? r.monthEn : r.monthEs,
+									sublabel: String(r.year),
+									values: {
+										standard: r.standard,
+										highCap: r.highCap,
+										special: r.special
+									}
+								})),
+								series: PRODUCTION_LINES.map((l) => ({
+									key: l.key,
+									label: isEn ? l.labelEn : l.labelEs,
+									color: l.color
+								})),
+								mode: p3Mode,
+								height: 224,
+								formatVal: (v) => fmtNum(v, isEn, 0),
+								selectedKey: p3Month,
+								onSelect: (k) => setP3Month((prev) => prev === k ? void 0 : k),
+								hiddenKeys: p3HiddenLines,
+								onToggleSeries: toggleP3Line
+							})
+						}), /* @__PURE__ */ import_jsx_runtime.jsx(TiCard, {
+							title: t("Participación % del Mix Mensual", "Monthly Mix Share (%)"),
+							subtitle: "100%",
+							className: "lg:col-span-6",
+							activeFilter: Boolean(p3Month),
+							onClearFilter: () => setP3Month(void 0),
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(TiMultiBarChart, {
+								data: p3Rows.map((r) => ({
+									key: r.key,
+									label: isEn ? r.monthEn : r.monthEs,
+									sublabel: String(r.year),
+									values: {
+										standard: r.standard,
+										highCap: r.highCap,
+										special: r.special
+									}
+								})),
+								series: PRODUCTION_LINES.map((l) => ({
+									key: l.key,
+									label: isEn ? l.shortEn : l.shortEs,
+									color: l.color
+								})),
+								mode: "percent",
+								height: 224,
+								formatVal: (v) => `${fmtNum(v, isEn, 1)}%`,
+								selectedKey: p3Month,
+								onSelect: (k) => setP3Month((prev) => prev === k ? void 0 : k),
+								hiddenKeys: p3HiddenLines,
+								onToggleSeries: toggleP3Line
+							})
+						})]
+					})] }),
+					activePage === 4 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3",
+						children: SECTOR_PRODUCTIVITY.map((sec) => {
+							const vals = sec.values.filter((v) => p4Range === "all" ? true : p4Range === "2025" ? v.year === 2025 : v.year === 2026);
+							const avg = vals.length ? vals.reduce((s, v) => s + v.value, 0) / vals.length : 0;
+							const isSelected = selectedSector === sec.id;
+							return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								onClick: () => setSelectedSector((prev) => prev === sec.id ? void 0 : sec.id),
+								role: "button",
+								tabIndex: 0,
+								onKeyDown: (e) => {
+									if (e.key === "Enter" || e.key === " ") {
+										e.preventDefault();
+										setSelectedSector((prev) => prev === sec.id ? void 0 : sec.id);
+									}
+								},
+								className: `cursor-pointer transition-opacity ${Boolean(selectedSector && !isSelected) ? "opacity-45 hover:opacity-80" : "opacity-100"}`,
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(TiCard, {
+									title: isEn ? sec.labelEn : sec.labelEs,
+									subtitle: `${t("Prom.", "Avg.")} ${fmtNum(avg, isEn, 2)} ${t("T/HH", "U/MH")}`,
+									activeFilter: isSelected,
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(TiBarChart, {
+										data: vals.map((v) => ({
+											key: `${sec.id}-${v.monthEs}-${v.year}`,
+											label: isEn ? v.monthEn : v.monthEs,
+											sublabel: String(v.year),
+											value: v.value
+										})),
+										color: sec.color,
+										peakColor: TI.emeraldDeep,
+										height: 158,
+										refLine: avg,
+										refLabel: fmtNum(avg, isEn, 1),
+										formatVal: (v) => fmtNum(v, isEn, 2),
+										formatAxis: (v) => fmtNum(v, isEn, 0),
+										showAllLabels: false
+									})
+								})
+							}, sec.id);
+						})
+					}),
+					activePage === 5 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-1 sm:grid-cols-3 gap-3",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx(TiKpiTile, {
+									label: t("Eficiencia Promedio", "Average Efficiency"),
+									value: fmtPct(p5Avg, isEn, 1),
+									meta: isEn ? activeProcess.labelEn : activeProcess.labelEs,
+									accent: "emerald"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx(TiKpiTile, {
+									label: t("Mejor Registro Mensual", "Peak Monthly Efficiency"),
+									value: fmtPct(p5Max, isEn, 0),
+									meta: t("máximo del período", "period peak"),
+									accent: "slate"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx(TiKpiTile, {
+									label: t("Brecha vs. Meta 100%", "Gap vs. 100% Target"),
+									value: `${p5Avg >= 100 ? "+" : ""}${fmtNum(p5Avg - 100, isEn, 1)} pts`,
+									meta: p5Avg >= 100 ? t("Sobre objetivo", "Above target") : t("Oportunidad de mejora", "Room to improve"),
+									accent: p5Avg >= 100 ? "emerald" : "amber"
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx(TiCard, {
+							title: t("Eficiencia Real Mensual (%)", "Monthly Actual Efficiency (%)"),
+							subtitle: isEn ? activeProcess.labelEn : activeProcess.labelEs,
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(TiBarChart, {
+								data: p5Values.map((v) => ({
+									key: `${v.monthEs}-${v.year}`,
+									label: isEn ? v.monthEn : v.monthEs,
+									sublabel: String(v.year),
+									value: v.value
+								})),
+								color: TI.emeraldDark,
+								peakColor: TI.emeraldDeep,
+								height: 208,
+								refLine: 100,
+								refLabel: t("Meta 100%", "Target 100%"),
+								formatVal: (v) => `${Math.round(v)}%`,
+								formatAxis: (v) => `${Math.round(v)}%`
+							})
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx(TiCard, {
+							title: t("Selector de Proceso / Actividad", "Process / Activity Selector"),
+							subtitle: `${PROCESS_EFFICIENCY.length} ${t("actividades", "activities")}`,
+							children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2",
+								children: PROCESS_EFFICIENCY.map((proc) => {
+									const isSel = proc.id === selectedProcessId;
+									return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: () => setSelectedProcessId(proc.id),
+										className: `px-2.5 py-2 rounded-lg border text-left transition-all cursor-pointer flex flex-col gap-0.5 ${isSel ? "bg-[#0F1E1C] border-[#0F1E1C] text-white shadow-sm" : "bg-white border-[#CBD5D1] text-[#0F172A] hover:border-[#059669] hover:bg-[#F1F8F6]"}`,
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: `text-[9px] font-medium ${isSel ? "text-[#6EE7B7]" : "text-[#526360]"}`,
+											children: isEn ? proc.areaEn : proc.areaEs
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[10.5px] font-semibold leading-snug",
+											children: isEn ? proc.labelEn : proc.labelEs
+										})]
+									}, proc.id);
+								})
+							})
+						})
+					] }),
+					activePage === 6 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-1 sm:grid-cols-3 gap-3",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx(TiKpiTile, {
+									label: t("Eficiencia Promedio", "Average Efficiency"),
+									value: fmtPct(opAvg, isEn, 2),
+									meta: `${isEn ? activeOperator.labelEn : activeOperator.labelEs} · ${isEn ? activeOperator.sectorEn : activeOperator.sectorEs}`,
+									accent: "emerald"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx(TiKpiTile, {
+									label: t("Mejor Mes Registrado", "Best Recorded Month"),
+									value: fmtPct(opBest, isEn, 2),
+									meta: t("Oct 2025 – Ene 2026", "Oct 2025 – Jan 2026"),
+									accent: "slate"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx(TiKpiTile, {
+									label: t("Brecha vs. Meta 100%", "Gap vs. 100% Target"),
+									value: `${opAvg >= 100 ? "+" : ""}${fmtNum(opAvg - 100, isEn, 2)} pts`,
+									meta: t("Desempeño anonimizado", "Anonymized performance"),
+									accent: opAvg >= 95 ? "emerald" : "amber"
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx(TiCard, {
+							title: t("Eficiencia Real por Operario (%)", "Actual Efficiency by Operator (%)"),
+							subtitle: isEn ? activeOperator.labelEn : activeOperator.labelEs,
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(TiBarChart, {
+								data: activeOperator.values.map((v) => ({
+									key: `${v.monthEs}-${v.year}`,
+									label: isEn ? v.monthEn : v.monthEs,
+									sublabel: String(v.year),
+									value: v.value
+								})),
+								color: TI.teal,
+								peakColor: TI.emeraldDeep,
+								height: 208,
+								refLine: 100,
+								refLabel: t("Meta 100%", "Target 100%"),
+								formatVal: (v) => fmtPct(v, isEn, 2),
+								formatAxis: (v) => `${Math.round(v)}%`
+							})
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx(TiCard, {
+							title: t("Selector de Operario (Anonimizado)", "Operator Selector (Anonymized)"),
+							subtitle: `${filteredOperators.length} / ${OPERATOR_EFFICIENCY.length}`,
+							headerRight: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "relative",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, {
+									className: "w-3 h-3 text-[#64748B] absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									type: "search",
+									value: opQuery,
+									onChange: (e) => setOpQuery(e.target.value),
+									placeholder: t("Buscar operario o sector...", "Search operator or sector..."),
+									className: "pl-6 pr-2 py-1 text-[10.5px] rounded-md border border-[#CBD5D1] bg-white text-[#0F172A] placeholder:text-[#7B8E89] focus:outline-none focus:border-[#059669] w-44"
+								})]
+							}),
+							children: filteredOperators.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "py-4 text-center text-xs text-[#526360]",
+								children: t("Sin resultados para la búsqueda.", "No operators match your search.")
+							}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2",
+								children: filteredOperators.map((op) => {
+									const isSel = op.id === selectedOperatorId;
+									return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: () => setSelectedOperatorId(op.id),
+										className: `px-2.5 py-2 rounded-lg border text-left transition-all cursor-pointer flex flex-col gap-0.5 ${isSel ? "bg-[#0F1E1C] border-[#0F1E1C] text-white shadow-sm" : "bg-white border-[#CBD5D1] text-[#0F172A] hover:border-[#059669] hover:bg-[#F1F8F6]"}`,
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: `text-[9px] font-medium ${isSel ? "text-[#6EE7B7]" : "text-[#526360]"}`,
+											children: isEn ? op.sectorEn : op.sectorEs
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[11px] font-semibold",
+											children: isEn ? op.labelEn : op.labelEs
+										})]
+									}, op.id);
+								})
+							})
+						})
+					] })
+				]
+			})
+		]
+	});
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "flex flex-col gap-4",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-wrap items-center justify-between gap-3",
+				children: [renderPageTabs(), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: () => setFullscreen(true),
+					className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CBD5D1] bg-white text-[#0F1E1C] text-xs font-semibold hover:border-[#059669] hover:text-[#047857] transition-colors cursor-pointer whitespace-nowrap shrink-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Maximize2, {
+						className: "w-3.5 h-3.5",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t("Pantalla completa", "Fullscreen") })]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "preview-light-frame",
+				children: renderReportBody(false)
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "mt-2 border-t border-slate-900/10 dark:border-white/10 pt-5 flex flex-col gap-4",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-wrap items-baseline justify-between gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Database, {
+								className: "w-4 h-4 text-primary dark:text-sky-300 shrink-0",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("h4", {
+								className: "font-headline font-bold text-base text-on-surface dark:text-white",
+								children: t("TermoInd S.A. · Tablero Financiero y Productivo (6 páginas)", "TermoInd S.A. · Financial & Plant Dashboard (6 pages)")
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "font-label text-xs text-on-surface-variant dark:text-slate-400",
+							children: t("Power BI · Excel · API Simple Tempo · DAX · Rediseño UX", "Power BI · Excel · Simple Tempo API · DAX · UX Redesign")
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "glass-subcard p-4",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xs sm:text-[13px] text-on-surface-variant dark:text-slate-300 leading-relaxed max-w-4xl",
+							children: t("Uno de mis primeros tableros integrales en Power BI, reimaginado visualmente en paleta verde esmeralda y gris pizarra. Integra datos financieros de facturación y cobranzas conectados mediante la API de Simple Tempo (Página 1) junto con reportes operativos de producción, productividad y eficiencia consolidados desde Excel (Páginas 2 a 6). Todos los nombres de empresa, clientes y operarios fueron anonimizados.", "One of my earliest end-to-end Power BI dashboards, redesigned in a modern emerald-and-slate palette. It integrates invoicing and receivables directly from the Simple Tempo API (Page 1) alongside plant production, productivity, and efficiency reports consolidated from Excel (Pages 2 to 6). All company, client, and operator names are anonymized.")
+						})
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3",
+						children: TERMO_PAGE_META.map((pg) => {
+							const isCurrent = activePage === pg.id;
+							return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+								className: `p-4 flex flex-col justify-between gap-2.5 transition-colors ${isCurrent ? "rounded-xl border border-primary/50 dark:border-sky-300/45 bg-white/85 dark:bg-sky-400/15 shadow-sm" : "glass-subcard"}`,
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex flex-col gap-1",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-start justify-between gap-2",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("h5", {
+											className: "font-label text-xs font-semibold text-primary dark:text-sky-300",
+											children: isEn ? pg.titleEn : pg.titleEs
+										}), !isCurrent && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => setActivePage(pg.id),
+											className: "font-label text-[11px] text-primary dark:text-sky-300 hover:underline cursor-pointer shrink-0",
+											children: t("Ver vista", "Open view")
+										})]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed",
+										children: isEn ? pg.descEn : pg.descEs
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center justify-between gap-2 pt-2 border-t border-slate-900/10 dark:border-white/10 font-label text-[11px] text-on-surface-variant dark:text-slate-400",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isEn ? pg.sourceEn : pg.sourceEs }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "tabular-nums",
+										children: isEn ? pg.metricEn : pg.metricEs
+									})]
+								})]
+							}, pg.id);
+						})
+					})
+				]
+			}),
+			fullscreen && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				role: "dialog",
+				"aria-modal": "true",
+				"aria-label": t("Vista completa TermoInd S.A.", "TermoInd S.A. fullscreen view"),
+				onClick: () => setFullscreen(false),
+				className: "fixed inset-0 z-50 bg-[#071412]/85 backdrop-blur-md p-3 sm:p-6 flex flex-col items-center justify-center gap-2.5",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					onClick: (e) => e.stopPropagation(),
+					className: "w-full max-w-[1380px] flex flex-col gap-2 max-h-[95vh]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "bg-white/95 backdrop-blur rounded-xl px-3 py-2 border border-[#CBD5D1] shadow-md flex flex-wrap items-center justify-between gap-2 text-[#0F172A]",
+						children: [renderPageTabs(), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => setFullscreen(false),
+							className: "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#CBD5D1] bg-white text-xs font-semibold hover:border-[#059669] cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(X, {
+								className: "w-3.5 h-3.5",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t("Cerrar", "Close") })]
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "text-[#0F172A]",
+						children: renderReportBody(true)
+					})]
+				})
+			})
+		]
+	});
+}
 // src/components/InteractiveSection.tsx
 var TABS = [
 	{
@@ -32339,6 +35354,12 @@ var TABS = [
 		label: "Power BI · Siniestros y Multas",
 		labelEn: "Power BI · Incidents & Fines",
 		icon: Gavel
+	},
+	{
+		id: "termoind",
+		label: "Power BI · Finanzas y Planta",
+		labelEn: "Power BI · Finance & Plant",
+		icon: TrendingUp
 	},
 	{
 		id: "eclipse",
@@ -32501,6 +35522,13 @@ function InteractiveSection({ activeTab, onTabChange, saboresSub, smSub }) {
 						"aria-labelledby": "tab-siniestros-multas",
 						className: "p-4 sm:p-5 lg:p-6 glass-panel panel-reveal",
 						children: /* @__PURE__ */ import_jsx_runtime.jsx(PowerBiDashboardPreview, { initialView: smSub })
+					}),
+					activeTab === "termoind" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						role: "tabpanel",
+						id: "panel-termoind",
+						"aria-labelledby": "tab-termoind",
+						className: "p-4 sm:p-5 lg:p-6 glass-panel panel-reveal",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(TermoIndDashboardPreview, {})
 					}),
 					activeTab === "eclipse" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						role: "tabpanel",
@@ -33215,7 +36243,7 @@ function App() {
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "font-label text-xs text-on-surface-variant dark:text-slate-400 whitespace-nowrap hidden sm:inline",
-									children: t("4 casos + 5 demos en vivo", "4 cases + 5 live demos")
+									children: t("4 casos + 6 demos en vivo", "4 cases + 6 live demos")
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 									role: "group",
@@ -33329,7 +36357,7 @@ function App() {
 																children: t("Proyectos interactivos", "Interactive projects")
 															}), /* @__PURE__ */ import_jsx_runtime.jsx("dd", {
 																className: "font-headline font-bold text-lg text-on-surface dark:text-white tabular-nums",
-																children: "05"
+																children: "06"
 															})]
 														}),
 														/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -34415,6 +37443,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     right: 0;
   }
 
+  .right-1 {
+    right: var(--spacing);
+  }
+
   .right-2 {
     right: calc(var(--spacing) * 2);
   }
@@ -34972,6 +38004,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     max-height: 75vh;
   }
 
+  .max-h-\[82vh\] {
+    max-height: 82vh;
+  }
+
   .max-h-\[88vh\] {
     max-height: 88vh;
   }
@@ -34990,6 +38026,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .max-h-\[228px\] {
     max-height: 228px;
+  }
+
+  .max-h-\[250px\] {
+    max-height: 250px;
   }
 
   .max-h-\[264px\] {
@@ -35202,6 +38242,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .max-w-\[68px\] {
     max-width: 68px;
+  }
+
+  .max-w-\[82px\] {
+    max-width: 82px;
   }
 
   .max-w-\[110px\] {
@@ -35651,6 +38695,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     border-color: #e2e8f0;
   }
 
+  :where(.divide-\[\#E3ECE9\] > :not(:last-child)) {
+    border-color: #e3ece9;
+  }
+
   :where(.divide-outline-variant > :not(:last-child)) {
     border-color: var(--color-outline-variant);
   }
@@ -35717,6 +38765,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .rounded-\[2px\] {
     border-radius: 2px;
+  }
+
+  .rounded-\[3px\] {
+    border-radius: 3px;
   }
 
   .rounded-\[4px\] {
@@ -35817,6 +38869,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     border-style: dashed;
   }
 
+  .border-\[\#0F1E1C\] {
+    border-color: #0f1e1c;
+  }
+
   .border-\[\#0F233D\] {
     border-color: #0f233d;
   }
@@ -35849,12 +38905,20 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     border-color: oklab(26.0213% -.00656827 -.0136247 / .12);
   }
 
+  .border-\[\#2A4743\] {
+    border-color: #2a4743;
+  }
+
   .border-\[\#2C4B72\] {
     border-color: #2c4b72;
   }
 
   .border-\[\#2D6070\]\/45 {
     border-color: oklab(46.08% -.0454505 -.039551 / .45);
+  }
+
+  .border-\[\#2F5750\] {
+    border-color: #2f5750;
   }
 
   .border-\[\#3EB489\] {
@@ -35883,6 +38947,14 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .border-\[\#6EE7B7\]\/50 {
     border-color: oklab(84.5186% -.125508 .0336809 / .5);
+  }
+
+  .border-\[\#34D399\]\/35 {
+    border-color: oklab(77.2944% -.146957 .0443044 / .35);
+  }
+
+  .border-\[\#064E3B\] {
+    border-color: #064e3b;
   }
 
   .border-\[\#94A3B8\] {
@@ -35917,12 +38989,24 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     border-color: #14223b;
   }
 
+  .border-\[\#059669\] {
+    border-color: #059669;
+  }
+
+  .border-\[\#059669\]\/40 {
+    border-color: oklab(59.5971% -.121996 .0367738 / .4);
+  }
+
   .border-\[\#123052\]\/65 {
     border-color: oklab(30.5823% -.020176 -.0682898 / .65);
   }
 
   .border-\[\#396472\]\/45 {
     border-color: oklab(47.7738% -.0398526 -.0345976 / .45);
+  }
+
+  .border-\[\#B6C7C1\] {
+    border-color: #b6c7c1;
   }
 
   .border-\[\#B9C7D8\] {
@@ -35955,6 +39039,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .border-\[\#C84E41\]\/25 {
     border-color: oklab(58.4063% .138642 .0764575 / .25);
+  }
+
+  .border-\[\#CBD5D1\] {
+    border-color: #cbd5d1;
   }
 
   .border-\[\#CBD5E1\] {
@@ -35999,6 +39087,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .border-\[\#E2E8F0\] {
     border-color: #e2e8f0;
+  }
+
+  .border-\[\#E3ECE9\] {
+    border-color: #e3ece9;
   }
 
   .border-\[\#E7AE4B\]\/25 {
@@ -36307,6 +39399,14 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     background-color: #0e1521;
   }
 
+  .bg-\[\#0F1E1C\] {
+    background-color: #0f1e1c;
+  }
+
+  .bg-\[\#0F1E1C\]\/95 {
+    background-color: oklab(22.0718% -.0209395 -.00188591 / .95);
+  }
+
   .bg-\[\#0F233D\] {
     background-color: #0f233d;
   }
@@ -36375,6 +39475,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     background-color: oklab(46.835% -.0935924 .0243568 / .12);
   }
 
+  .bg-\[\#064E3B\] {
+    background-color: #064e3b;
+  }
+
   .bg-\[\#064E3B\]\/75 {
     background-color: oklab(37.8048% -.071677 .0140108 / .75);
   }
@@ -36427,6 +39531,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     background-color: #14223b;
   }
 
+  .bg-\[\#18332E\] {
+    background-color: #18332e;
+  }
+
   .bg-\[\#19232B\]\/50 {
     background-color: oklab(25.0295% -.0095257 -.0185215 / .5);
   }
@@ -36437,6 +39545,14 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .bg-\[\#53737E\] {
     background-color: #53737e;
+  }
+
+  .bg-\[\#059669\]\/25 {
+    background-color: oklab(59.5971% -.121996 .0367738 / .25);
+  }
+
+  .bg-\[\#071412\]\/85 {
+    background-color: oklab(17.8194% -.0192991 -.00114402 / .85);
   }
 
   .bg-\[\#121926\] {
@@ -36527,8 +39643,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     background-color: #e6eef8;
   }
 
+  .bg-\[\#E6EFEC\] {
+    background-color: #e6efec;
+  }
+
   .bg-\[\#E6F4EE\]\/60 {
     background-color: oklab(95.5055% -.0164402 .00334531 / .6);
+  }
+
+  .bg-\[\#E6F4F0\] {
+    background-color: #e6f4f0;
   }
 
   .bg-\[\#E7AE4B\]\/15 {
@@ -36589,6 +39713,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .bg-\[\#EFECE5\]\/90 {
     background-color: oklab(94.3476% .000435919 .00987327 / .9);
+  }
+
+  .bg-\[\#F1F5F4\] {
+    background-color: #f1f5f4;
   }
 
   .bg-\[\#F1F5F9\] {
@@ -37052,6 +40180,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     background-image: linear-gradient(var(--tw-gradient-stops));
   }
 
+  .from-\[\#0F1E1C\] {
+    --tw-gradient-from: #0f1e1c;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
+  .from-\[\#1E293B\] {
+    --tw-gradient-from: #1e293b;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
   .from-\[\#2D6070\] {
     --tw-gradient-from: #2d6070;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
@@ -37062,8 +40200,18 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
+  .from-\[\#064E3B\] {
+    --tw-gradient-from: #064e3b;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
   .from-\[\#212A31\] {
     --tw-gradient-from: #212a31;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
+  .from-\[\#92400E\] {
+    --tw-gradient-from: #92400e;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
@@ -37121,6 +40269,30 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
+  .via-\[\#059669\] {
+    --tw-gradient-via: #059669;
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+
+  .via-\[\#132925\] {
+    --tw-gradient-via: #132925;
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+
+  .via-\[\#475569\] {
+    --tw-gradient-via: #475569;
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+
+  .via-\[\#D97706\] {
+    --tw-gradient-via: #d97706;
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+
   .via-\[\#E5ECF4\] {
     --tw-gradient-via: #e5ecf4;
     --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
@@ -37139,6 +40311,11 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     --tw-gradient-stops: var(--tw-gradient-via-stops);
   }
 
+  .to-\[\#0E221F\] {
+    --tw-gradient-to: #0e221f;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
   .to-\[\#2F3B44\] {
     --tw-gradient-to: #2f3b44;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
@@ -37146,6 +40323,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .to-\[\#5E93A3\] {
     --tw-gradient-to: #5e93a3;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
+  .to-\[\#34D399\] {
+    --tw-gradient-to: #34d399;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
+  .to-\[\#94A3B8\] {
+    --tw-gradient-to: #94a3b8;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
@@ -37194,8 +40381,18 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
+  .to-\[\#F5F9F8\] {
+    --tw-gradient-to: #f5f9f8;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
   .to-\[\#F6F9FC\] {
     --tw-gradient-to: #f6f9fc;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
+  .to-\[\#F6FAF9\] {
+    --tw-gradient-to: #f6faf9;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
@@ -37206,6 +40403,11 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .to-\[\#F7FAFC\] {
     --tw-gradient-to: #f7fafc;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
+  .to-\[\#FBBF24\] {
+    --tw-gradient-to: #fbbf24;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
@@ -37245,6 +40447,26 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .to-white\/74 {
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
+  .fill-\[\#0F172A\] {
+    fill: #0f172a;
+  }
+
+  .fill-\[\#7B8E89\] {
+    fill: #7b8e89;
+  }
+
+  .fill-\[\#064E3B\] {
+    fill: #064e3b;
+  }
+
+  .fill-\[\#334155\] {
+    fill: #334155;
+  }
+
+  .fill-\[\#526360\] {
+    fill: #526360;
   }
 
   .fill-current {
@@ -37383,8 +40605,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     padding-block: calc(var(--spacing) * 4);
   }
 
+  .py-6 {
+    padding-block: calc(var(--spacing) * 6);
+  }
+
   .py-8 {
     padding-block: calc(var(--spacing) * 8);
+  }
+
+  .py-10 {
+    padding-block: calc(var(--spacing) * 10);
   }
 
   .py-14 {
@@ -37746,6 +40976,11 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     letter-spacing: -.01em;
   }
 
+  .tracking-\[0\.02em\] {
+    --tw-tracking: .02em;
+    letter-spacing: .02em;
+  }
+
   .tracking-\[0\.03em\] {
     --tw-tracking: .03em;
     letter-spacing: .03em;
@@ -37801,6 +41036,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .text-\[\#0B1017\] {
     color: #0b1017;
+  }
+
+  .text-\[\#0F1E1C\] {
+    color: #0f1e1c;
   }
 
   .text-\[\#0F172A\] {
@@ -37903,6 +41142,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     color: #60a5fa;
   }
 
+  .text-\[\#064E3B\] {
+    color: #064e3b;
+  }
+
   .text-\[\#167C5B\] {
     color: #167c5b;
   }
@@ -37933,6 +41176,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .text-\[\#2563EB\] {
     color: #2563eb;
+  }
+
+  .text-\[\#41534F\] {
+    color: #41534f;
   }
 
   .text-\[\#47525A\] {
@@ -37975,6 +41222,14 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     color: #526071;
   }
 
+  .text-\[\#526360\] {
+    color: #526360;
+  }
+
+  .text-\[\#A7F3D0\] {
+    color: #a7f3d0;
+  }
+
   .text-\[\#A2402A\] {
     color: #a2402a;
   }
@@ -37993,6 +41248,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .text-\[\#B42318\] {
     color: #b42318;
+  }
+
+  .text-\[\#B45309\] {
+    color: #b45309;
   }
 
   .text-\[\#BE3F32\] {
@@ -38201,6 +41460,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     }
   }
 
+  .text-white\/35 {
+    color: #ffffff59;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .text-white\/35 {
+      color: color-mix(in oklab, var(--color-white) 35%, transparent);
+    }
+  }
+
   .text-white\/50 {
     color: #ffffff80;
   }
@@ -38218,6 +41487,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
   @supports (color: color-mix(in lab, red, red)) {
     .text-white\/55 {
       color: color-mix(in oklab, var(--color-white) 55%, transparent);
+    }
+  }
+
+  .text-white\/65 {
+    color: #ffffffa6;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .text-white\/65 {
+      color: color-mix(in oklab, var(--color-white) 65%, transparent);
     }
   }
 
@@ -38387,6 +41666,21 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
+  .shadow-\[0_1px_2px_rgba\(15\,30\,28\,0\.04\)\,0_8px_20px_-14px_rgba\(15\,30\,28\,0\.16\)\] {
+    --tw-shadow: 0 1px 2px var(--tw-shadow-color, #0f1e1c0a), 0 8px 20px -14px var(--tw-shadow-color, #0f1e1c29);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .shadow-\[0_1px_2px_rgba\(15\,30\,28\,0\.04\)\,0_8px_20px_-14px_rgba\(15\,30\,28\,0\.18\)\] {
+    --tw-shadow: 0 1px 2px var(--tw-shadow-color, #0f1e1c0a), 0 8px 20px -14px var(--tw-shadow-color, #0f1e1c2e);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .shadow-\[0_2px_6px_rgba\(5\,150\,105\,0\.12\)\,0_12px_26px_-14px_rgba\(6\,78\,59\,0\.28\)\] {
+    --tw-shadow: 0 2px 6px var(--tw-shadow-color, #0596691f), 0 12px 26px -14px var(--tw-shadow-color, #064e3b47);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
   .shadow-\[0_2px_6px_rgba\(78\,65\,156\,0\.12\)\,0_12px_28px_-14px_rgba\(78\,65\,156\,0\.32\)\] {
     --tw-shadow: 0 2px 6px var(--tw-shadow-color, #4e419c1f), 0 12px 28px -14px var(--tw-shadow-color, #4e419c52);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -38414,11 +41708,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .shadow-\[0_4px_14px_rgba\(0\,0\,0\,0\.35\)\] {
     --tw-shadow: 0 4px 14px var(--tw-shadow-color, #00000059);
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-
-  .shadow-\[0_6px_16px_-6px_rgba\(0\,53\,95\,0\.45\)\] {
-    --tw-shadow: 0 6px 16px -6px var(--tw-shadow-color, #00355f73);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
@@ -38454,6 +41743,11 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .shadow-\[0_10px_24px_-10px_rgba\(0\,53\,95\,0\.5\)\] {
     --tw-shadow: 0 10px 24px -10px var(--tw-shadow-color, #00355f80);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .shadow-\[0_14px_34px_-18px_rgba\(15\,30\,28\,0\.28\)\] {
+    --tw-shadow: 0 14px 34px -18px var(--tw-shadow-color, #0f1e1c47);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
@@ -38537,6 +41831,14 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .ring-\[\#4E419C\]\/40 {
     --tw-ring-color: oklab(43.9752% .0379553 -.137263 / .4);
+  }
+
+  .ring-\[\#059669\]\/25 {
+    --tw-ring-color: oklab(59.5971% -.121996 .0367738 / .25);
+  }
+
+  .ring-\[\#059669\]\/40 {
+    --tw-ring-color: oklab(59.5971% -.121996 .0367738 / .4);
   }
 
   .ring-\[\#123052\]\/15 {
@@ -38727,6 +42029,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     color: var(--color-on-surface);
   }
 
+  .placeholder\:text-\[\#7B8E89\]::placeholder {
+    color: #7b8e89;
+  }
+
   .placeholder\:text-\[\#A9B5BF\]::placeholder {
     color: #a9b5bf;
   }
@@ -38782,12 +42088,20 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
       border-color: #9eb0c5;
     }
 
+    .hover\:border-\[\#94ABA4\]:hover {
+      border-color: #94aba4;
+    }
+
     .hover\:border-\[\#2563EB\]:hover {
       border-color: #2563eb;
     }
 
     .hover\:border-\[\#14223B\]:hover {
       border-color: #14223b;
+    }
+
+    .hover\:border-\[\#059669\]:hover {
+      border-color: #059669;
     }
 
     .hover\:border-\[\#64748B\]:hover {
@@ -38914,8 +42228,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
       background-color: #eccb88;
     }
 
+    .hover\:bg-\[\#ECFDF5\]:hover {
+      background-color: #ecfdf5;
+    }
+
     .hover\:bg-\[\#EDF2F7\]:hover {
       background-color: #edf2f7;
+    }
+
+    .hover\:bg-\[\#EDF5F3\]:hover {
+      background-color: #edf5f3;
     }
 
     .hover\:bg-\[\#EEF2F9\]:hover {
@@ -38932,6 +42254,14 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
     .hover\:bg-\[\#F1F5F9\]:hover {
       background-color: #f1f5f9;
+    }
+
+    .hover\:bg-\[\#F1F7F5\]:hover {
+      background-color: #f1f7f5;
+    }
+
+    .hover\:bg-\[\#F1F8F6\]:hover {
+      background-color: #f1f8f6;
     }
 
     .hover\:bg-\[\#F3C9B4\]:hover {
@@ -39078,8 +42408,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
       color: #1e252b;
     }
 
+    .hover\:text-\[\#064E3B\]:hover {
+      color: #064e3b;
+    }
+
     .hover\:text-\[\#93C5FD\]:hover {
       color: #93c5fd;
+    }
+
+    .hover\:text-\[\#047857\]:hover {
+      color: #047857;
     }
 
     .hover\:text-\[\#312474\]:hover {
@@ -39155,8 +42493,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     }
   }
 
+  .focus\:border-\[\#34D399\]:focus {
+    border-color: #34d399;
+  }
+
   .focus\:border-\[\#2563EB\]:focus {
     border-color: #2563eb;
+  }
+
+  .focus\:border-\[\#059669\]:focus {
+    border-color: #059669;
   }
 
   .focus\:border-\[\#E9CE8B\]:focus {
@@ -39789,11 +43135,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     }
   }
 
-  .dark\:border:where(.dark, .dark *) {
-    border-style: var(--tw-border-style);
-    border-width: 1px;
-  }
-
   .dark\:border-sky-300:where(.dark, .dark *) {
     border-color: var(--color-sky-300);
   }
@@ -39805,16 +43146,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
   @supports (color: color-mix(in lab, red, red)) {
     .dark\:border-sky-300\/25:where(.dark, .dark *) {
       border-color: color-mix(in oklab, var(--color-sky-300) 25%, transparent);
-    }
-  }
-
-  .dark\:border-sky-300\/30:where(.dark, .dark *) {
-    border-color: #77d4ff4d;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .dark\:border-sky-300\/30:where(.dark, .dark *) {
-      border-color: color-mix(in oklab, var(--color-sky-300) 30%, transparent);
     }
   }
 

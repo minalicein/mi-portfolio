@@ -1,9 +1,10 @@
 export type PreviewTabId =
   | 'sabores'
-  | 'weblogistica'
   | 'siniestros-multas'
+  | 'termoind'
   | 'eclipse'
-  | 'criterio';
+  | 'criterio'
+  | 'weblogistica';
 
 export type SaboresSubId = 'portada' | 'presentismo' | 'detenciones' | 'gastos';
 export type SmSubId = 'siniestros' | 'multas';
